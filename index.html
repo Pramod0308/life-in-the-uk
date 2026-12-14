@@ -2,6 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
+<script>try{var t=localStorage.getItem('lituk-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>Life in the UK quiz and guide</title>
 <meta name="claude:search" content="A practice quiz for the Life in the UK test: over a thousand questions grouped into topics, each answer explained with everything the tests ask about that topic. Practise by topic, unanswered questions or mistakes, or take a timed 24-question mock test; a mock history charts every score and lists the topics where marks are lost, with buttons to retry missed questions. A Guide tab holds the visual study guide, and progress syncs between devices. Also: citizenship test revision, flashcards.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -267,13 +268,43 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 }
 @media(hover:none){.hint{display:none}}
 @media(prefers-reduced-motion:no-preference){.card{transition:border-color .2s}}
+:root[data-theme=solar]{color-scheme:light;--bg:#fdf6e3;--ink:#002b36;--soft:#586e75;--zone:#eee8d5;--rule:#ddd3b8;--blue:#19659a;--pick:#1d6fa5;--ok:#5c7000;--no:#c42b28;--okb:#ecedc8;--nob:#f6dcd3}
+.app [hidden],.acm[hidden],.lgt[hidden]{display:none!important}
+.app button.th{flex:none;width:36px;min-height:36px;height:36px;padding:0;border-radius:50%;background:none;color:inherit;margin-left:6px}
+.app button.th:hover{background:color-mix(in srgb,var(--bg) 15%,transparent)}
+.acm{position:fixed;top:56px;right:max(3vw,10px);z-index:30;display:grid;gap:8px;width:min(300px,calc(100vw - 20px));padding:14px;border:1px solid var(--rule);border-radius:12px;background:var(--bg);color:var(--ink);box-shadow:0 8px 28px rgb(0 0 0/.25)}
+.acm p{margin:0;font-size:14px;overflow-wrap:anywhere}
+.acm .acn{font-size:12px;color:var(--soft)}
+.acm button{min-height:40px;padding:0 12px;border:1px solid var(--rule);border-radius:10px;background:none;color:inherit;font:inherit;font-size:14px;font-weight:600;text-align:left}
+.thm{width:min(220px,calc(100vw - 20px))}
+.thm button{display:flex;align-items:center;gap:10px}
+.thm button[aria-checked=true]{border-color:var(--ink)}
+.thm button[aria-checked=true]::after{content:"\2713";margin-left:auto}
+.sw{width:18px;height:18px;flex:none;border-radius:50%;border:1px solid var(--rule);background:linear-gradient(135deg,var(--s) 50%,var(--e) 50%)}
+@media(max-width:700px){.app button.th{margin-left:2px}.acm{top:auto;bottom:calc(68px + env(safe-area-inset-bottom));right:10px}}
+.app [hidden],.acm[hidden],.lgt[hidden]{display:none!important}
+.app .acct{margin-left:auto;display:flex;align-items:center;gap:10px}
+.app .acct .sync{margin-left:0}
+.lgmsg{font-size:13px;opacity:.85;white-space:nowrap}
+.app button.lg{flex:none;gap:0;min-height:36px;padding:0 16px;border-radius:18px;background:var(--bg);color:var(--ink);font-size:14px}
+.app button.ac{flex:none;width:36px;min-height:36px;height:36px;padding:0;border-radius:50%;background:var(--bg);color:var(--ink);font-size:15px}
+.lgm{display:none;margin-left:.3em}
+.acm{position:fixed;top:56px;right:max(3vw,10px);z-index:30;display:grid;gap:8px;width:min(300px,calc(100vw - 20px));padding:14px;border:1px solid var(--rule);border-radius:12px;background:var(--bg);color:var(--ink);box-shadow:0 8px 28px rgb(0 0 0/.25)}
+.acm p{margin:0;font-size:14px;overflow-wrap:anywhere}
+.acm .acn{font-size:12px;color:var(--soft)}
+.acm button{min-height:40px;padding:0 12px;border:1px solid var(--rule);border-radius:10px;background:none;color:inherit;font:inherit;font-size:14px;font-weight:600;text-align:left}
+.lgt{position:fixed;top:56px;right:max(3vw,10px);z-index:30;max-width:min(360px,calc(100vw - 20px));margin:0;padding:10px 14px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:14px;box-shadow:0 8px 28px rgb(0 0 0/.25)}
+@media(max-width:700px){.lgmsg{display:none}.lgm{display:inline}.app .acct{gap:6px;margin-left:4px}.app button.lg{padding:0 12px}.acm,.lgt{top:auto;bottom:calc(68px + env(safe-area-inset-bottom));right:10px}}
 </style>
 </head>
 <body>
-<nav class="app" aria-label="App"><button type="button" data-v="quiz" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.2 9.3a2.9 2.9 0 1 1 3.9 2.7c-.7.3-1.1.9-1.1 1.6v.6"/><path d="M12 17.2v.1"/></svg>Quiz</button><button type="button" data-v="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5l6-3 6 3 6-3v14l-6 3-6-3-6 3z"/><path d="M9 3.5v14M15 6.5v14"/></svg>Guide</button><span class="sync off" id="sync" role="status">This device</span></nav>
+<nav class="app" aria-label="App"><button type="button" data-v="quiz" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.2 9.3a2.9 2.9 0 1 1 3.9 2.7c-.7.3-1.1.9-1.1 1.6v.6"/><path d="M12 17.2v.1"/></svg>Quiz</button><button type="button" data-v="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5l6-3 6 3 6-3v14l-6 3-6-3-6 3z"/><path d="M9 3.5v14M15 6.5v14"/></svg>Guide</button><div class="acct"><span class="lgmsg" id="lgMsg" hidden>Log in to sync progress across devices</span><span class="sync off" id="sync" role="status" hidden></span><button type="button" class="lg" id="lgBtn" hidden>Log in<span class="lgm"> to sync</span></button><button type="button" class="ac" id="acBtn" aria-haspopup="true" aria-expanded="false" aria-controls="acm" hidden></button></div>
+<div class="acm" id="acm" hidden><p id="acE"></p><button type="button" id="fbOut">Log out</button><button type="button" id="fbDel">Delete my synced data</button><p class="acn" id="acN">Your email and answers are kept in Google Firebase only to sync them.</p></div>
+<p class="lgt" id="lgT" role="status" hidden></p><button type="button" class="th" id="thBtn" aria-label="Theme" title="Theme" aria-haspopup="true" aria-expanded="false" aria-controls="thm"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"/></svg></button></nav>
+<div class="acm thm" id="thm" role="menu" aria-label="Theme" hidden><p class="acn">Theme</p><button type="button" role="menuitemradio" data-th="light"><i class="sw" style="--s:#ffffff;--e:#14171f"></i>Light</button><button type="button" role="menuitemradio" data-th="dark"><i class="sw" style="--s:#12151c;--e:#eef0f4"></i>Dark</button><button type="button" role="menuitemradio" data-th="solar"><i class="sw" style="--s:#fdf6e3;--e:#268bd2"></i>Solar</button></div>
 <div id="vQuiz">
 <header class="head"><div class="wrap">
-<div><h1>Life in the UK master quiz</h1><p>Every question from the practice tests and exams, duplicates removed. After each answer you get a short explanation, plus everything the tests ask about that topic.</p><p class="xlink"><button class="lk" type="button" data-v="guide">Open the visual guide: timeline, route map and diagrams</button><button class="lk" id="mvOpen" type="button">Move your progress</button></p></div>
+<div><h1>Life in the UK master quiz</h1><p>Every question from the practice tests and exams, duplicates removed. After each answer you get a short explanation, plus everything the tests ask about that topic.</p><p class="xlink"><button class="lk" type="button" data-v="guide">Open the visual guide: timeline, route map and diagrams</button></p></div>
 <div class="stats"><div><b id="sQ">1,079</b><span>questions</span></div><div><b id="sD">0</b><span>answered</span></div><div><b id="sN">&ndash;</b><span>not answered</span></div></div>
 </div></header>
 <nav class="bar" aria-label="Quiz modes"><div class="wrap">
@@ -294,7 +325,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <input class="search" id="find" type="search" placeholder="Search, for example Magna Carta" aria-label="Search questions and answers">
 <ul class="found" id="found"></ul>
 <div id="groups"></div>
-<p class="note">Questions are rewritten from the 90 practice papers at lifeintheuktestweb.co.uk (40 tests, 33 chapter tests and 17 exams). The real test only uses the official Guide for New Residents, so check anything that looks out of date against it. Your progress is saved in this browser. To carry it to another device, use Move your progress. This is an independent study aid. It is not made by, or connected to, the Home Office.</p>
+<p class="note">Questions are rewritten from the 90 practice papers at lifeintheuktestweb.co.uk (40 tests, 33 chapter tests and 17 exams). The real test only uses the official Guide for New Residents, so check anything that looks out of date against it. Your progress is saved in this browser. Log in with Google to sync it across devices; your email and answers are then kept in Google Firebase only for syncing, and you can delete them from the account menu. This is an independent study aid. It is not made by, or connected to, the Home Office.</p>
 </section>
 <section id="hist" hidden style="padding:24px 0 60px">
 <div class="hh"><div><h2 style="font-size:30px">Mock test history</h2><p>Every mock test you finish, with your score, your time and the questions you missed. Leaving a test before the end does not save it.</p></div><button class="go" type="button" data-m="mock">Take a mock test</button></div>
@@ -303,19 +334,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </main>
 </div>
 <div id="vGuide" hidden><iframe name="lituk-guide" title="Life in the UK visual guide"></iframe></div>
-<dialog class="mv" id="mv" aria-labelledby="mvT">
-<h2 id="mvT">Move your progress</h2>
-<p>Your progress is saved in this browser only. To carry it to another phone, laptop or browser, copy the code on the device that has your answers and paste it into the other one.</p>
-<h3>Copy progress from this quiz</h3>
-<p class="mvs" id="mvN"></p>
-<textarea id="mvOut" readonly aria-label="Progress code for this quiz"></textarea>
-<div class="acts"><button class="go" id="mvCopy" type="button">Copy code</button><span class="mvm" id="mvCm" role="status"></span></div>
-<h3>Paste progress into this quiz</h3>
-<textarea id="mvIn" aria-label="Paste a progress code" placeholder="Paste a progress code from another copy of the quiz"></textarea>
-<div class="acts"><button class="go" id="mvAdd" type="button">Add to my progress</button><span class="mvm" id="mvAm" role="status"></span></div>
-<p class="mvs" style="margin-top:10px">The code carries your answers only; mock test history moves between devices by sync. Adding keeps the answers already here. Where both have the same question, the one you answered more often is kept.</p>
-<div class="acts"><button class="ghost" id="mvClose" type="button">Close</button></div>
-</dialog>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -552,7 +570,70 @@ view(location.hash==='#guide'?'guide':'quiz');
 const parse=s=>{const o={};for(const p of String(s).replace(/^lituk1\|/,'').split(',')){const x=/^(\d+):(\d+):(\d+):([01])$/.exec(p);if(x)o[x[1]]={y:+x[2],n:+x[3],l:+x[4]}}return o};
 const refresh=()=>{prog();if(!D)return;if(mode==='browse')drawBrowse();else if(mode==='hist')drawHist();else if(!$('sub')&&mode!=='mock')setMode(mode,st.topic,filt);else if(cur&&$('sub'))drawPanel(done)};
 const setSync=(t,c)=>{$('sync').textContent=t;$('sync').className='sync '+(c||'')};
-if(!window.claude){$('sync').textContent='Saved on this device'}
+/* optional log-in with Google (Firebase) to sync progress, used outside Claude */
+if(!window.claude){
+ const FB={"apiKey": "AIzaSyCpIVnSsptKxSqyDdPEsJJC6me0hgE0T08", "authDomain": "lifeintheuk-guide-quiz.firebaseapp.com", "projectId": "lifeintheuk-guide-quiz", "storageBucket": "lifeintheuk-guide-quiz.firebasestorage.app", "messagingSenderId": "621328162615", "appId": "1:621328162615:web:af7928574f6716c9b744b2"};
+ if(!FB)setSync('Saved on this device','off');
+ else{
+  const V='12.6.0',G='https://www.gstatic.com/firebasejs/'+V+'/firebase-';
+  const NOTE='Your email and answers are kept in Google Firebase only to sync them.';
+  let U,F,auth,db,unsub=null,ref=null,flush=()=>{},delArm=0;
+  const toast=t=>{const e=$('lgT');e.textContent=t;e.hidden=!t;clearTimeout(toast.t);if(t)toast.t=setTimeout(()=>{e.hidden=true},7000)};
+  const menu=on=>{$('acm').hidden=!on;$('acBtn').setAttribute('aria-expanded',on?'true':'false');if(!on){delArm=0;$('fbDel').textContent='Delete my synced data';$('acN').textContent=NOTE}};
+  const ui=u=>{$('lgMsg').hidden=!!u;$('lgBtn').hidden=!!u;$('sync').hidden=!u;$('acBtn').hidden=!u;menu(false);
+   if(u){const n=(u.displayName||u.email||'?').trim();$('acBtn').textContent=n.charAt(0).toUpperCase();$('acBtn').setAttribute('aria-label','Account: '+(u.email||n));$('acE').textContent='Logged in as '+(u.email||n)}};
+  Promise.all([import(G+'app.js'),import(G+'auth.js'),import(G+'firestore.js')]).then(([A,u,f])=>{
+   U=u;F=f;const app=A.initializeApp(FB);auth=U.getAuth(app);db=F.getFirestore(app);
+   U.onAuthStateChanged(auth,user=>{
+    if(unsub){unsub();unsub=null}
+    push=()=>{};flush=()=>{};ref=null;ui(user);
+    if(!user)return;
+    setSync('Connecting');
+    ref=F.doc(db,'progress',user.uid);
+    let ready=false,busy=false,again=false,last='';
+    const write=async()=>{if(!ready)return;if(!Object.keys(st.r).length&&!st.m.length){setSync('Synced','ok');return}if(busy){again=true;return}
+     const r=code(),m=JSON.stringify(st.m),sig=r+'|'+m;if(sig===last){setSync('Synced','ok');return}
+     busy=true;setSync('Syncing');
+     try{await F.setDoc(ref,{r,m,t:Date.now()});last=sig;setSync('Synced','ok')}catch(e){setSync('Not synced','off')}
+     busy=false;if(again){again=false;write()}};
+    push=()=>{clearTimeout(push.t);push.t=setTimeout(write,4000)};
+    flush=()=>{if(push.t){clearTimeout(push.t);push.t=0;write()}};
+    unsub=F.onSnapshot(ref,{includeMetadataChanges:true},snap=>{
+     if(snap.metadata.hasPendingWrites)return;
+     if(snap.exists()){const d=snap.data();let ch=0;
+      if(typeof d.r==='string')ch+=mergeIn(parse(d.r));
+      if(typeof d.m==='string'){try{ch+=mergeM(JSON.parse(d.m))}catch(x){}}
+      last=(typeof d.r==='string'?d.r:'')+'|'+(typeof d.m==='string'?d.m:'[]');
+      if(ch){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}refresh()}}
+     if(!snap.metadata.fromCache){ready=true;write()}},
+     ()=>setSync('Not synced','off'));
+   });
+  }).catch(()=>{$('lgMsg').hidden=$('lgBtn').hidden=$('acBtn').hidden=true;$('sync').hidden=false;setSync('Saved on this device','off')});
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('acm').hidden){menu(false);$('acBtn').focus()}});
+  document.addEventListener('click',async e=>{
+   if(!auth)return;
+   if(!$('acm').hidden&&!e.target.closest('#acm,#acBtn'))menu(false);
+   if(e.target.closest('#acBtn')){menu($('acm').hidden);return}
+   if(e.target.closest('#lgBtn')){toast('');
+    try{await U.signInWithPopup(auth,new U.GoogleAuthProvider())}
+    catch(x){const c=x&&x.code;
+     if(c==='auth/popup-blocked')toast('Your browser blocked the Google log-in window. Allow pop-ups for this site, then try again.');
+     else if(c==='auth/unauthorized-domain')toast('Log-in is not set up for this web address yet.');
+     else if(c!=='auth/popup-closed-by-user'&&c!=='auth/cancelled-popup-request')toast('Log-in did not work. Please try again.')}
+    return}
+   if(e.target.closest('#fbOut')){flush();await U.signOut(auth);toast('Logged out. Your answers stay on this device.');return}
+   if(e.target.closest('#fbDel')){
+    if(!delArm){delArm=1;$('fbDel').textContent='Tap again to delete';$('acN').textContent='This removes your synced answers and your log-in from the server. Answers on this device stay.';return}
+    const u=auth.currentUser;if(!u)return;
+    try{if(ref)await F.deleteDoc(ref);
+     try{await U.deleteUser(u)}catch(x){if(x&&x.code==='auth/requires-recent-login'){await U.reauthenticateWithPopup(u,new U.GoogleAuthProvider());await U.deleteUser(u)}else throw x}
+     toast('Your synced data has been deleted. Your answers are still on this device.')}
+    catch(x){toast('Could not delete it just now. Please try again.')}
+    return}
+  });
+ }
+}
 if(window.claude&&typeof claude.use==='function'){
  setSync('Connecting');
  const wait=setTimeout(()=>setSync('This device','off'),10000);
@@ -615,6 +696,28 @@ fetch('questions.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
  if(m==='topic'&&!byTopic[st.topic])st.topic=Object.keys(D.topics)[0];
  setMode(m,st.topic,st.filt)}).catch(()=>{$('load').textContent='The questions could not be loaded. Reload the page to try again.'});
 }
+</script>
+<script>
+/* theme: Light, Dark or Solar; follows the device until one is picked */
+(()=>{
+ const K='lituk-theme',$=i=>document.getElementById(i),root=document.documentElement;
+ const menu=$('thm'),btn=$('thBtn');
+ const dark=matchMedia('(prefers-color-scheme: dark)');
+ const mark=()=>{const t=root.dataset.theme||(dark.matches?'dark':'light');
+  for(const b of menu.querySelectorAll('[data-th]'))b.setAttribute('aria-checked',b.dataset.th===t?'true':'false')};
+ const open=on=>{menu.hidden=!on;btn.setAttribute('aria-expanded',on?'true':'false');if(on){mark();(menu.querySelector('[aria-checked=true]')||menu.querySelector('[data-th]')).focus()}};
+ dark.addEventListener('change',mark);
+ document.addEventListener('click',e=>{
+  if(e.target.closest('#thBtn')){open(menu.hidden);return}
+  const o=e.target.closest('#thm [data-th]');
+  if(o){const t=o.dataset.th;root.dataset.theme=t;try{localStorage.setItem(K,t)}catch(x){}mark();open(false);btn.focus();return}
+  if(!menu.hidden&&!e.target.closest('#thm'))open(false)});
+ document.addEventListener('keydown',e=>{if(menu.hidden)return;
+  if(e.key==='Escape'){open(false);btn.focus();return}
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){const l=[...menu.querySelectorAll('[data-th]')],i=l.indexOf(document.activeElement);
+   e.preventDefault();l[(i+(e.key==='ArrowDown'?1:l.length-1))%l.length].focus()}});
+ mark();
+})();
 </script>
 </body>
 </html>
