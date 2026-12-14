@@ -9,4 +9,4 @@ Open `index.html` in a browser, or publish this folder with GitHub Pages. There 
 - The real test is based on the official handbook, *Life in the United Kingdom: A Guide for New Residents*. Check anything that looks out of date against it.
 - Photos come from Wikimedia Commons under free licences. Each keeps its own licence; the credits are listed at the end of the guide.
 
-This is an independent study aid. It is not made by, or connected to, the Home Office.
+This is an independent study aid.
