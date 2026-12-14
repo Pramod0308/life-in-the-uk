@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Life in the UK visual guide</title>
+<meta name="claude:search" content="A visual study guide for the Life in the UK test, built from 90 practice papers. Topic tabs run down the side and subtopic tabs across the top: values and the UK, history, modern life, arts and culture, and government and law. It uses a metro-style history route map, diagrams, landmark and festival drawings, illustrated book covers, paintings and a prize board for the arts, photo cards of film and sports people, and side-by-side mix-ups. A button hides the answers for self-testing. Also: citizenship test revision, cheat sheet.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;600;700&family=Hammersmith+One&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: studying for a test
+   IDEA a metro map: storylines are lines, events are stations, shared events are interchanges
+   PICTURE the whole of British history as one route map, then the same lines as a vertical route
+   COLOUR white, signal blue field, eight line colours, warm grey zones
+   TYPE Hammersmith One (after the Underground's lettering) + Cabin
+   LAYOUT blue title band, map full width under it; narrow screens scroll the map sideways, then get the vertical route */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#12151c);--ink:light-dark(#14171f,#eef0f4);--soft:light-dark(#50555f,#b3b9c5);--zone:light-dark(#f2f0eb,#1c202a);--rule:light-dark(#d8d5cd,#363c4a);--blue:light-dark(#0f3a94,#12306f);--pick:light-dark(#0f3a94,#8fb0ff);
+--scot:light-dark(#1769d2,#5a9bf5);--inv:light-dark(#94592c,#c98a5a);--crown:light-dark(#7a2182,#c27acb);--faith:light-dark(#e0a400,#f0c03a);--ire:light-dark(#11874a,#3cba78);--war:light-dark(#d4242b,#f2666b);--right:light-dark(#e56a9d,#f291ba);--life:light-dark(#59616e,#a9b2c0)}
+:root{--pa:light-dark(#1769d2,#5a9bf5);--pb:light-dark(#7a2182,#c27acb);--pc:light-dark(#b3386d,#f291ba);--pd:light-dark(#b81f25,#f2666b)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Cabin,"Gill Sans",Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Hammersmith One",Cabin,"Gill Sans",sans-serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,48px)}
+h2{font-size:clamp(26px,3vw,34px)}
+h3{font-size:20px}
+p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--pick);outline-offset:2px}
+.band{padding:clamp(32px,4vw,60px) max(4vw,16px)}
+.in{max-width:1240px;margin:auto}
+.zone{background:var(--zone)}
+.lead{max-width:66ch;color:var(--soft);margin:8px 0 24px}
+.head{background:var(--blue);color:#fff;padding:26px max(4vw,16px) 22px}
+.head .in{display:flex;flex-wrap:wrap;gap:12px 48px;align-items:end;justify-content:space-between}
+.head p{max-width:56ch;margin-top:8px}
+.head .xlink{margin-top:10px}
+.xlink a{color:#fff;font-weight:700;text-underline-offset:3px}
+.facts{display:flex;gap:26px}
+.facts b{display:block;font:400 30px/1 "Hammersmith One",Cabin,sans-serif}
+.facts span{font-size:14px;white-space:nowrap}
+.bar{background:var(--bg);border-bottom:1px solid var(--rule);padding:0 max(4vw,16px);z-index:5}
+.bar .in{display:flex;gap:16px;align-items:center}
+.links{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+.links a{flex:none;padding:12px 10px;text-decoration:none;font-weight:600}
+.links a:hover{text-decoration:underline;text-underline-offset:5px}
+.test{flex:none;min-height:44px;border:2px solid var(--pick);background:none;color:var(--pick);border-radius:22px;padding:0 16px;font-weight:700;margin:8px 0}
+.test[aria-pressed=true]{background:var(--pick);color:var(--bg)}
+@media(min-width:900px){.bar{position:sticky;top:0}}
+/* map */
+.map{padding:4px 0 0}
+.map svg{display:block;margin:auto}
+.map .note{padding:0 8px}
+.map text{font:13px Cabin,"Gill Sans",sans-serif;fill:var(--ink)}
+.map .yr{font-weight:700}
+.map .nm{font-weight:700;font-size:15px}
+.map .er{font:400 15px "Hammersmith One",Cabin,sans-serif;fill:var(--soft)}
+.map g.ln,.map g.st{transition:opacity .2s}
+.map .off{opacity:.13}
+.map g.st,.map g.ln{cursor:pointer}
+.map g.st:hover circle{stroke-width:5}
+.note{font-size:14px;color:var(--soft);text-align:center;margin-top:4px}
+.mapx{overflow-x:auto}
+.swipe{display:none}
+.wide .mapx{padding-bottom:8px}
+.wide .note{text-align:left}
+.wide .swipe{display:inline}
+/* line key */
+.key{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.key button{min-height:44px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);padding:0 14px 0 10px;display:flex;align-items:center;gap:9px;font-weight:600}
+.key i{width:22px;height:8px;border-radius:4px;background:var(--c)}
+.key button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.gist{min-height:3.2em;max-width:76ch;font-size:17px;margin-bottom:8px}
+/* vertical route */
+.route{--g:30px}
+.era{font:400 22px/1.1 "Hammersmith One",Cabin,sans-serif;padding:18px 0 12px;display:grid;grid-template-columns:calc(var(--g)*8 + 12px) 1fr;position:relative}
+.era b{grid-column:2;font-weight:400}
+.ev{display:grid;grid-template-columns:calc(var(--g)*8 + 12px) 104px 1fr;position:relative;scroll-margin-top:90px}
+.ev time{font-weight:700;padding:12px 12px 12px 0;white-space:nowrap}
+.ev .tx{padding:12px 0;border-top:1px solid var(--rule)}
+.ev time{border-top:1px solid var(--rule);grid-column:2}
+.ev .tx{grid-column:3}
+.ev h4{margin:0;font-size:17px;line-height:1.3}
+.ev p{color:var(--soft);max-width:72ch}
+.law{display:inline-block;font-size:13px;font-weight:700;border:1.5px solid currentColor;border-radius:4px;padding:0 6px;margin-left:8px;vertical-align:1px}
+.ln8{position:absolute;inset:0 auto 0 0;width:calc(var(--g)*8)}
+.ln8 s{position:absolute;width:6px;margin-left:-3px;background:var(--c)}
+.ln8 u{position:absolute;top:19px;height:6px;background:var(--ink)}
+.ln8 em{position:absolute;top:13px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--bg);border:4px solid var(--c)}
+.ln8 em.x{border-color:var(--ink)}
+.ev.hit .tx,.ev.hit time{background:color-mix(in srgb,var(--faith) 26%,transparent)}
+[hidden]{display:none!important}
+@media(max-width:700px){.route{--g:15px}.ev{grid-template-columns:calc(var(--g)*8 + 8px) 1fr}.ev time{padding:10px 0 0}.ev .tx{grid-column:2;border:0;padding:0 0 12px}.ln8 em{width:14px;height:14px;margin-left:-7px;border-width:3px;top:15px}.ln8 s{width:4px;margin-left:-2px}.ln8 u{height:4px;top:20px}.era{grid-template-columns:calc(var(--g)*8 + 8px) 1fr}}
+/* bars */
+.bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(8,auto);grid-auto-flow:column;gap:4px 48px}
+.bars li{display:grid;grid-template-columns:minmax(0,17em) 1fr 1.6em;gap:12px;align-items:center;min-height:34px}
+.bars i{height:14px;border-radius:7px;background:var(--pick)}
+.bars b{text-align:right}
+@media(max-width:860px){.bars{grid-template-columns:1fr;grid-template-rows:none;grid-auto-flow:row}}
+@media(max-width:480px){.bars li{grid-template-columns:11.5em 1fr 1.6em}}
+/* shared layouts */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.box{border:1px solid var(--rule);border-radius:10px;padding:18px;background:var(--bg)}
+.box h3{margin-bottom:12px}
+.gap{margin-top:28px}
+.dots li{padding:5px 0 5px 20px;position:relative}
+.dots li::before{content:"";position:absolute;left:0;top:13px;width:9px;height:9px;border-radius:50%;border:2.5px solid var(--c,var(--pick))}
+@media(max-width:980px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.two,.four{grid-template-columns:1fr}}
+/* two-sided laws */
+.sides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:10px;overflow:hidden}
+.sides>div{padding:20px;color:#fff}
+.sides>div:first-child{background:#7a2182}
+.sides>div:last-child{background:#b3386d}
+.sides li{display:grid;grid-template-columns:3.4em 1fr;padding:7px 0;border-top:1px solid #ffffff45}
+.sides h3{margin-bottom:12px}
+.sides b{font-size:17px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end;height:250px}
+.steps div{background:var(--right);color:#14171f;border-radius:8px 8px 0 0;padding:12px;display:flex;flex-direction:column;justify-content:space-between}
+.steps b{font:400 34px/1 "Hammersmith One",Cabin,sans-serif}
+.steps span{font-size:15px;line-height:1.3}
+/* ages line */
+.ages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
+.ages::before{content:"";position:absolute;left:0;right:0;top:25px;height:8px;background:var(--scot);border-radius:4px}
+.ages li{padding:0 14px 0 0;position:relative}
+.ages b{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--bg);border:6px solid var(--ink);font:400 22px/1 "Hammersmith One",Cabin,sans-serif;margin-bottom:10px}
+@media(max-width:760px){.ages{grid-template-columns:1fr}.ages::before{left:24px;right:auto;top:20px;bottom:40px;height:auto;width:8px}.ages li{display:grid;grid-template-columns:56px 1fr;gap:16px;align-items:center;padding:0 0 14px}.ages b{margin:0}}
+/* courts */
+.jury{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+.jury i{width:24px;height:34px;background:radial-gradient(circle at 50% 7px,var(--c) 6px,transparent 6.6px),radial-gradient(circle at 50% 28px,var(--c) 11px,transparent 11.6px)}
+.kv{display:grid;grid-template-columns:8.5em 1fr;gap:6px 12px}
+.kv dt{color:var(--soft)}
+.kv dd{font-weight:600}
+/* chamber */
+.gov{display:grid;gap:12px}
+.mon{background:var(--crown);color:light-dark(#fff,#14171f);border-radius:10px;padding:16px 18px}
+.flow{text-align:center;color:var(--soft);font-weight:600}
+.flow::before{content:"↓ "}
+.up::before{content:"↑ "}
+.parl{border:3px solid var(--ink);border-radius:12px;padding:16px;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:16px;background:var(--bg)}
+.house{display:grid;grid-template-columns:1fr minmax(8.5em,.7fr) 1fr;gap:12px;margin-top:12px}
+.house>div{border-radius:8px;padding:12px}
+.bench{height:66px;background:radial-gradient(circle,var(--c) 6px,transparent 6.6px) 0 0/19px 22px space;margin:10px 0}
+.front{height:24px;background:radial-gradient(circle,var(--ink) 7px,transparent 7.6px) 0 0/22px 24px space}
+.side{background:color-mix(in srgb,var(--c) 14%,var(--bg))}
+.spk{text-align:center;align-self:center}
+.spk i{display:block;width:44px;height:54px;margin:0 auto 8px;border-radius:22px 22px 6px 6px;background:var(--ire)}
+.lords{border-radius:8px;padding:14px;background:color-mix(in srgb,var(--war) 16%,var(--bg))}
+@media(max-width:820px){.parl{grid-template-columns:1fr}}
+@media(max-width:560px){.house{grid-template-columns:1fr 1fr}.spk{grid-column:1/-1;order:-1}}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.split>div{padding:20px;border:1px solid var(--rule)}
+.split>div:first-child{border-radius:10px 0 0 10px;background:color-mix(in srgb,var(--scot) 13%,var(--bg))}
+.split>div:last-child{border-radius:0 10px 10px 0;border-left:0;background:color-mix(in srgb,var(--ire) 13%,var(--bg))}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chips li{background:var(--bg);border:1px solid var(--rule);border-radius:18px;padding:5px 13px;font-weight:600}
+@media(max-width:560px){.split,.sides{grid-template-columns:1fr}.split>div:first-child{border-radius:10px 10px 0 0}.split>div:last-child{border-radius:0 0 10px 10px;border-left:1px solid var(--rule);border-top:0}}
+/* nations */
+.nest{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:20px}
+.uk{border:5px solid var(--scot);border-radius:18px;padding:16px;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:14px;background:var(--bg)}
+.uk>h3,.gb>h3{grid-column:1/-1}
+.gb{border:5px solid var(--war);border-radius:14px;padding:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.nat{background:var(--zone);border-radius:8px;padding:22px 6px;text-align:center;font-weight:700;display:grid;place-items:center}
+.outs{display:grid;gap:14px}
+.outs div{border:3px dashed var(--life);border-radius:14px;padding:14px;background:var(--bg)}
+@media(max-width:760px){.nest,.uk{grid-template-columns:1fr}}
+.na svg{width:84px;height:84px;display:block;margin:0 0 10px}
+.na .kv{grid-template-columns:5.6em 1fr}
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.cal>li{background:var(--bg);border-radius:8px;padding:10px 12px;min-height:112px;border:1px solid var(--rule)}
+.cal h4{margin:0 0 4px;font:400 17px/1.2 "Hammersmith One",Cabin,sans-serif}
+.cal .no{opacity:.55;background:none}
+.cal p{font-size:15px;line-height:1.3;padding:3px 0}
+.cal p b{display:inline-block;min-width:1.6em;color:var(--pick)}
+@media(max-width:900px){.cal{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.cal{grid-template-columns:1fr}.cal>li{min-height:0}.cal .no{display:none}}
+.hop{display:grid;grid-template-columns:1fr 2fr 1fr 1fr;margin-top:24px;gap:0}
+.hop li{border-top:8px solid var(--faith);padding:20px 14px 0 0;position:relative}
+.hop li::before{content:"";position:absolute;left:0;top:-15px;width:22px;height:22px;border-radius:50%;background:var(--bg);border:5px solid var(--ink)}
+.hop b{display:block}
+/* people */
+.ppl li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px;padding:8px 0;border-top:1px solid var(--rule);line-height:1.35}
+.ppl b{font-weight:700}
+.sci{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.sci li{background:var(--bg);border:1px solid var(--rule);border-radius:10px;padding:14px}
+.sci svg{width:64px;height:64px;display:block;margin-bottom:8px;fill:none;stroke:var(--war);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.sci b{display:block;font-size:17px}
+@media(max-width:860px){.sci{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cols{columns:2;column-gap:20px}
+.cols .box{break-inside:avoid;margin-bottom:20px}
+@media(max-width:640px){.cols{columns:1}}
+/* mixups */
+.mix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.mix li{display:grid;grid-template-columns:1fr 1fr;border-radius:10px;overflow:hidden;border:1px solid var(--rule)}
+.mix div{padding:14px;background:color-mix(in srgb,var(--scot) 12%,var(--bg))}
+.mix div+div{background:color-mix(in srgb,var(--faith) 20%,var(--bg))}
+.mix b{display:block;font-size:17px;line-height:1.25;margin-bottom:3px}
+@media(max-width:860px){.mix{grid-template-columns:1fr}}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-top:1px solid var(--rule)}
+th{border:0}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:block;padding:10px 0;border-top:1px solid var(--rule)}.stack td{display:block;border:0;padding:2px 0}.stack td::before{content:attr(data-l) ": ";font-weight:700}}
+/* added for the 90-paper edition */
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.three{grid-template-columns:1fr}}
+.three .kv{grid-template-columns:6.8em 1fr}
+.share{display:flex;height:40px;border-radius:8px;overflow:hidden;margin:6px 0 10px;border:1px solid var(--rule)}
+.share i{display:block;height:100%;background:var(--c)}
+.share i+i{border-left:2px solid var(--bg)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;margin-bottom:10px}
+.legend li{display:flex;align-items:center;gap:7px}
+.legend li::before{content:"";width:14px;height:14px;border-radius:3px;background:var(--c);flex:none}
+.wives{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:14px}
+.wives li{border:1px solid var(--rule);border-top:6px solid var(--faith);border-radius:10px;padding:12px;background:var(--bg)}
+.wives li>b{display:block;font:400 26px/1 "Hammersmith One",Cabin,sans-serif;color:var(--soft)}
+.wives h4{margin:6px 0 4px;font-size:16px;line-height:1.25}
+.wives p{font-size:15px;line-height:1.35}
+@media(max-width:980px){.wives{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.wives{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.hop{grid-template-columns:1fr 1fr;row-gap:22px}}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.phone{display:none}
+@media(max-width:600px){
+ #map,.maponly-wrap{display:none}
+ .phone{display:block}
+ .head{padding:18px 16px 16px}
+ h1{font-size:30px}
+ .head p{font-size:15px}
+ .facts{gap:18px}
+ .facts b{font-size:22px}
+ .facts span{font-size:13px}
+ .band{padding:28px 16px}
+ .lead{margin:6px 0 16px}
+ .key{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}
+ .key::-webkit-scrollbar{display:none}
+ .key button{flex:none;min-height:40px;padding:0 12px 0 8px;font-size:15px}
+ .route{--g:13px}
+ .ln8 em{width:12px;height:12px;margin-left:-6px;top:16px}
+ .gist{font-size:16px;min-height:0}
+}
+/* parts */
+.phead{background:var(--p);color:light-dark(#fff,#14171f);padding:clamp(30px,4vw,52px) max(4vw,16px) 24px}
+.phead h2{font-size:clamp(34px,4.6vw,52px)}
+.phead p{max-width:62ch;margin-top:6px;font-size:17px}
+.phead .pn{font-weight:700;margin:0 0 4px}
+.sub{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.sub a{min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border:1.5px solid currentColor;border-radius:20px;text-decoration:none;font-weight:600;flex:none}
+.sub a:hover{background:color-mix(in srgb,currentColor 16%,transparent)}
+h3.st{font-size:clamp(25px,2.8vw,32px);margin-bottom:2px}
+h3.st+.lead{margin-top:6px}
+h3.st+*:not(.lead){margin-top:18px}
+h4.sh{font:400 21px/1.2 "Hammersmith One",Cabin,sans-serif;margin:30px 0 12px}
+.solo{max-width:780px}
+.part .mix div{background:color-mix(in srgb,var(--p) 10%,var(--bg))}
+.part .mix div+div{background:color-mix(in srgb,var(--p) 22%,var(--bg))}
+.share.big{height:52px;margin:6px 0 4px}
+.share.big i{display:flex;align-items:center;justify-content:center;color:light-dark(#fff,#14171f);font-weight:700;font-size:15px;overflow:hidden;white-space:nowrap}
+.over{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}
+.pcard{display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:12px;text-decoration:none;background:color-mix(in srgb,var(--p) 11%,var(--bg));border:1.5px solid color-mix(in srgb,var(--p) 40%,transparent)}
+.pcard:hover{border-color:var(--p)}
+.pcard .n{font:400 44px/1 "Hammersmith One",Cabin,sans-serif;color:var(--p)}
+.pcard .n span{font:600 15px Cabin,sans-serif;color:var(--soft);margin-left:6px}
+.pcard h3{font-size:23px}
+.pcard p{color:var(--soft);font-size:15px;line-height:1.4}
+.mini{margin:6px 0 4px}
+.mini li{display:grid;grid-template-columns:minmax(0,1fr) 70px 1.7em;gap:8px;align-items:center;font-size:14px;padding:3px 0}
+.mini .tr{height:8px;border-radius:4px;background:color-mix(in srgb,var(--p) 18%,transparent)}
+.mini .tr i{display:block;height:100%;border-radius:4px;background:var(--p)}
+.mini b{text-align:right}
+.pcard .go{margin-top:auto;padding-top:6px;font-weight:700;color:var(--p)}
+.tip{margin-top:16px;color:var(--soft)}
+@media(max-width:1000px){.over{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+ .over{grid-template-columns:1fr}
+ .phead{padding:26px 16px 18px}
+ .phead h2{font-size:32px}
+ .phead p{font-size:16px}
+ .sub{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}
+ .sub::-webkit-scrollbar{display:none}
+ .share.big{height:30px}
+ .share.big i{font-size:0}
+}
+/* self test */
+.quiz .a{background:var(--rule);color:transparent!important;border-radius:4px;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.quiz .a *{visibility:hidden}
+.quiz .a.on{background:none;color:inherit!important}
+.quiz .a.on *{visibility:visible}
+.quiz .map text.nmx{visibility:hidden}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* population */
+.popg{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:860px){.popg{grid-template-columns:1fr}}
+.popb li{display:grid;grid-template-columns:3.2em minmax(0,1fr);align-items:center;gap:10px;padding:4px 0}
+.popb time{font-weight:700;font-variant-numeric:tabular-nums}
+.popb div{display:flex;align-items:center;gap:8px;min-height:26px}
+.popb i{display:block;height:22px;width:calc((100% - 10em)*var(--v)/62.3);background:var(--pa);border-radius:0 4px 4px 0;flex:none}
+.popb span{white-space:nowrap;font-size:15px}
+@media(max-width:560px){.popb div{flex-direction:column-reverse;align-items:flex-start;gap:4px}.popb i{width:calc(100%*var(--v)/62.3);height:16px}.popb li{padding:5px 0}}
+.popb ol{margin:0}
+.pgh{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:12px 0 2px;padding-top:12px;border-top:1px dashed var(--rule)}
+.pgrp:first-child .pgh{margin-top:2px;padding-top:0;border-top:0}
+.pgh b{font-size:15px;display:flex;align-items:center;gap:8px}
+.pgh em{font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--pa);color:var(--bg);font-size:12px;font-weight:700}
+.pgh small{font-size:14px;color:var(--soft)}
+.pmem{margin-top:16px;padding:12px 14px;border-radius:8px;background:color-mix(in srgb,var(--pa) 11%,transparent)}
+.pmem p{line-height:1.4}
+.pmem p+p{margin-top:8px}
+.pmem .big{font-weight:700;font-size:18px;font-variant-numeric:tabular-nums;word-spacing:.08em}
+.popn{font-size:14px;color:var(--soft);margin-top:10px}
+:root{--w1:light-dark(#d4242b,#f2666b);--w2:light-dark(#1769d2,#5a9bf5);--w3:light-dark(#e0a400,#c4951a);--w4:light-dark(#11874a,#21a08f)}
+.waf{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px;max-width:250px;margin:4px 0 14px}
+.waf i{aspect-ratio:1;border-radius:2px;background:var(--c)}
+.wl li::before{background:var(--c)}
+/* flags */
+.flags{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px}
+.flag{margin:0;display:grid;gap:6px;width:150px}
+.flag svg{width:100%;height:auto;display:block;border:1px solid var(--rule)}
+.flag figcaption{font-size:15px;line-height:1.3}
+.flag figcaption b{display:block}
+.flags .op{font:400 30px/1 "Hammersmith One",Cabin,sans-serif;color:var(--soft)}
+.flag.big{width:220px}
+/* people photos */
+.pgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:14px}
+.pc{margin:0;background:var(--bg);border:1px solid var(--rule);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.pc img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:var(--op,50% 18%);display:block;background:var(--zone)}
+.pc figcaption{padding:10px 12px 12px;display:grid;gap:3px;line-height:1.3}
+.pc b{font-size:16px}
+.pc em{font-style:normal;font-weight:700;font-size:14px;color:var(--p)}
+.pc .a{font-size:15px}
+.pc.no{border-style:dashed}
+.pc.no em{color:var(--soft)}
+h4.sg{font:700 15px/1.2 Cabin,sans-serif;color:var(--soft);margin:26px 0 10px;display:flex;align-items:center;gap:10px}
+h4.sg::after{content:"";flex:1;border-top:1px solid var(--rule)}
+@media(max-width:600px){.pgal{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pc figcaption{padding:8px 10px 10px}}
+/* film */
+.dirs{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;align-items:start}
+.dir{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;background:var(--bg);border:1px solid var(--rule);border-radius:12px;padding:14px;align-items:start}
+.dir img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:var(--op,50% 18%);border-radius:8px;display:block}
+.dir h4{font:400 20px/1.15 "Hammersmith One",Cabin,sans-serif;margin:2px 0 4px}
+.dir p{font-size:15px;color:var(--soft);margin:0 0 10px;line-height:1.35}
+.pos{display:flex;flex-wrap:wrap;gap:10px}
+.po{width:96px;margin:0}
+.po div{aspect-ratio:2/3;border-radius:4px;background:var(--pb1);color:var(--pf);padding:8px 7px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 2px 6px rgb(0 0 0/.22)}
+.po svg{width:100%;height:auto;display:block;fill:currentColor;stroke:currentColor}
+.po div b{font:400 14px/1.05 "Hammersmith One",Cabin,sans-serif}
+.po div span{font-size:13px;font-weight:700;opacity:.9}
+.po figcaption{font-size:13px;color:var(--soft);line-height:1.3;margin-top:5px}
+.filmx{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.filmx{grid-template-columns:1fr}}
+.filmx .pgal{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}
+@media(max-width:420px){.dirs{grid-template-columns:1fr}.dir{grid-template-columns:84px minmax(0,1fr);gap:12px;padding:12px}.po{width:88px}}
+/* credits */
+.cred{margin-top:28px;font-size:14px;color:var(--soft)}
+.cred summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.cred ul{columns:2;column-gap:28px;margin-top:6px}
+.cred li{break-inside:avoid;padding:2px 0}
+@media(max-width:640px){.cred ul{columns:1}}
+/* tabs: major topics down the side, subtopics across the top */
+:root{--pe:light-dark(#0e7c86,#5fd0da);--sky:light-dark(#a9d4f2,#35598a);--sky2:light-dark(#eef7fd,#1b2740);--sil:light-dark(#22304a,#0b1020);--win:light-dark(#d9ecf8,#5d7fb0);--sea:light-dark(#5b9fd1,#1d3d63)}
+.shell{display:grid;grid-template-columns:minmax(210px,248px) minmax(0,1fr)}
+.vtw{background:var(--zone);border-right:1px solid var(--rule)}
+.vt{position:sticky;top:0;max-height:100vh;overflow-y:auto;display:flex;flex-direction:column;gap:4px;padding:18px 12px 24px}
+.vt [role=tab]{display:grid;grid-template-columns:6px minmax(0,1fr);gap:12px;align-items:center;text-align:left;min-height:60px;padding:10px 12px 10px 10px;border:0;border-radius:10px;background:none}
+.vt [role=tab] i{align-self:stretch;border-radius:3px;background:var(--p)}
+.vt [role=tab] b{display:block;font:400 18px/1.15 "Hammersmith One",Cabin,sans-serif}
+.vt [role=tab] small{display:block;font-size:13.5px;line-height:1.3;color:var(--soft);margin-top:3px}
+.vt [role=tab]:hover{background:color-mix(in srgb,var(--p) 13%,transparent)}
+.vt [role=tab][aria-selected=true]{background:var(--p);color:light-dark(#fff,#14171f)}
+.vt [role=tab][aria-selected=true] small{color:inherit;opacity:.92}
+.vt [role=tab][aria-selected=true] i{background:currentColor;opacity:.55}
+.vt .test{margin:16px 0 0;align-self:start}
+.vt hr{border:0;border-top:1px solid var(--rule);margin:8px 10px}
+.stage{min-width:0}
+.part>.band{background:var(--bg)}
+.part>.band:focus{outline:none}
+.phead{padding:clamp(24px,3vw,40px) max(4vw,16px) 20px}
+.sub{position:sticky;top:0;z-index:4;display:flex;flex-wrap:nowrap;gap:2px;margin:0;padding:0 max(4vw,16px);background:var(--bg);border-bottom:1px solid var(--rule);overflow-x:auto;scrollbar-width:none;box-shadow:0 6px 12px -12px rgb(0 0 0/.4)}
+.sub::-webkit-scrollbar{display:none}
+@media(min-width:821px){.sub{flex-wrap:wrap;column-gap:0}}
+.sub a{flex:none;min-height:52px;display:inline-flex;align-items:center;gap:8px;padding:0 10px;font-size:15.5px;border:0;border-bottom:4px solid transparent;border-radius:0;text-decoration:none;font-weight:600;color:var(--soft)}
+.sub a:hover{background:none;color:var(--ink)}
+.sub a[aria-selected=true]{color:var(--ink);border-bottom-color:var(--p)}
+.sub a b{font:700 12.5px/1 Cabin,sans-serif;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--zone);color:var(--soft)}
+.sub a[aria-selected=true] b{background:var(--p);color:light-dark(#fff,#14171f)}
+.pnx{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px;padding-top:20px;border-top:1px solid var(--rule)}
+.pnx button{min-height:52px;border:1.5px solid var(--rule);border-radius:12px;background:var(--bg);padding:6px 18px;text-align:left;line-height:1.25;max-width:100%}
+.pnx button span{display:block;font-size:13.5px;color:var(--soft)}
+.pnx button b{font-weight:700}
+.pnx button:hover{border-color:var(--p)}
+.pnx .nx{margin-left:auto;text-align:right;border-color:var(--p);background:color-mix(in srgb,var(--p) 10%,var(--bg))}
+.qz{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:28px;padding:14px 16px;border-radius:12px;background:color-mix(in srgb,var(--p) 9%,var(--bg))}
+.qz>span{font-weight:700;margin-right:4px}
+.qz button{min-height:44px;border:1.5px solid var(--p);border-radius:22px;background:var(--bg);padding:0 16px;font-weight:700;color:var(--ink)}
+.qz button:hover{background:var(--p);color:light-dark(#fff,#14171f)}
+h3 .ic,h4 .ic{width:26px;height:26px;vertical-align:-5px;margin-right:9px;fill:none;stroke:var(--p,var(--pick));stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:820px){
+ .shell{grid-template-columns:minmax(0,1fr)}
+ .vtw{border-right:0;border-bottom:1px solid var(--rule)}
+ .vt{position:static;flex-direction:row;align-items:center;overflow-x:auto;max-height:none;padding:10px 16px;scrollbar-width:none}
+ .vt::-webkit-scrollbar{display:none}
+ .vt [role=tab]{flex:none;min-height:44px;padding:6px 14px 6px 8px;grid-template-columns:5px auto;gap:9px}
+ .vt [role=tab] small,.vt hr{display:none}
+ .vt [role=tab] b{font-size:16px}
+ .vt .test{margin:0 0 0 6px;flex:none;align-self:center}
+}
+/* shared picture cards */
+.ills{display:grid;grid-template-columns:repeat(auto-fill,minmax(184px,1fr));gap:18px}
+.ill{margin:0;display:flex;flex-direction:column;gap:9px}
+.ill .cv{aspect-ratio:25/16;display:grid;place-items:center;background:var(--cb);color:var(--ci);border-radius:10px;overflow:hidden}
+.ill .cv svg{width:100%;height:100%;display:block;fill:currentColor}
+.ill.book .cv{border-radius:3px 10px 10px 3px;box-shadow:inset 10px 0 0 rgb(0 0 0/.2),inset 12px 0 0 rgb(255 255 255/.12),0 3px 8px rgb(0 0 0/.2);padding:10px 12px 10px 22px}
+.ill.frame .cv{border:9px solid #b8892f;border-radius:2px;box-shadow:inset 0 0 0 2px #6e4f14,0 0 0 1px #6e4f14,0 4px 10px rgb(0 0 0/.25)}
+.ill.round .cv{padding:10px}
+.ill figcaption{display:grid;gap:3px;line-height:1.3}
+.ill figcaption b{font-size:16.5px}
+.ill figcaption em{font-style:normal;font-weight:700;font-size:13.5px;color:var(--p)}
+.ill figcaption .a{font-size:15px}
+.lanes{display:grid;grid-template-columns:7.4em minmax(130px,.8fr) minmax(130px,.8fr) minmax(130px,.8fr) minmax(170px,1.1fr) minmax(230px,1.5fr);min-width:900px}
+.lanes>div:not(.eh):not(.lh):not(.e0){display:flex;flex-wrap:wrap;gap:6px;align-content:start}
+.lanes .ch{flex:1 1 128px;margin:0}
+.lanes>div{padding:10px 8px;border-top:1px solid var(--rule)}
+.lanes>div:not(.lh){border-left:1px solid var(--rule)}
+.lanes .eh{font:400 17px/1.15 "Hammersmith One",Cabin,sans-serif;background:var(--p);color:light-dark(#fff,#14171f);border:0;position:relative}
+.lanes .eh span{display:block;font:600 13px Cabin,sans-serif;opacity:.9;margin-top:2px}
+.lanes .eh:not(:last-child)::after{content:"";position:absolute;right:-9px;top:50%;margin-top:-9px;border:9px solid transparent;border-left-color:var(--p);border-right:0;z-index:1}
+.lanes .e0{background:none;border:0}
+.lanes .lh{display:flex;align-items:flex-start;gap:9px;font:400 18px/1.1 "Hammersmith One",Cabin,sans-serif}
+.lanes .lh i{width:10px;align-self:stretch;border-radius:5px;background:var(--c);flex:none}
+.ch{display:block;border-left:4px solid var(--c);background:color-mix(in srgb,var(--c) 11%,var(--bg));border-radius:4px 8px 8px 4px;padding:6px 8px;margin-bottom:6px;font-size:14.5px;line-height:1.3}
+.ch b{display:block;font-size:15px}
+.tix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tk{display:grid;grid-template-columns:minmax(0,1fr) 7.5em;border-radius:12px;overflow:hidden;background:#7a1f2b;color:#fff5e6;min-height:120px}
+.tk q{padding:16px 16px;font:400 20px/1.2 "Hammersmith One",Cabin,sans-serif;align-self:center;quotes:"“" "”"}
+.tk div{background:#f3d27a;color:#3a1d10;padding:12px;display:flex;flex-direction:column;justify-content:center;gap:4px;border-left:3px dashed #7a1f2b;font-size:13.5px;line-height:1.2}
+.tk div b{font-size:16px;font-weight:700}
+@media(max-width:860px){.tix{grid-template-columns:minmax(0,1fr)}}
+.awd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.aw{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:center;padding:14px;border-radius:12px;background:color-mix(in srgb,var(--c) 12%,var(--bg));border:1.5px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.aw svg{width:76px;height:76px;border-radius:50%;background:var(--c);color:light-dark(#fff,#14171f);fill:currentColor;padding:12px}
+.aw h4{margin:0;font:400 20px/1.15 "Hammersmith One",Cabin,sans-serif}
+.aw p{margin-top:3px;font-size:15px;line-height:1.3}
+.aw p b{display:block;font-size:13px;color:var(--soft);font-weight:700}
+@media(max-width:980px){.awd{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.awd{grid-template-columns:minmax(0,1fr)}}
+/* landmarks */
+.lmk{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:14px;margin-bottom:24px}
+.lm{margin:0;border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
+.lm svg{display:block;width:100%;height:auto;background:linear-gradient(var(--sky),var(--sky2))}
+.lm figcaption{padding:10px 12px 12px;line-height:1.3;display:grid;gap:3px}
+.lm figcaption b{font-size:16px}
+.lm figcaption .a{font-size:14.5px}
+/* icon tiles */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.tl{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--rule);border-radius:10px;background:var(--bg);line-height:1.3}
+.tl svg{width:48px;height:48px;border-radius:10px;background:color-mix(in srgb,var(--p) 13%,var(--bg));padding:6px;fill:none;stroke:var(--p);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tl svg.co{stroke:none;background:var(--zone);padding:4px}
+.tl b{display:block;font-size:16px}
+.tl .a{font-size:15px}
+.cal h4{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.cal h4 svg{width:30px;height:30px;flex:none}
+.hop li svg{display:block;width:40px;height:40px;margin-bottom:6px}
+.lanesm{display:none}
+.lanesm h4{margin:20px 0 8px;font:400 20px/1.15 "Hammersmith One",Cabin,sans-serif;padding:8px 12px;border-radius:8px;background:var(--p);color:light-dark(#fff,#14171f)}
+.lanesm h4 span{display:block;font:600 13px Cabin,sans-serif;opacity:.9}
+.lanesm section>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.lanesm .ch{margin:0}
+@media(max-width:700px){.lw{display:none}.lanesm{display:block}}
+@media(max-width:600px){.ills{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.ill figcaption b{font-size:15.5px}.tl{grid-template-columns:40px minmax(0,1fr)}.tl svg{width:40px;height:40px}}
+.vtl{display:flex;flex-direction:column;gap:4px}
+@media(max-width:820px){.vtl{flex-direction:row;flex:none;align-items:center}}
+.maponly-wrap+h3{margin-top:40px}
+/* Henry VIII */
+.hk{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);border-radius:14px;overflow:hidden;margin-bottom:20px;border:1px solid var(--rule)}
+.hkk{background:var(--p);color:light-dark(#fff,#14171f);padding:18px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.hkk>b{font:400 34px/1.05 "Hammersmith One",Cabin,sans-serif}
+.hkk>span{font-size:15px;line-height:1.35}
+.hkf{padding:14px 16px;background:var(--zone)}
+.hkf>p:first-child{font-weight:700;margin-bottom:8px}
+.rhyme{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.rhyme li{border-radius:8px;background:var(--w);color:light-dark(#fff,#14171f);padding:8px 8px 9px;display:grid;gap:2px;line-height:1.15}
+.rhyme li i{font:400 22px/1 "Hammersmith One",Cabin,sans-serif;font-style:normal;opacity:.9}
+.rhyme li b{font-size:14px}
+.rhyme li span{font-size:13.5px;font-weight:700}
+.rh{font-size:15px;color:var(--soft);margin-top:10px}
+.rh em{font-style:normal;font-weight:700;color:var(--ink)}
+.wfs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.wf{border:1px solid var(--rule);border-radius:14px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
+.wtop{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 14px;background:color-mix(in srgb,var(--w) 16%,var(--bg));border-bottom:4px solid var(--w)}
+.wtop .wn{font:400 40px/1 "Hammersmith One",Cabin,sans-serif;color:var(--w)}
+.wtop svg{width:124px;height:78px;color:var(--w);fill:currentColor;justify-self:center}
+.wtop .fate{font-weight:700;font-size:14px;padding:4px 10px;border-radius:14px;background:var(--w);color:light-dark(#fff,#14171f);white-space:nowrap}
+.wb{padding:12px 14px 14px;display:grid;gap:10px;align-content:start;flex:1}
+.wb h4{font:400 22px/1.15 "Hammersmith One",Cabin,sans-serif;margin:0}
+.wm{display:flex;flex-wrap:wrap;gap:6px}
+.wm>span{font-size:13.5px;line-height:1.2;padding:4px 9px;border-radius:12px;background:var(--zone)}
+.wm>span>b{font-weight:700}
+.wx{display:grid;gap:5px;font-size:15.5px;line-height:1.35}
+.wx li{padding-left:16px;position:relative}
+.wx li::before{content:"";position:absolute;left:2px;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--w)}
+.wq{margin-top:auto;border-top:1px dashed var(--rule);padding-top:10px}
+.wq>p{font-size:13px;font-weight:700;color:var(--soft);margin-bottom:6px}
+.wq li{display:grid;gap:1px;font-size:14.5px;line-height:1.3;padding:5px 0}
+.wq li+li{border-top:1px solid var(--rule)}
+.wq li b{font-weight:700}
+@media(max-width:1100px){.wfs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.wfs{grid-template-columns:minmax(0,1fr)}.hk{grid-template-columns:minmax(0,1fr)}.rhyme{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.why8{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;counter-reset:w}
+.why8 li{position:relative;padding:14px 22px 14px 14px;background:color-mix(in srgb,var(--p) calc(8% + var(--k) * 5%),var(--bg));font-size:15.5px;line-height:1.3;display:grid;gap:4px;align-content:start;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%,14px 50%)}
+.why8 li:first-child{clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%);border-radius:10px 0 0 10px}
+.why8 li:last-child{clip-path:polygon(0 0,100% 0,100% 100%,0 100%,14px 50%);border-radius:0 10px 10px 0;background:var(--p);color:light-dark(#fff,#14171f)}
+.why8 li:not(:first-child){padding-left:26px}
+.why8 b{font:400 18px/1.15 "Hammersmith One",Cabin,sans-serif}
+@media(max-width:860px){.why8{grid-template-columns:minmax(0,1fr);gap:4px}.why8 li,.why8 li:first-child,.why8 li:last-child{clip-path:none;border-radius:10px;padding:12px 14px}.why8 li:not(:last-child)::after{content:"↓";position:absolute;right:14px;top:50%;transform:translateY(-50%);font-weight:700;color:var(--p)}}
+.htree{display:grid;gap:0}
+.htree .top{justify-self:center;background:var(--p);color:light-dark(#fff,#14171f);border-radius:10px;padding:8px 18px;font:400 20px/1.2 "Hammersmith One",Cabin,sans-serif;position:relative}
+.htree .kids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;position:relative;padding-top:26px;margin-top:14px}
+.htree .kids::before{content:"";position:absolute;top:0;left:16.6%;right:16.6%;border-top:3px solid var(--rule)}
+.htree .top::after{content:"";position:absolute;left:50%;top:100%;height:14px;border-left:3px solid var(--rule)}
+.htree .kid{position:relative;border:1px solid var(--rule);border-top:6px solid var(--w);border-radius:12px;padding:12px 14px;background:var(--bg);display:grid;gap:5px;align-content:start}
+.htree .kid::before{content:"";position:absolute;left:50%;bottom:100%;height:26px;border-left:3px solid var(--rule);margin-bottom:6px}
+.htree .mum{font-size:13.5px;font-weight:700;color:var(--w)}
+.htree .kid>b{font:400 22px/1.1 "Hammersmith One",Cabin,sans-serif}
+.htree .kid p{font-size:15px;line-height:1.35}
+.htree .ord{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
+.htree .ord i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);font-style:normal;font:400 16px/1 "Hammersmith One",Cabin,sans-serif}
+.htree .then{margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 14px;border-radius:12px;background:var(--zone);font-weight:700}
+.htree .then span{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:18px;background:var(--bg);border:1px solid var(--rule)}
+.htree .then em{font-style:normal;color:var(--soft)}
+@media(max-width:700px){.htree .kids{grid-template-columns:minmax(0,1fr);padding-top:0}.htree .kids::before,.htree .kid::before,.htree .top::after{display:none}}
+</style>
+</head>
+<body>
+<header class="head"><div class="in">
+<div><h1>Life in the UK visual guide</h1><p>Everything the 90 practice papers ask, grouped the way the official handbook is: values and the UK, history, modern life, and government and law.</p><p class="xlink"><a href="index.html">Practise with the master quiz: 1,079 questions, each with an explanation</a></p></div>
+<div class="facts"><div><b>24</b><span>questions</span></div><div><b>45 min</b><span>time allowed</span></div><div><b>18</b><span>correct to pass</span></div></div>
+</div></header>
+<div class="shell"><div class="vtw"><div class="vt"><div class="vtl" role="tablist" aria-orientation="vertical" aria-label="Topics">
+<button type="button" role="tab" data-t="overview" aria-controls="overview" style="--p:var(--pick)"><i></i><span><b>Overview</b><small>Where the questions come from</small></span></button>
+<button type="button" role="tab" data-t="values" aria-controls="values" style="--p:var(--pa)"><i></i><span><b>Values and the UK</b><small>Principles, population, the four nations</small></span></button>
+<button type="button" role="tab" data-t="history" aria-controls="history" style="--p:var(--pb)"><i></i><span><b>History</b><small>Route map, laws, Henry VIII’s wives</small></span></button>
+<button type="button" role="tab" data-t="modern" aria-controls="modern" style="--p:var(--pc)"><i></i><span><b>Modern life</b><small>Festivals, places, science, sport</small></span></button>
+<button type="button" role="tab" data-t="arts" aria-controls="arts" style="--p:var(--pe)"><i></i><span><b>Arts and culture</b><small>Writers, music, art, film</small></span></button>
+<button type="button" role="tab" data-t="law" aria-controls="law" style="--p:var(--pd)"><i></i><span><b>Government and law</b><small>Parliament, courts, everyday rules</small></span></button>
+<hr>
+<button type="button" role="tab" data-t="before" aria-controls="before" style="--p:var(--life)"><i></i><span><b>Before the test</b><small>Where practice papers are out of date</small></span></button>
+</div><button class="test" id="test" aria-pressed="false">Hide answers</button></div></div>
+<main class="stage" id="stage">
+
+<section class="part" id="overview" role="tabpanel" style="--p:var(--pick)">
+<section class="band" id="start"><div class="in">
+<h2>Where the 2,142 questions come from</h2>
+<p class="lead">History is the biggest single part, but modern life and government together ask far more. Open a part to work through it; the topics shown are the ones it asks most.</p>
+<div class="share big" role="img" aria-label="Values and the UK 156, History 739, Modern life 618, Government and law 629"><i style="--c:var(--pa);width:7.3%"></i><i style="--c:var(--pb);width:34.5%">History</i><i style="--c:var(--pc);width:28.8%">Modern life</i><i style="--c:var(--pd);width:29.4%">Government and law</i></div>
+<div class="over" id="over"></div>
+<p class="tip">To test yourself, press Hide answers: every answer turns into a grey bar, and you tap a bar to check it.</p>
+</div></section>
+</section>
+
+<section class="part" id="values" role="tabpanel" style="--p:var(--pa)">
+<header class="phead"><div class="in"><p class="pn">156 practice questions</p><h2>Values and the UK</h2><p>The principles everyone shares, who lives here, and how the four nations fit together.</p></div></header><nav class="sub" role="tablist" aria-label="Subtopics"><a href="#a-values">What the UK stands for</a><a href="#a-people">Population</a><a href="#a-nations">The four nations</a><a href="#a-mix">Mix-ups</a></nav>
+<section class="band" id="a-values" data-qz="values"><div class="in"><h3 class="st">What the UK stands for</h3><p class="lead">Five principles, a set of responsibilities, and the people and symbols of the country.</p>
+<div class="two"><div class="box"><h3>British values</h3><p><b>Principles:</b> <span class="a">democracy, the rule of law, individual liberty, tolerance, taking part in community life.</span></p><p style="margin-top:8px"><b>Responsibilities:</b> <span class="a">obey the law, respect others’ rights and opinions, treat people fairly, look after yourself, your family and your area.</span></p><p style="margin-top:8px"><b>Not a British principle:</b> <span class="a">autocracy, rule by one person.</span></p><p style="margin-top:8px"><b>Values come from</b> <span class="a">history and tradition, and are protected by law, customs and expectations.</span></p><p style="margin-top:8px"><b>At a citizenship ceremony</b> <span class="a">new citizens pledge loyalty to the UK and to respect its rights, freedoms, democratic values and laws.</span></p></div><div class="box"><h3>Symbols, money and parks</h3><ul class="ppl"><li><b>National parks</b><span class="a">15 in England, Wales and Scotland: protected countryside</span></li><li><b>Favourite view, 2007</b><span class="a">Wastwater, in the Lake District</span></li><li><b>Notes</b><span class="a">£5, £10, £20, £50. There is no £25 note or 25p coin.</span></li><li><b>Scottish and Northern Irish notes</b><span class="a">Valid everywhere in the UK, but shops do not have to take them. There are 100 pence in a pound.</span></li><li><b>Union Jack</b><span class="a">The flag of the United Kingdom, first made in 1606</span></li></ul></div></div>
+</div></section>
+<section class="band zone" id="a-people" data-qz="population migration"><div class="in"><h3 class="st">Who lives in the UK</h3><p class="lead">The papers ask for the population in nine different years. Learn them as three groups of three: the start of each century, every 50 years from 1851, and recent years.</p>
+<div class="popg"><div class="box"><h3>Population, 1600 to 2010</h3><div class="popb" id="popb"></div><div class="pmem"><p><b>Say it aloud:</b> <span class="a big">4, 5, 8 · 20, 40, 50 · 57, 60, 62</span></p><p><b>Only three answers say “just”:</b> <span class="a">1600 is just over 4 million, 2005 is just under 60 million and 2010 is just over 62 million. The other six are round numbers.</span></p><p><b>The easy one:</b> <span class="a">1951 and 50 million. The year ends in 51, the answer is 50.</span></p></div><p class="popn">Bars are to scale. The gaps between the years are not equal.</p></div>
+<div class="box"><h3>Where people live</h3><p class="popn" style="margin:0 0 8px">Every square is 1 in 100 people.</p><div class="waf" id="waf" role="img" aria-label="Out of every 100 people in the UK, 84 live in England, 8 in Scotland, 5 in Wales and fewer than 3 in Northern Ireland"></div>
+<ul class="legend wl"><li style="--c:var(--w1)">England <span class="a">84%</span></li><li style="--c:var(--w2)">Scotland <span class="a">over 8%</span></li><li style="--c:var(--w3)">Wales <span class="a">5%</span></li><li style="--c:var(--w4)">Northern Ireland <span class="a">under 3%</span></li></ul>
+<p class="popn">The population is not spread evenly across the four nations.</p><h4 class="sg">Other people numbers</h4><ul class="ppl"><li><b>Black Death, 1348</b><span class="a">Killed about one third of England’s people</span></li><li><b>Victorian Empire</b><span class="a">More than 400 million people</span></li><li><b>Parent or grandparent born abroad</b><span class="a">Nearly 10% of people</span></li></ul></div></div>
+<div class="three gap"><div class="box"><h3>A changing population</h3><ul class="ppl"><li><b>Changing fast</b><span class="a">Ethnically diverse, especially in big cities like London</span></li><li><b>Town and country</b><span class="a">Most people live in towns and cities, but much of Britain is countryside</span></li><li><b>Language</b><span class="a">English has many accents and dialects</span></li><li><b>Migrants who stand out</b><span class="a">Sake Dean Mahomet brought “shampooing”; about 120,000 Russian and Polish Jews came between 1870 and 1914</span></li></ul></div>
+<div class="box"><h3>Women, work and school</h3><ul class="ppl"><li><b>Workforce</b><span class="a">Women make up about half of it</span></li><li><b>School</b><span class="a">Girls leave school with better qualifications than boys</span></li><li><b>University</b><span class="a">More women than men study there</span></li></ul></div>
+<div class="box"><h3>Living longer, and how far</h3><ul class="ppl"><li><b>People live longer</b><span class="a">This raises the cost of pensions and of health care</span></li><li><b>John O’Groats to Land’s End</b><span class="a">The longest distance on the mainland: about 870 miles</span></li></ul></div></div>
+</div></section>
+<section class="band" id="a-nations" data-qz="uk-territories geography saints"><div class="in"><h3 class="st">The four nations</h3><p class="lead">Great Britain sits inside the United Kingdom. The islands outside the blue box are linked to the UK but are not part of it; the papers ask this 28 times.</p>
+<div class="nest"><div class="uk"><h3>United Kingdom</h3><div class="gb"><h3>Great Britain</h3><div class="nat">England</div><div class="nat">Scotland</div><div class="nat">Wales</div></div><div class="nat">Northern Ireland</div></div>
+<div class="outs"><div><h3>Crown dependencies</h3><p class="a">Channel Islands, Isle of Man</p></div><div><h3>Overseas territories</h3><p class="a">St Helena, Falkland Islands</p></div></div></div>
+<div class="four gap" id="nat"></div>
+<h4 class="sh">Three crosses make the Union Flag</h4>
+<div class="flags" id="flags"></div>
+<p class="popn">Wales is not in the Union Flag. Its own flag has a red dragon.</p>
+</div></section>
+<section class="band zone" id="a-mix"><div class="in"><h3 class="st">Don’t mix these up</h3><p class="lead">Wrong options are often the right answer to a different question.</p>
+<ul class="mix" data-p="a"></ul>
+</div></section>
+</section>
+
+<section class="part" id="history" role="tabpanel" style="--p:var(--pb)">
+<header class="phead"><div class="in"><p class="pn">739 practice questions</p><h2>History</h2><p>From the first hunter-gatherers to Charles III: eight storylines, 81 events and the laws that changed the country.</p></div></header><nav class="sub" role="tablist" aria-label="Subtopics"><a href="#b-route">Route map and timeline</a><a href="#b-laws">Laws</a><a href="#b-wives">Henry VIII’s wives</a><a href="#b-mix">Mix-ups</a></nav>
+<section class="band" id="b-route"><div class="in"><div class="maponly-wrap"><h3 class="st">British history as a route map</h3><p class="lead">Each colour is a storyline, each station is an event, and a black bar joins the lines where stories meet.</p>
+<figure class="map" id="map"><div class="mapx" tabindex="0" role="region" aria-label="Route map, scrolls sideways on narrow screens"><svg id="m" role="group" aria-label="Route map of British history with eight storylines"></svg></div><p class="note"><span class="swipe">Scroll the map sideways to move through time. </span>Stations are in date order, not to scale. Select a station to read about it, or a line name to follow one story.</p></figure></div>
+<h3 class="st" id="b-timeline">The timeline, station by station</h3><p class="lead">Choose a line to follow one story from start to finish, or choose Laws to see only the laws.<span class="phone"> Each coloured lane on the left is a storyline; a black bar joins the lanes where stories meet.</span></p>
+<div class="key" id="key" role="group" aria-label="Filter the timeline"></div>
+<p class="gist" id="gist" aria-live="polite"></p>
+<div class="route" id="route"></div>
+</div></section>
+<section class="band" id="b-laws" data-qz="magna-carta voting-reform suffragettes slavery"><div class="in"><h3 class="st">Laws first limit the king, then protect the people</h3><p class="lead">Sort any law into one of these two groups and most wrong answers fall away.</p>
+<div class="sides">
+<div><h3>Limits on the king</h3><ul><li><b>1215</b><span class="a">Magna Carta: even the king must obey the law</span></li><li><b>1679</b><span class="a">Habeas Corpus Act: every prisoner has a right to a court hearing</span></li><li><b>1689</b><span class="a">Bill of Rights: confirms the rights of Parliament. It gave nobody the vote.</span></li></ul></div>
+<div><h3>Rights for people</h3><ul><li><b>1832</b><span class="a">Reform Act: more voters, and more seats for the towns</span></li><li><b>1833</b><span class="a">Emancipation Act: slavery abolished across the Empire</span></li><li><b>1847</b><span class="a">Factories Act: 10-hour day for women and children</span></li><li><b>1944</b><span class="a">Butler Act: free secondary education in England and Wales</span></li><li><b>1998</b><span class="a">Human Rights Act: the European Convention on Human Rights becomes UK law</span></li></ul></div>
+</div>
+<div class="two gap">
+<figure><h3 style="margin-bottom:14px">The voting age comes down</h3><div class="steps"><div style="height:100%"><b>30</b><span><strong>1918</strong><br><span class="a">Women over 30, partly for their work in the First World War</span></span></div><div style="height:74%"><b>21</b><span><strong>1928</strong><br><span class="a">Women at the same age as men</span></span></div><div style="height:63%"><b>18</b><span><strong>1969</strong><br><span class="a">All adults, as today</span></span></div></div></figure>
+<div class="box"><h3>Names that go with the laws</h3><ul class="ppl"><li><b>Emmeline Pankhurst</b><span class="a">Led the suffragettes; votes for women</span></li><li><b>William Wilberforce</b><span class="a">Politician who campaigned against the slave trade</span></li><li><b>R. A. Butler</b><span class="a">The 1944 Education Act</span></li><li><b>Aneurin (Nye) Bevan</b><span class="a">Set up the NHS in 1948</span></li><li><b>Corn Laws, repealed 1846</b><span class="a">Let in cheap grain; an example of free trade</span></li></ul></div>
+</div>
+</div></section>
+<section class="band" id="b-wives" data-qz="henry-viii reformation tudors elizabeth-i"><div class="in"><h3 class="st">Henry VIII and his six wives</h3><p class="lead">Henry VIII is the most asked history topic. Most questions name one wife and ask where she came from, which child she had, or how the marriage ended.</p>
+<div class="hk"><div class="hkk"><b>Henry VIII</b><span>King from <span class="a">April 1509</span> to <span class="a">January 1547</span></span></div><div class="hkf"><p>Six wives, and how each marriage ended</p><ol class="rhyme" id="rhyme"></ol><p class="rh">A rhyme for the order: <em>divorced, beheaded, died; divorced, beheaded, survived.</em> Two divorced, two executed, one died, one outlived him.</p></div></div>
+<div class="wfs" id="wfs"></div>
+<h4 class="sh">Why there is a Church of England</h4>
+<ol class="why8" id="why8"></ol>
+<p class="popn">This break with the Pope was part of the Reformation, the movement against the Pope’s authority and the Roman Catholic Church.</p>
+<h4 class="sh">His three children, and who reigned after him</h4>
+<div class="htree" id="htree"></div>
+<h4 class="sh">Also asked about Henry VIII</h4>
+<div class="tiles" id="hmore"></div>
+<h4 class="sh">Same first name, different wife</h4>
+<ul class="mix" data-p="w"></ul>
+</div></section>
+<section class="band" id="b-mix"><div class="in"><h3 class="st">Don’t mix these up</h3><p class="lead">Wrong options are often the right answer to a different question.</p>
+<ul class="mix" data-p="b"></ul>
+</div></section>
+</section>
+
+<section class="part" id="modern" role="tabpanel" style="--p:var(--pc)">
+<header class="phead"><div class="in"><p class="pn">618 practice questions</p><h2>Modern life</h2><p>Festivals and faiths, places to know, science and sport: the topics most people find hardest to guess. The arts have a tab of their own.</p></div></header><nav class="sub" role="tablist" aria-label="Subtopics"><a href="#c-year">Festivals</a><a href="#c-places">Places</a><a href="#c-science">Science</a><a href="#c-sport">Sport</a><a href="#c-mix">Mix-ups</a></nav>
+<section class="band" id="c-year" data-qz="customs christian-festivals other-festivals religion"><div class="in"><h3 class="st">The year in festivals</h3><p class="lead">Only Scotland and Northern Ireland have their saint’s day as an official holiday. Public holidays are called bank holidays, when banks and many businesses close.</p>
+<ol class="cal" id="cal"></ol>
+<h4 class="sh">Easter, in March or April</h4>
+<ol class="hop"><li><b>Shrove Tuesday</b><span class="a">The day before Lent: Pancake Day</span></li><li><b>Lent</b><span class="a">The 40 days before Easter. It begins on Ash Wednesday.</span></li><li><b>Good Friday</b><span class="a">Jesus’s death</span></li><li><b>Easter Sunday</b><span class="a">His rising from the dead</span></li></ol>
+<div class="two gap"><div class="box"><h3>Festivals of other faiths</h3><div class="tiles" id="faith" style="grid-template-columns:minmax(0,1fr)"></div></div><div class="box"><h3>Religion in the 2011 Census</h3><div class="share" role="img" aria-label="Christian 59%, no religion 25%, Muslim 4.8%, Hindu 1.5%, Sikh 0.8%, others and no answer the rest"><i style="--c:var(--crown);width:59%"></i><i style="--c:var(--life);width:25%"></i><i style="--c:var(--ire);width:4.8%"></i><i style="--c:var(--war);width:1.5%"></i><i style="--c:var(--faith);width:0.8%"></i><i style="--c:var(--rule);width:8.9%"></i></div>
+<ul class="legend"><li style="--c:var(--crown)">Christian <span class="a">59%</span></li><li style="--c:var(--life)">No religion <span class="a">25%</span></li><li style="--c:var(--ire)">Muslim <span class="a">4.8%</span></li><li style="--c:var(--war)">Hindu <span class="a">1.5%</span></li><li style="--c:var(--faith)">Sikh <span class="a">0.8%</span></li><li style="--c:var(--rule)">Jewish, Buddhist <span class="a">under 0.5% each</span></li></ul>
+<ul class="ppl"><li><b>First Christians in Britain</b><span class="a">3rd and 4th centuries AD</span></li><li><b>Church of England</b><span class="a">Also called the Anglican Church; in Scotland and the US, the Episcopal Church</span></li><li><b>Its spiritual leader</b><span class="a">The Archbishop of Canterbury</span></li></ul></div></div>
+</div></section>
+<section class="band zone" id="c-places" data-qz="places-heritage national-parks"><div class="in"><h3 class="st">Places to know</h3><p class="lead">Landmarks and heritage are the second most asked topic in this part.</p>
+<div class="lmk" data-lmk></div>
+<div class="two"><div class="box"><h3>London landmarks</h3><ul class="ppl"><li><b>Tower of London</b><span class="a">Crown Jewels; Anne Boleyn executed there. Its guides are the Beefeaters, or Yeoman Wardens.</span></li><li><b>Big Ben</b><span class="a">The great bell at the Houses of Parliament</span></li><li><b>Houses of Parliament, St Pancras Station</b><span class="a">Built in the 19th century in the Gothic style. Visiting Parliament is free.</span></li><li><b>London Eye</b><span class="a">Built for the millennium; 135 metres tall. Not a World Heritage Site.</span></li><li><b>Boudicca’s statue</b><span class="a">On Westminster Bridge</span></li><li><b>Cenotaph, Whitehall</b><span class="a">War memorial by Sir Edwin Lutyens</span></li><li><b>Theatreland</b><span class="a">The West End</span></li></ul></div><div class="box"><h3>Places around the UK</h3><ul class="ppl"><li><b>Maiden Castle, Dorset</b><span class="a">Iron Age hill fort</span></li><li><b>Sutton Hoo, Suffolk</b><span class="a">Anglo-Saxon king’s burial with treasure</span></li><li><b>Lincoln Cathedral, York Minster</b><span class="a">Medieval; York Minster is famous for stained glass</span></li><li><b>HMS Victory</b><span class="a">Nelson’s ship, in Portsmouth</span></li><li><b>Clifton Suspension Bridge</b><span class="a">Brunel’s bridge over the Avon Gorge</span></li><li><b>Gardens</b><span class="a">Bodnant is in Wales, Mount Stewart in Northern Ireland</span></li><li><b>SEC Centre</b><span class="a">Glasgow</span></li><li><b>Cowes, Isle of Wight</b><span class="a">The UK’s most famous sailing event</span></li><li><b>Leicester</b><span class="a">Famous for its Diwali celebrations</span></li></ul></div></div>
+</div></section>
+<section class="band" id="c-science" data-qz="science newton"><div class="in"><h3 class="st">Science and inventions</h3><p class="lead">British inventors and discoveries, with the date where the papers ask for one.</p>
+<ul class="sci" id="sci"></ul>
+<div class="solo gap" id="sci2"></div>
+</div></section>
+<section class="band zone" id="c-sport" data-qz="sport-events sport-people leisure"><div class="in"><h3 class="st">Sport and leisure</h3><p class="lead">Sport is the most asked topic in the whole set: 81 questions on events and 41 on sports people.</p>
+<h4 class="sh" style="margin-top:0">Sports people</h4><div id="sppl"></div>
+<h4 class="sh">Sports events at a glance</h4><div class="tiles" id="spt"></div><div class="solo gap" id="lei"></div>
+</div></section>
+<section class="band" id="c-mix"><div class="in"><h3 class="st">Don’t mix these up</h3><p class="lead">Wrong options are often the right answer to a different question.</p>
+<ul class="mix" data-p="c"></ul>
+</div></section>
+</section>
+
+<section class="part" id="arts" style="--p:var(--pe)">
+<header class="phead"><div class="in"><p class="pn">Part of modern life in the official handbook</p><h2>Arts and culture</h2><p>Writers, poets, composers, artists and film-makers. Most questions give a name and ask what they made, or give the work and ask who made it.</p></div></header>
+<nav class="sub" role="tablist" aria-label="Subtopics"><a href="#e-time">Timeline</a><a href="#e-writers">Writers</a><a href="#e-poets">Poets</a><a href="#e-music">Music</a><a href="#e-stage">Theatre</a><a href="#e-art">Art and design</a><a href="#e-awards">Prizes</a><a href="#e-film">Film</a><a href="#e-mix">Mix-ups</a></nav>
+<section class="band" id="e-time" data-qz="writers poets music art"><div class="in"><h3 class="st">The arts across the centuries</h3><p class="lead">Put a name in its century and most wrong options fall away: nobody wrote The Planets in the 1700s.</p>
+<div class="scroll lw" tabindex="0" role="region" aria-label="Arts timeline"><div class="lanes" id="lanes"></div></div><div class="lanesm" id="lanesm"></div>
+<p class="popn">Columns are centuries, not to scale. Each name sits where its best-known work belongs.</p>
+</div></section>
+<section class="band" id="e-writers" data-qz="writers medieval-literature"><div class="in"><h3 class="st">Writers and their books</h3><p class="lead">Each cover is a simple design for this guide, showing a clue to the book or the writer.</p>
+<div class="ills" id="ewr"></div>
+</div></section>
+<section class="band" id="e-poets" data-qz="poets shakespeare"><div class="in"><h3 class="st">Poets, from Beowulf to the trenches</h3><p class="lead">The papers ask which poet wrote about what: monsters, knights, Scotland, nature or war.</p>
+<div class="ills" id="epo"></div>
+<h4 class="sh">Shakespeare: which play is the line from?</h4>
+<div class="tix" id="etk"></div>
+</div></section>
+<section class="band" id="e-music" data-qz="music"><div class="in"><h3 class="st">Composers, oldest first</h3><p class="lead">Read left to right: from the organ at Westminster Abbey to musicals in the West End.</p>
+<div class="ills" id="emu"></div>
+<h4 class="sh">Concerts, awards and venues</h4>
+<div class="ills" id="emu2"></div>
+</div></section>
+<section class="band" id="e-stage" data-qz="theatre festivals-arts"><div class="in"><h3 class="st">Theatre and festivals</h3><p class="lead">London’s West End, a family pantomime, and the two big arts festivals: one in Scotland, one in Wales.</p>
+<div class="ills" id="est"></div>
+</div></section>
+<section class="band" id="e-art" data-qz="art"><div class="in"><h3 class="st">Art and design</h3><p class="lead">The pictures are simple drawings in each artist’s subject for this guide, not their real works.</p>
+<div class="ills" id="ear"></div>
+<h4 class="sh">Designers and galleries</h4>
+<div class="ills" id="ear2"></div>
+</div></section>
+<section class="band" id="e-awards" data-qz="music theatre art"><div class="in"><h3 class="st">Which prize is for what</h3><p class="lead">Six prizes, six art forms. Learn one art form for each and the mix-up questions become easy.</p>
+<div class="awd" id="eaw"></div>
+</div></section>
+<section class="band" id="e-film" data-qz="film"><div class="in"><h3 class="st">Film: directors, their films and the stars</h3><p class="lead">Most film questions name a director and ask for the film, or give a film and its year and ask who made it. The posters are simple designs for this guide, not the real ones.</p>
+<div class="dirs" id="dirs"></div>
+<div class="filmx gap"><div><h4 class="sh" style="margin-top:0">British Oscar winners, and one who has not won</h4><div class="pgal" id="stars"></div></div>
+<div class="box"><h3>Film facts</h3><ul class="ppl"><li><b>First films shown in the UK</b><span class="a">1896</span></li><li><b>Studios flourish</b><span class="a">In the 1930s</span></li><li><b>Ealing Studios</b><span class="a">The oldest working film studio in the world</span></li><li><b>In Which We Serve, 1942</b><span class="a">Raised morale in the Second World War</span></li><li><b>BAFTAs</b><span class="a">The British Academy Film Awards, the UK’s Oscars</span></li><li><b>Britain is strong at</b><span class="a">Special effects and animation</span></li><li><b>Big UK-made series</b><span class="a">Harry Potter and James Bond, among the highest-grossing ever</span></li><li><b>Not a British film</b><span class="a">The Lord of the Rings, made in New Zealand</span></li></ul></div></div>
+</div></section>
+<section class="band" id="e-mix"><div class="in"><h3 class="st">Don’t mix these up</h3><p class="lead">Wrong options are often the right answer to a different question.</p>
+<ul class="mix" data-p="e"></ul>
+</div></section>
+</section>
+
+<section class="part" id="law" role="tabpanel" style="--p:var(--pd)">
+<header class="phead"><div class="in"><p class="pn">629 practice questions</p><h2>Government and law</h2><p>How Parliament and the devolved governments work, the courts, and the everyday rules you live by.</p></div></header><nav class="sub" role="tablist" aria-label="Subtopics"><a href="#d-parl">Parliament</a><a href="#d-dev">Devolution</a><a href="#d-world">UK in the world</a><a href="#d-courts">Courts</a><a href="#d-ages">Ages</a><a href="#d-help">Getting help</a><a href="#d-everyday">Everyday rules</a><a href="#d-community">Community</a><a href="#d-mix">Mix-ups</a></nav>
+<section class="band" id="d-parl" data-qz="parliament elections cabinet-government monarchy"><div class="in"><h3 class="st">How the government fits together</h3><p class="lead">The UK is a parliamentary democracy with an unwritten constitution. Voters choose MPs, and the monarch appoints the government they have chosen.</p>
+<div class="gov">
+<div class="mon"><h3>Monarch</h3><span class="a">King Charles III since 2022; his wife is Queen Camilla. Head of state and Head of the Church of England. Can advise, warn and encourage the Prime Minister. Opens each new session of Parliament. The national anthem is “God Save the King”.</span></div>
+<p class="flow">appoints the government, and life peers on the Prime Minister’s advice</p>
+<div class="parl">
+<div><h3>House of Commons: elected MPs</h3>
+<div class="house">
+<div class="side" style="--c:var(--scot)"><b>Government</b><div class="bench"></div><div class="front"></div><p>Front row: <span class="a">Prime Minister and cabinet, who decide policy</span></p></div>
+<div class="spk"><i></i><b>Speaker</b><p class="a">Chosen by MPs in a secret ballot. Chairs debates. Still an MP with a constituency.</p></div>
+<div class="side" style="--c:var(--war)"><b>Opposition</b><div class="bench"></div><div class="front"></div><p>Front row: <span class="a">the shadow cabinet, who challenge the government</span></p></div>
+</div></div>
+<div class="lords"><h3>House of Lords</h3><p style="margin-top:8px" class="a">Peers are not elected by the people. Some are Church of England bishops. Hereditary peers lost their automatic right to sit in 1999. The Lords check and suggest changes to new laws; they cannot cancel laws.</p></div>
+</div>
+<p class="flow up">voters elect MPs at least every five years</p>
+</div>
+<div class="two gap">
+<div class="box"><h3>Elections</h3><ul class="ppl"><li><b>An MP dies or resigns</b><span class="a">By-election</span></li><li><b>Sent to you before voting</b><span class="a">Poll card</span></li><li><b>Persuading people to vote for a party</b><span class="a">Canvassing</span></li><li><b>Must give balanced coverage</b><span class="a">Radio and television, not newspapers</span></li><li><b>Cannot stand for office</b><span class="a">Armed forces, civil servants, people guilty of certain crimes</span></li><li><b>How MPs are elected</b><span class="a">First past the post: the most votes in a constituency wins</span></li><li><b>What MPs do</b><span class="a">Represent everyone in their constituency and help make laws</span></li><li><b>Contact your MP</b><span class="a">By letter, by phone to their constituency office, or at a surgery</span></li><li><b>Find all your representatives</b><span class="a">At your local library or parliament.uk</span></li><li><b>Watch a debate</b><span class="a">Free: write to your MP for tickets, or queue on the day</span></li></ul></div>
+<div class="box"><h3>Who or what is it?</h3><ul class="ppl"><li><b>Home Secretary</b><span class="a">Crime, policing and immigration</span></li><li><b>Civil servants</b><span class="a">Chosen on merit, politically neutral</span></li><li><b>Local councils</b><span class="a">Democratically elected</span></li><li><b>Hansard</b><span class="a">Official report of Parliament, in large libraries and on parliament.uk</span></li><li><b>Chancellor of the Exchequer</b><span class="a">The economy</span></li><li><b>Cabinet</b><span class="a">About 20 senior MPs; usually meets weekly</span></li><li><b>Leader of the Opposition</b><span class="a">Points out the government’s failures and weaknesses</span></li><li><b>Chequers</b><span class="a">The Prime Minister’s country house</span></li><li><b>Judiciary</b><span class="a">All the judges: they interpret the law and make sure trials are fair</span></li><li><b>Civil service values</b><span class="a">Integrity, honesty, objectivity and impartiality</span></li><li><b>Mayor</b><span class="a">Ceremonial leader of a council</span></li><li><b>Council money</b><span class="a">From central government and local taxes</span></li><li><b>Free press</b><span class="a">Began in 1695</span></li><li><b>10 Downing Street</b><span class="a">Prime Minister’s official home</span></li><li><b>Prime Minister’s Questions</b><span class="a">Every week while Parliament sits</span></li><li><b>MPs’ “surgeries”</b><span class="a">Where you can meet your MP. You can also write or phone.</span></li><li><b>Armed forces</b><span class="a">Not a constitutional institution; the police are</span></li><li><b>BBC</b><span class="a">Independent of the government</span></li><li><b>Commonwealth</b><span class="a">Countries working together on democracy and development</span></li></ul></div>
+</div>
+</div></section>
+<section class="band zone" id="d-dev" data-qz="devolution"><div class="in"><h3 class="st">Who decides what</h3><p class="lead">Devolution is the most asked topic in this part. Learn what stays with the UK government, then the three parliaments side by side.</p>
+<div class="split"><div><h3>UK government</h3><ul class="chips a"><li>Defence</li><li>Immigration</li><li>Foreign affairs</li><li>Social security</li><li>Most taxation</li></ul></div><div><h3>Devolved governments</h3><ul class="chips a"><li>Health</li><li>Education</li><li>Scotland: civil and criminal law, planning</li><li>Northern Ireland: agriculture, environment</li></ul></div></div>
+<h4 class="sh">The three devolved parliaments</h4>
+<div class="three">
+<div class="box"><h3>Scottish Parliament</h3><dl class="kv"><dt>Members</dt><dd class="a">129, called MSPs</dd><dt>Building</dt><dd class="a">Holyrood, Edinburgh</dd><dt>Since</dt><dd class="a">1999</dd><dt>Makes laws on</dt><dd class="a">Health, education, civil and criminal law, planning, and some taxes</dd><dt>To visit</dt><dd class="a">Book a tour through its visitor services</dd></dl></div>
+<div class="box"><h3>Senedd, the Welsh Parliament</h3><dl class="kv"><dt>Members</dt><dd class="a">60 in the official guide, 96 since May 2026. Called Members of the Senedd.</dd><dt>Building</dt><dd class="a">The Senedd, Cardiff Bay</dd><dt>Elected</dt><dd class="a">Every four years</dd><dt>Makes laws on</dt><dd class="a">Education and training, economic development, housing, health and social services</dd><dt>To visit</dt><dd class="a">Contact the Senedd Booking Service</dd></dl></div>
+<div class="box"><h3>Northern Ireland Assembly</h3><dl class="kv"><dt>Members</dt><dd class="a">90, called MLAs</dd><dt>Building</dt><dd class="a">Stormont, Belfast</dd><dt>Elected</dt><dd class="a">By proportional representation. It has been suspended several times.</dd><dt>Makes laws on</dt><dd class="a">Agriculture, environment, health, education</dd><dt>To visit</dt><dd class="a">Through its Education Service or one of your MLAs</dd></dl></div>
+</div>
+<p style="margin-top:14px;max-width:76ch">Defence, foreign affairs, immigration, taxation and social security stay with <span class="a">the UK government</span>, everywhere. Each devolved government has its own civil service.</p>
+</div></section>
+<section class="band" id="d-world" data-qz="international human-rights eu"><div class="in"><h3 class="st">The UK in the world</h3>
+<div class="two">
+<div class="box"><h3>The UK in the world</h3><ul class="ppl"><li><b>Commonwealth</b><span class="a">Countries that choose to work together on democracy and development. Membership is voluntary. Bangladesh is a member; Zimbabwe is not.</span></li><li><b>NATO</b><span class="a">North Atlantic Treaty Organisation</span></li><li><b>UN Security Council</b><span class="a">Recommends action in international crises and threats to peace</span></li><li><b>Council of Europe</b><span class="a">Protects human rights. It cannot make laws; it drew up the European Convention on Human Rights.</span></li><li><b>European Union</b><span class="a">Began as the European Economic Community. The UK joined in 1973 and left on 31 January 2020. UK members of the European Parliament were called MEPs. Norway is not a member.</span></li></ul></div>
+<div class="box"><h3>Human rights and equality</h3><ul class="ppl"><li><b>European Convention on Human Rights</b><span class="a">The UK signed it in 1950</span></li><li><b>Human Rights Act 1998</b><span class="a">Brought the Convention into UK law</span></li><li><b>Rights it protects</b><span class="a">Life, liberty and security, a fair trial, freedom of thought, conscience and religion, free expression</span></li><li><b>Unfair treatment is illegal because of</b><span class="a">Age, disability, sex, pregnancy and maternity, race, religion or belief, sexuality, marital status</span></li></ul></div>
+</div>
+</div></section>
+<section class="band zone" id="d-courts" data-qz="courts jury criminal-civil"><div class="in"><h3 class="st">Courts and the law</h3><p class="lead">Scotland has its own courts, a bigger jury and a third verdict. Magistrates and Justices of the Peace are usually unpaid and need no legal qualifications. The jury decides guilt; the judge decides the penalty.</p>
+<div class="two">
+<div class="box" style="--c:var(--war)"><h3>England, Wales and Northern Ireland</h3><div class="jury" role="img" aria-label="12 jurors" data-n="12"></div><dl class="kv"><dt>Jury</dt><dd class="a">12 people</dd><dt>Verdicts</dt><dd class="a">Guilty or not guilty</dd><dt>Minor crimes</dt><dd class="a">Magistrates’ Court</dd><dt>Serious crimes</dt><dd class="a">Crown Court. The Old Bailey is a famous criminal court.</dd><dt>Civil cases</dt><dd class="a">County Court: divorce, family, contracts, personal injury. The most serious go to the High Court.</dd><dt>Small claims</dt><dd class="a">Up to £10,000 in England and Wales, £5,000 in Northern Ireland</dd><dt>Ages 10 to 17</dt><dd class="a">Youth Court, with specially trained magistrates or a District Judge</dd></dl></div>
+<div class="box" style="--c:var(--scot)"><h3>Scotland</h3><div class="jury" role="img" aria-label="15 jurors" data-n="15"></div><dl class="kv"><dt>Jury</dt><dd class="a">15 people</dd><dt>Verdicts</dt><dd class="a">Guilty, not guilty or not proven</dd><dt>Minor crimes</dt><dd class="a">Justice of the Peace Court</dd><dt>Serious crimes</dt><dd class="a">Sheriff Court. The most serious, such as murder, go to the High Court.</dd><dt>Civil cases</dt><dd class="a">Sheriff Court. The most serious go to the Court of Session.</dd><dt>Small claims</dt><dd class="a">Up to £5,000</dd><dt>Young people</dt><dd class="a">The Children’s Hearings System</dd></dl></div>
+</div>
+<div class="split gap">
+<div><h3>Criminal law: crimes</h3><ul class="chips a"><li>Racial crime</li><li>Carrying any weapon, even for self-defence</li><li>Smoking where banned</li><li>Selling alcohol or tobacco to under-18s</li><li>Harassment over religion or ethnic origin</li><li>Drinking in an alcohol-free zone</li><li>Using illegal drugs</li></ul></div>
+<div><h3>Civil law: disputes</h3><ul class="chips a"><li>Workplace discrimination</li><li>Unfair dismissal</li><li>Faulty goods</li><li>Unpaid rent</li><li>Landlord and tenant: housing law</li></ul></div>
+</div>
+</div></section>
+<section class="band" id="d-ages" data-qz="age-rules youth-courts"><div class="in"><h3 class="st">What you can do at each age</h3>
+<ol class="ages"><li><b>10</b><span class="a">From 10 to 17, cases go to a Youth Court. No public, no names or photos in the media.</span></li><li><b>16</b><span class="a">Ride a moped. Drink alcohol with a meal in a restaurant. Join the National Citizen Service.</span></li><li><b>17</b><span class="a">Drive a car or motorcycle, with a licence.</span></li><li><b>18</b><span class="a">Vote in a general election, stand as an MP, sit on a jury, buy alcohol, bet.</span></li><li><b>70</b><span class="a">Upper age for jury service. Jurors are picked at random from the electoral register.</span></li></ol>
+</div></section>
+<section class="band zone" id="d-help" data-qz="police family-law pets"><div class="in"><h3 class="st">Getting help, and rules at home</h3>
+<div class="two">
+<div class="box"><h3>Who to go to</h3><ul class="ppl"><li><b>Complaint about the police</b><span class="a">A police station, the Chief Constable or the independent body</span></li><li><b>Extremism or terrorism</b><span class="a">Your local police force</span></li><li><b>National Insurance number</b><span class="a">Department for Work and Pensions, with proof of identity and permission to work</span></li><li><b>Minor dispute, little cost</b><span class="a">The small claims procedure, an informal route without lawyers. Ask at the County Court or Sheriff Court.</span></li><li><b>Solicitor’s bill</b><span class="a">Usually based on time spent</span></li><li><b>If you are arrested</b><span class="a">The police must tell you why, and that you can get legal advice</span></li><li><b>Chief Constable</b><span class="a">Appointed by the Police and Crime Commissioner</span></li><li><b>Domestic violence</b><span class="a">The police, the National Domestic Violence Freephone Helpline, Citizens Advice or a solicitor</span></li><li><b>Jury service</b><span class="a">You can be excused for a good reason, such as ill health, or for certain convictions</span></li></ul></div>
+<div class="box"><h3>Rules at home and outside</h3><ul class="dots" style="--c:var(--war)"><li>Violence to a partner is a crime, whoever does it.</li><li>Rape within marriage is a crime.</li><li>Forcing someone to marry is a crime. The Forced Marriage (Civil Protection) Act 2007 brought in Forced Marriage Protection Orders.</li><li>Female genital mutilation is a crime, and so is taking someone abroad for it.</li><li>Arranged marriages are fine when both people agree. Forcing someone to marry is a crime, and courts can make orders to prevent it (in Scotland since <span class="a">2011</span>).</li><li>A dog’s collar must show the <span class="a">owner’s name and address</span>. Owners must keep dogs under control and clean up after them.</li><li>Cruelty to a pet, or neglecting it, is against the law. Vets give vaccinations and treatment.</li></ul></div>
+</div>
+</div></section>
+<section class="band" id="d-everyday" data-qz="driving tax-ni media"><div class="in"><h3 class="st">Everyday rules</h3><p class="lead">Driving, tax and the TV licence come up in almost every paper.</p>
+<div class="three">
+<div class="box"><h3>Driving</h3><ul class="ppl"><li><b>To get a licence</b><span class="a">Pass a knowledge test and a practical test</span></li><li><b>Register a vehicle</b><span class="a">With the DVLA</span></li><li><b>Licence from abroad</b><span class="a">Valid for up to 12 months</span></li><li><b>Over the alcohol limit</b><span class="a">You will be arrested</span></li><li><b>Northern Ireland</b><span class="a">New drivers show an R plate for a year</span></li></ul></div>
+<div class="box"><h3>Tax and National Insurance</h3><ul class="ppl"><li><b>Pay As You Earn (PAYE)</b><span class="a">Your employer takes income tax from your pay for HM Revenue &amp; Customs</span></li><li><b>Also taxed</b><span class="a">Self-employed profits; income from property, savings and dividends; taxable benefits</span></li><li><b>National Insurance pays for</b><span class="a">State pensions and the NHS</span></li><li><b>Too few contributions</b><span class="a">You may not get Jobseeker’s Allowance or a full state pension</span></li></ul></div>
+<div class="box"><h3>TV licence</h3><ul class="ppl"><li><b>Who needs one</b><span class="a">Anyone watching live TV, on any device, including a phone</span></li><li><b>The money</b><span class="a">Pays for the BBC, which is independent of the government</span></li><li><b>Free or cheaper</b><span class="a">Free if you are over 75 and on Pension Credit; half price if you are blind</span></li><li><b>No licence</b><span class="a">A fine of up to £1,000</span></li></ul></div>
+</div>
+</div></section>
+<section class="band zone" id="d-community" data-qz="community"><div class="in"><h3 class="st">Taking part in the community</h3><p class="lead">Charities, volunteering and school life.</p>
+<div class="solo"><div class="box"><h3>In the community</h3><ul class="ppl"><li><b>National Trust</b><span class="a">Protects buildings, coast and countryside. Founded 1895; more than 61,000 volunteers.</span></li><li><b>Friends of the Earth</b><span class="a">Environmental charity</span></li><li><b>NSPCC</b><span class="a">Prevents cruelty to children</span></li><li><b>Shelter, Crisis</b><span class="a">Help homeless people</span></li><li><b>PDSA</b><span class="a">People’s Dispensary for Sick Animals</span></li><li><b>Donating</b><span class="a">Blood treats many injuries and illnesses; living people can also give a kidney</span></li><li><b>Recycling</b><span class="a">Uses less energy for new products and sends less rubbish to landfill</span></li><li><b>Allotment</b><span class="a">Rented land for growing fruit and vegetables</span></li><li><b>School governors</b><span class="a">Set direction, ensure accountability, monitor and evaluate performance. Schools also raise money with sales.</span></li><li><b>Parent or grandparent born abroad</b><span class="a">Nearly 10% of the population</span></li></ul></div></div>
+</div></section>
+<section class="band" id="d-mix"><div class="in"><h3 class="st">Don’t mix these up</h3><p class="lead">Wrong options are often the right answer to a different question.</p>
+<ul class="mix" data-p="d"></ul>
+</div></section>
+</section>
+
+<section class="part" id="before" role="tabpanel" style="--p:var(--life)">
+<section class="band" id="check"><div class="in">
+<h2>Before the test</h2>
+<p class="lead">The real test only covers the official <a href="https://www.gov.uk/life-in-the-uk-test">Guide for New Residents</a>. These are places where the practice site is out of date or loose, so check them in your edition.</p>
+<table class="stack"><thead><tr><th>Where</th><th>The site says</th><th>What to know</th></tr></thead><tbody>
+<tr><td>Exams 8, 10</td><td>The Welsh Parliament has 60 members</td><td><a href="https://senedd.wales/how-we-work/our-role/senedd-election-and-member-changes">96 since May 2026</a></td></tr>
+<tr><td>Exams 6, 9</td><td>Only Northern Ireland uses individual voter registration</td><td><a href="https://www.gov.uk/government/collections/individual-electoral-registration">It replaced household registration in 2014</a></td></tr>
+<tr><td>Exam 1</td><td>The Channel Islands are an overseas territory</td><td>They are a Crown dependency, as exams 12 and 17 say</td></tr>
+<tr><td>Exam 9</td><td>Nelson fought the Spanish fleet</td><td><a href="https://en.wikipedia.org/wiki/Battle_of_Trafalgar">A combined French and Spanish fleet</a></td></tr>
+<tr><td>Exam 16</td><td>Charles II came from the Netherlands to be king</td><td>He returned from exile there. William of Orange also came from the Netherlands.</td></tr>
+<tr><td>Exams 5, 8, 11</td><td>Complaints go to the Independent Police Complaints Commission</td><td>In England and Wales it is now the <a href="https://www.policeconduct.gov.uk/">Independent Office for Police Conduct</a></td></tr>
+<tr><td>Tests</td><td>The Council of Europe has 47 members</td><td><a href="https://www.coe.int/en/web/portal/46-members-states">46 since Russia was expelled in 2022</a></td></tr>
+<tr><td>Tests</td><td>Members of the Senedd are called SMs</td><td><a href="https://senedd.wales/">They are MSs, Members of the Senedd</a>. The official guide still says 60 members; there are 96 since May 2026.</td></tr>
+<tr><td>Tests</td><td>The Booker Prize is for authors from the Commonwealth, Ireland or Zimbabwe</td><td><a href="https://thebookerprizes.com/">Since 2014 any novel written in English and published in the UK or Ireland can win</a>. It has been called the Booker Prize since 2019.</td></tr>
+<tr><td>Tests</td><td>59% said they were Christian in the 2011 Census</td><td>The 2021 Census in England and Wales found 46%. Learn the 2011 figures for the test.</td></tr>
+<tr><td>Tests</td><td>Scottish juries can return “not proven”</td><td>Scotland passed a law in 2025 to abolish it. The test follows the official guide.</td></tr>
+<tr><td>Tests</td><td>India, Pakistan and Ceylon became independent in 1947</td><td>Ceylon’s independence came in February 1948. The official guide says 1947, so answer that.</td></tr>
+<tr><td>Tests</td><td>Dolly the sheep was cloned by Sir Ian Wilmot</td><td>His name is spelled Wilmut</td></tr>
+</tbody></table>
+<p class="note" style="text-align:left;margin-top:24px">This is an independent study aid. It is not made by, or connected to, the Home Office. Built from 90 practice papers: the 40 practice tests and 33 chapter tests on the <a href="https://lifeintheuktestweb.co.uk/tests/">tests page</a> and the 17 exams on the <a href="https://lifeintheuktestweb.co.uk/exams/">exams page</a>. Facts are rewritten in our own words. Test format from <a href="https://www.gov.uk/life-in-the-uk-test/print">GOV.UK</a>.</p>
+<details class="cred"><summary>Photo credits</summary><p>Photos are from Wikimedia Commons, cropped and resized for this guide, under the licences shown. The film posters are simple designs made for this guide.</p><ul id="cred"></ul></details>
+</div></section>
+</section>
+</main></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const L=[
+['scot','Scotland','Scotland stays separate, then shares a king with England, rebels, and gets its own Parliament in the 1990s.'],
+['inv','Invaders','Four waves arrive in order: Romans, Anglo-Saxons, Vikings, Normans. 1066 is the last successful invasion.'],
+['crown','Crown and Parliament','The king loses power step by step, until Parliament leads and the monarch is constitutional.'],
+['faith','Catholic or Protestant','Henry VIII breaks with the Pope. For 150 years, the fight over religion decides who wears the crown.'],
+['ire','Ireland','From the Battle of the Boyne, through famine and the call for independence, to a republic in 1949.'],
+['war','Wars and empire','France is the enemy until Waterloo in 1815, then an ally in the Crimean War and both world wars.'],
+['right','Rights and votes','Freedom from slavery, shorter hours, schooling, then votes: women at 30, women at 21, everyone at 18.'],
+['life','Life, work and ideas','How people lived: farming, plague, printing, new ideas, steam power, and the Swinging Sixties.']];
+const ix=Object.fromEntries(L.map((l,i)=>[l[0],i]));
+const E=['Early Britain','Middle Ages','Tudors and Stuarts','Empire and industry','20th century onwards'];
+// era, year, map name, lines, title, detail, law
+const D=[
+[0,'Stone Age','Hunters','life','Hunter-gatherers are the first people','Farmers follow 6,000 years ago, probably from south-east Europe. Stonehenge (Wiltshire) and Skara Brae (Orkney) are prehistoric sites.'],
+[0,'Bronze Age','Metalwork','life','The Bronze Age','People are skilled metalworkers. They live in roundhouses and bury their dead in tombs called round barrows.'],
+[0,'Iron Age','First coins','life','First coins minted in Britain','Some carry the names of Iron Age kings. Most people are farmers, craft workers or warriors, and speak a Celtic language. Maiden Castle in Dorset is an Iron Age hill fort.'],
+[0,'55 BC','Caesar fails','inv','Julius Caesar’s invasion fails','Britain stays outside the Roman Empire for nearly 100 years.'],
+[0,'AD 43','Claudius wins','inv','Emperor Claudius’s invasion succeeds','Boudicca, queen of the Iceni, leads a rebellion against the Romans. Her statue stands on Westminster Bridge.'],
+[0,'Roman era','Hadrian’s Wall','scot inv','Hadrian’s Wall keeps out the Picts','The Picts were ancestors of the Scottish people. Forts include Housesteads and Vindolanda.'],
+[0,'After 410','Anglo-Saxons','inv','Jutes, Angles and Saxons arrive','The Romans have left. A king is buried with his treasure and armour at Sutton Hoo, Suffolk. The poem Beowulf tells of a hero who fights monsters. St Augustine becomes the first Archbishop of Canterbury.'],
+[0,'789','Viking raids','inv','The Vikings first raid the coast','They come from Denmark and Norway. Settlers in the east and north of England live in the Danelaw; Grimsby and Scunthorpe are Viking names.'],
+[0,'Late 800s','Alfred wins','inv','Alfred the Great defeats the Vikings','The Anglo-Saxon kingdoms in England unite under him. Later, Canute becomes the first Danish king of England.'],
+[1,'1066','Hastings','inv crown','Battle of Hastings: the Norman Conquest','William of Normandy beats Harold. See the Bayeux Tapestry (about 230 feet long), the Domesday Book and the White Tower. The Normans bring feudalism: land in return for service.'],
+[1,'1096–1291','Crusades','war','The Crusades','European Christians fight to control the Holy Land. The Middle Ages, from 1066 to 1485, are a time of almost constant war.'],
+[1,'1215','Magna Carta','crown','Magna Carta','The name means “the Great Charter”. Even the king is subject to the law. It limits his power to tax and protects the nobility.',1],
+[1,'1284','Rhuddlan','war','Statute of Rhuddlan','Edward I annexes Wales to the English Crown.'],
+[1,'1314','Bannockburn','scot','Battle of Bannockburn','Robert the Bruce beats the English. Scotland remains unconquered.'],
+[1,'1300s','Two Houses','crown','Parliament has two Houses','Lords: great landowners and bishops. Commons: knights and wealthy people from towns. Scotland’s Parliament has three Estates: lords, commons and clergy.'],
+[1,'1337–1453','100 Years War','war','Hundred Years War with France','It actually lasted 116 years. Its most famous battle is Agincourt, won by Henry V in 1415.'],
+[1,'1348','Black Death','life','The Black Death','A plague kills one third of the population. Afterwards a new class of landowners, the gentry, appears. Serfs farm a small area of their lord’s land.'],
+[1,'1455–85','Wars of Roses','crown','Wars of the Roses','The House of Lancaster fights the House of York. It ends at the Battle of Bosworth Field in 1485, and Henry VII then cuts the power of the nobles.'],
+[1,'Late 1400s','Caxton prints','life','Caxton prints the first books in England','Norman French and Anglo-Saxon have merged into one English language: “beauty” comes from French, “apple” and “summer” from Anglo-Saxon. Chaucer’s Canterbury Tales are travellers’ stories. Skilled workers come from abroad: weavers from France, engineers from Germany, glass makers from Italy and canal builders from Holland.'],
+[2,'1509–47','New Church','faith','Henry VIII sets up the Church of England','The Pope will not let him divorce Catherine of Aragon, who is too old to give him another son. The movement against the Pope is the Reformation. His six wives are below. He dies in January 1547.'],
+[2,'1553','Bloody Mary','faith','Mary I persecutes Protestants','A devout Catholic, she is called “Bloody Mary”. Her brother Edward VI, before her, was Protestant.'],
+[2,'1560','Protestant','scot faith','Scotland becomes Protestant','Its Parliament ends the Pope’s authority. The Church of Scotland is Presbyterian.'],
+[2,'1588','Armada','faith','England defeats the Spanish Armada','A large fleet sent to restore Catholicism. Sir Francis Drake helps defeat it; his Golden Hind was one of the first ships to sail around the world. Elizabeth I kept her Catholic cousin, Mary, Queen of Scots, prisoner for 20 years before executing her.'],
+[2,'Elizabeth I','America','war','English settlers begin to colonise America','They settle on the east coast. English pride grows and explorers look for new trade routes. Elizabeth, a Protestant, balances the views of Catholics and stricter Protestants.'],
+[2,'1603','James VI and I','scot crown','James VI of Scotland also becomes James I of England','His Bible is the “Authorised Version”. He believes in the Divine Right of Kings: that God appoints the king. Scottish and English Protestants settle Ulster in “plantations”.'],
+[2,'1605','Gunpowder Plot','faith','The Gunpowder Plot fails','Guy Fawkes and other Catholics try to blow up James I in Parliament. Bonfire Night, 5 November, marks its failure.'],
+[2,'1606','Union Flag','scot','The first Union Flag','It joins the crosses of St George and St Andrew. Wales was already united with England, so the Welsh dragon is not on it.'],
+[2,'1642','Civil War','crown','Civil War begins','Charles I tries to rule without Parliament and to bring in a new Prayer Book. Cavaliers fight for the king, Roundheads for Parliament. The king loses at Marston Moor and Naseby.'],
+[2,'1649','Republic','crown','Charles I is executed','England becomes a republic, the Commonwealth. Oliver Cromwell becomes Lord Protector. The Puritans were strict Protestants who wanted simple worship.'],
+[2,'1660','Restored','crown','Charles II returns from exile','Cromwell’s son Richard could not control the army or the government. Charles once escaped by hiding in an oak tree.'],
+[2,'1666','Great Fire','life','Great Fire of London','Sir Christopher Wren designs the new St Paul’s Cathedral.'],
+[2,'1679','Habeas Corpus','crown','Habeas Corpus Act','Nobody can be held prisoner unlawfully: every prisoner has a right to a court hearing.',1],
+[2,'1680–1720','Huguenots','life','Huguenot refugees arrive','They are Protestants from France.'],
+[2,'1688','Glorious Revolution','crown faith','The Glorious Revolution','Protestants invite William of Orange to replace James II. There is no resistance in England. Parliament’s two groups are now the Whigs and the Tories.'],
+[2,'1689','Bill of Rights','crown','Bill of Rights','Confirms the rights of Parliament and the limits of the king’s power. Constitutional monarchy begins.',1],
+[2,'1690','The Boyne','faith ire','Battle of the Boyne','William defeats James II in Ireland.'],
+[2,'After 1690','Glencoe','scot','The MacDonalds of Glencoe are killed','They had not taken the oath to William.'],
+[3,'1721','First PM','crown','Sir Robert Walpole, first Prime Minister','He serves until 1742.'],
+[3,'1745','Prince Charlie','scot','Bonnie Prince Charlie raises an army','Clansmen from the Highlands support him.'],
+[3,'1700s','Enlightenment','life','The Enlightenment','New ideas in politics, philosophy and science. Adam Smith: economics. David Hume: philosophy.'],
+[3,'1700s','Cook','war','James Cook maps the coast of Australia','Britain and France clash over trade overseas.'],
+[3,'After 1745','Clearances','scot','Highland Clearances','Landlords destroy small farms, called crofts, to make space for sheep and cattle.'],
+[3,'1776','America leaves','war','13 American colonies declare independence','“No taxation without representation.”'],
+[3,'1700s–1800s','Steam power','life','Industrial Revolution','Manufacturing takes over from farming as the biggest source of jobs. Steam power drives it, and the Bessemer process mass-produces steel for shipbuilding and the railways. The UK leads the world in coal, iron and cotton cloth. Canals link factories to ports. Brunel builds the Great Western Railway and designs the Clifton Suspension Bridge.'],
+[3,'1801','Union','ire','Ireland joins the union','The United Kingdom of Great Britain and Ireland is formed.'],
+[3,'1805','Trafalgar','war','Battle of Trafalgar','At sea. Admiral Nelson commands the British fleet from HMS Victory, now in Portsmouth, and is killed.'],
+[3,'1815','Waterloo','war','Battle of Waterloo','On land. The Duke of Wellington beats Napoleon. The last battle between Britain and France.'],
+[3,'1832','Reform Act','right','The Reform Act','Abolishes the “rotten” and “pocket” boroughs, gives towns more seats in Parliament and greatly increases the number of voters.',1],
+[3,'1833','Slavery ends','right','Emancipation Act','Abolishes slavery throughout the British Empire. Enslaved people had been taken from West Africa to plantations in America and the Caribbean. Quakers set up the first anti-slavery groups; William Wilberforce campaigned against the trade.',1],
+[3,'1837','Victoria','crown','Victoria becomes queen','She reigns for almost 64 years. The Empire becomes the largest the world has seen, with more than 400 million people, and taxes on imports are cut to promote free trade.'],
+[3,'1840s','Potato famine','ire','Famine in Ireland','The potato crop fails and a million people die.'],
+[3,'1846','Corn Laws','life','Corn Laws repealed','Cheap grain can be imported. This is an example of free trade.',1],
+[3,'1847','10-hour day','right','Factories Act','Women and children may work no more than 10 hours a day.',1],
+[3,'1851','Exhibition','life','The Great Exhibition','In the Crystal Palace, Hyde Park.'],
+[3,'1853–56','Crimean War','war','Crimean War','Britain, Turkey and France against Russia. First war widely covered by the media. Florence Nightingale nurses the soldiers and founds modern nursing.'],
+[3,'Late 1800s','Fenians','ire','The Fenians want full independence','Part of the growing Irish Nationalist movement.'],
+[3,'1899–1902','Boer War','war','Boer War','In South Africa, against the Boers: settlers from the Netherlands.'],
+[4,'1903','Suffragettes','right','Emmeline Pankhurst helps found the WSPU','Born in Manchester in 1858, she had set up the Women’s Franchise League in 1889. The suffragettes use civil disobedience to win the vote.'],
+[4,'1913','Home Rule','ire','Home Rule promised to Ireland','The First World War then delays change.'],
+[4,'1914–18','First World War','ire war right','First World War','Starts after Archduke Franz Ferdinand is assassinated. Britain is with the Allied Powers (France, Russia, Japan, Belgium and Serbia, later Greece, Italy, Romania and the US) against the Central Powers: Germany, Austria-Hungary, the Ottoman Empire and Bulgaria. Ends at 11 am on 11 November 1918. Wilfred Owen and Siegfried Sassoon write poems about it. It delays Irish Home Rule and leads to votes for women.'],
+[4,'1918','Women at 30','right','Women over 30 get the vote','Partly in recognition of their war work.',1],
+[4,'1922','Partition','ire','Ireland is divided in two','The south becomes independent. Northern Ireland stays in the UK, with its own Parliament.'],
+[4,'1928','Women at 21','right','Women vote at 21, the same as men','Ten years after the first votes for women.',1],
+[4,'1930s','Depression','life','The Great Depression','Shipbuilding is badly hit, but new car and aircraft industries grow. Hitler comes to power in Germany in 1933.'],
+[4,'1939–45','Second World War','war','Second World War','Germany invades Poland in 1939. Churchill becomes Prime Minister in May 1940: “blood, toil, tears and sweat”. Then the Dunkirk evacuation by sea, the Battle of Britain in the air, and the Blitz on cities. In 1945 the US drops atomic bombs, from the Manhattan Project, on Hiroshima and Nagasaki. Churchill dies in 1965; in 2002 he is voted the greatest Briton.'],
+[4,'1944','Butler Act','right','Education Act, the “Butler Act”','Free secondary education in England and Wales.',1],
+[4,'1945','Attlee, UN','life','Clement Attlee’s Labour government elected','The United Nations is set up after the war.'],
+[4,'1947','Independence','war','India, Pakistan and Ceylon become independent','The Empire begins to give way to the Commonwealth.'],
+[4,'1948','NHS','life','The NHS is set up','Aneurin (Nye) Bevan leads the work. Britain is exhausted after the war, but a boom follows that lasts until the late 1970s.'],
+[4,'1949','Republic','ire','Ireland becomes a republic','Northern Ireland stays in the UK.'],
+[4,'1960s','Swinging Sixties','life','The Swinging Sixties','The Beatles, the Rolling Stones, British fashion and cinema. Divorce and abortion laws are liberalised. Britain and France develop Concorde, which first carries passengers in 1976.'],
+[4,'1969','Vote at 18','right','Voting age set at 18','Still the age for general elections.',1],
+[4,'1973','EEC','crown','The UK joins the EEC','The European Economic Community was set up by the Treaty of Rome on 25 March 1957. It later becomes the European Union.'],
+[4,'1979–90','Thatcher','right','Margaret Thatcher, first woman Prime Minister','Born in Lincolnshire. She privatises nationalised industries, limits trade union power and works closely with US President Ronald Reagan. The longest-serving Prime Minister of the 20th century.'],
+[4,'1982','Falklands','war','Argentina invades the Falkland Islands','British forces take them back the same year.'],
+[4,'1990s','Peace process','ire','Northern Ireland peace process','John Major, Prime Minister after Thatcher, plays an important part.'],
+[4,'1990–91','Kuwait','war','Britain helps free Kuwait','Iraq had invaded it in 1990. Britain is also involved in the conflict in the former Yugoslavia. Combat troops leave Iraq, after a later war, in 2009.'],
+[4,'1997','Parliament','scot','Tony Blair elected','His Labour government sets up the Scottish Parliament and the Welsh Assembly, which open in 1999.'],
+[4,'2010','Coalition','crown','Conservative and Liberal Democrat coalition','Neither party has a majority, so they govern together. David Cameron, the Conservative leader, becomes Prime Minister and Nick Clegg, the Liberal Democrat leader, his deputy.'],
+[4,'2016','Brexit vote','crown','The UK votes to leave the EU','The referendum is on 23 June 2016. Theresa May follows David Cameron as Prime Minister, and Boris Johnson follows her in July 2019. The UK leaves on 31 January 2020.'],
+[4,'2022','Charles III','crown','Charles III becomes King','After the death of his mother, Queen Elizabeth II. His wife is Queen Camilla.']
+].map((d,i)=>({i,e:d[0],y:d[1],m:d[2],l:d[3].split(' ').map(k=>ix[k]).sort((a,b)=>a-b),t:d[4],d:d[5],law:d[6]}));
+const span=L.map((_,k)=>{const s=D.filter(d=>d.l.includes(k));return [s[0],s[s.length-1]]});
+const col=k=>`var(--${L[k][0]})`;
+let pick='all';
+const on=d=>pick==='all'||(pick==='law'?d.law:d.l.includes(+pick));
+
+/* map: each station moves right until its label clears the last one on that side of its line */
+const pen=document.createElement('canvas').getContext('2d');
+const tw=(t,b)=>{pen.font=(b?'700 ':'')+'13px Cabin,"Gill Sans",sans-serif';return pen.measureText(t).width};
+const place=()=>{const z=L.map(()=>({u:0,d:0,s:-99}));let q=0,er=0;
+for(const d of D){const a=d.l[0],b=d.l[d.l.length-1],w=Math.max(tw(d.y,1),tw(d.m))/2+3;
+let x0=q+(d.e>er?10:3);er=d.e;
+for(const k of d.l)x0=Math.max(x0,z[k].s+20);
+for(let k=a;k<=b;k++){if(k>a)x0=Math.max(x0,z[k].u+6);if(k<b)x0=Math.max(x0,z[k].d+6)}
+const o=[[a,'u'],[b,'d']].map(([k,s])=>[Math.max(x0,z[k][s]+w),k,s]).sort((m,n)=>m[0]-n[0])[0];
+[d.x,d.k,d.s]=o;d.w=w;q=d.x;
+for(const k of d.l)z[k].s=d.x;
+for(let k=a;k<=b;k++){if(k>a)z[k].u=Math.max(z[k].u,d.x+6);if(k<b)z[k].d=Math.max(z[k].d,d.x+6)}
+z[d.k][d.s]=d.x+w}
+return Math.max(...D.map(d=>d.x+d.w))};
+const draw=()=>{
+const s=$('m'),P=114,R=84,T=34,H=T+R*8+6,full=place(),box=s.parentNode.clientWidth,need=Math.ceil(P+8+full),W=Math.max(need,Math.min(box,1400));
+$('map').classList.toggle('wide',need>box);s.style.width=W+'px';
+const X=c=>P+4+(W-P-8)*c/full,Y=k=>T+R*k+R/2;
+s.setAttribute('height',H);s.setAttribute('viewBox',`0 0 ${W} ${H}`);
+let o='';
+E.forEach((n,e)=>{const lo=D.filter(d=>d.e===e-1).pop(),hi=D.filter(d=>d.e===e).pop(),nx=D.find(d=>d.e===e+1),a=e?(lo.x+D.find(d=>d.e===e).x)/2:0,z=nx?(hi.x+nx.x)/2:full;
+o+=`<rect x="${X(a)}" y="0" width="${X(z)-X(a)}" height="${H}" fill="${e%2?'transparent':'var(--zone)'}"/><text class="er" x="${X(a)+8}" y="21">${n}</text>`});
+L.forEach((l,k)=>{const [a,b]=span[k],dim=pick!=='all'&&pick!=='law'&&+pick!==k;
+const w=l[1].split(' '),two=l[1].length>12?[w.slice(0,Math.ceil(w.length/2)).join(' '),w.slice(Math.ceil(w.length/2)).join(' ')]:[l[1]];
+o+=`<g class="ln${dim?' off':''}" data-k="${k}" tabindex="0" role="button" aria-label="Follow ${l[1]}"><rect x="0" y="${Y(k)-24}" width="${P-12}" height="48" fill="transparent"/><rect x="0" y="${Y(k)-17}" width="8" height="34" rx="4" fill="${col(k)}"/>${two.map((t,i)=>`<text class="nm" x="18" y="${Y(k)+5+(i-(two.length-1)/2)*18}">${t}</text>`).join('')}<line x1="${X(a.x)}" x2="${X(b.x)}" y1="${Y(k)}" y2="${Y(k)}" stroke="${col(k)}" stroke-width="8" stroke-linecap="round"/></g>`});
+const used=L.map(()=>({u:[],d:[]}));
+const free=(k,sd,x,w)=>used[k][sd].every(([a,b])=>x+w/2+1<a||x-w/2-1>b);
+let mid='',top='';
+const order=[...D].sort((a,b)=>b.l.length-a.l.length||a.i-b.i);
+for(const d of order){const x=X(d.x),a=d.l[0],b=d.l[d.l.length-1],x2=d.l.length>1;
+if(x2)for(let k=a;k<=b;k++){if(k>a)used[k].u.push([x-4,x+4]);if(k<b)used[k].d.push([x-4,x+4])}
+let lab='';const other=d.k===a&&d.s==='u'?[b,'d']:[a,'u'];
+const tries=[[d.k,d.s,1],[...other,1],[d.k,d.s,0],[...other,0]];
+for(const [k,sd,f] of tries){const w=f?d.w*2-5:tw(d.y,1);if(free(k,sd,x,w)){used[k][sd].push([x-w/2,x+w/2]);const y=Y(k);
+lab=sd==='u'?`<text class="yr" text-anchor="middle" x="${x}" y="${f?y-27:y-14}">${d.y}</text>${f?`<text class="nmx" text-anchor="middle" x="${x}" y="${y-13}">${d.m}</text>`:''}`:`<text class="yr" text-anchor="middle" x="${x}" y="${y+23}">${d.y}</text>${f?`<text class="nmx" text-anchor="middle" x="${x}" y="${y+37}">${d.m}</text>`:''}`;break}}
+const g=`<g class="st${on(d)?'':' off'}" data-i="${d.i}" tabindex="0" role="button" aria-label="${d.y}: ${d.t}"><title>${d.y}: ${d.t}</title>${x2?`<line x1="${x}" x2="${x}" y1="${Y(a)}" y2="${Y(b)}" stroke="var(--ink)" stroke-width="6"/>`:''}${d.l.map(k=>`<circle cx="${x}" cy="${Y(k)}" r="${x2?8:6}" fill="var(--bg)" stroke="${x2?'var(--ink)':col(k)}" stroke-width="${x2?4:3.5}"/>`).join('')}${lab}</g>`;
+x2?top+=g:mid+=g}
+s.innerHTML=o+mid+top};
+
+/* vertical route */
+const lanes=d=>{let h='';L.forEach((_,k)=>{const [a,b]=span[k],p=`calc(var(--g)*${k+.5})`;
+if(d.i>=a.i&&d.i<=b.i)h+=`<s style="--c:${col(k)};left:${p};top:${d.i===a.i?'22px':0};${d.i===b.i?'height:22px':'bottom:0'}"></s>`});
+const a=d.l[0],b=d.l[d.l.length-1];
+if(b>a)h+=`<u style="left:calc(var(--g)*${a+.5});width:calc(var(--g)*${b-a})"></u>`;
+return h+d.l.map(k=>`<em class="${b>a?'x':''}" style="--c:${col(k)};left:calc(var(--g)*${k+.5})"></em>`).join('')};
+$('route').innerHTML=E.map((n,e)=>{const f=D.find(d=>d.e===e);
+const bars=L.map((_,k)=>f.i>span[k][0].i&&f.i<=span[k][1].i?`<s style="--c:${col(k)};left:calc(var(--g)*${k+.5});top:0;bottom:0"></s>`:'').join('');
+return `<section data-e="${e}"><h3 class="era"><span class="ln8">${bars}</span><b>${n}</b></h3><ol>${D.filter(d=>d.e===e).map(d=>`<li class="ev" id="ev-${d.i}"><span class="ln8" aria-hidden="true">${lanes(d)}</span><time>${d.y}</time><div class="tx"><h4><span class="a">${d.t}</span>${d.law?'<span class="law">Law</span>':''}</h4><p><span class="a">${d.d}</span></p></div></li>`).join('')}</ol></section>`}).join('');
+$('key').innerHTML=`<button data-p="all">All events</button>`+L.map((l,k)=>`<button data-p="${k}"><i style="--c:${col(k)}"></i>${l[1]}</button>`).join('')+`<button data-p="law">Laws</button>`;
+const set=p=>{pick=String(p);
+for(const b of $('key').children)b.setAttribute('aria-pressed',b.dataset.p===pick);
+$('gist').textContent=pick==='all'?'All eight lines together. A bar across the lines marks an event that belongs to more than one story.':pick==='law'?'Laws before 1700 limit the king. Laws after 1800 mostly protect people or give them rights.':L[+pick][2];
+for(const d of D)$('ev-'+d.i).hidden=!on(d);
+for(const s of $('route').children)s.hidden=!D.some(d=>d.e===+s.dataset.e&&on(d));
+draw()};
+$('key').addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(b.dataset.p)});
+const go=e=>{const st=e.target.closest('.st'),ln=e.target.closest('.ln');
+if(st){const i=st.dataset.i;if(!on(D[i]))set('all');const r=$('ev-'+i);document.querySelectorAll('.hit').forEach(x=>x.classList.remove('hit'));r.classList.add('hit');r.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'})}
+else if(ln)set(pick===ln.dataset.k?'all':ln.dataset.k)};
+$('m').addEventListener('click',go);
+$('m').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(e)}});
+
+/* bars */
+const BARS_UNUSED=[['Devolved governments',85],['Sports and events',81],['Parliament',62],['Landmarks and heritage',55],['Science and inventions',54],['Values and principles',48],['Courts',44],['Film',43],['Customs and holidays',42],['Sports people',41],['Community and charities',41],['Elections',40],['International bodies',38],['Festivals of other faiths',37],['Population',36],['Government and cabinet',34]].map(([t,n])=>`<li><span>${t}</span><i style="width:${n/85*100}%"></i><b>${n}</b></li>`).join('');
+$('over').innerHTML=[['values','Values and the UK','pa',156,'The principles everyone shares, the four nations and who lives where.',[['Values and principles',48],['Population',36],['Geography and capitals',31],['What the UK is',28]]],['history','History','pb',739,'Eight storylines from the Stone Age to Charles III, with the laws that changed Britain.',[['Henry VIII',32],['Second World War',31],['Civil War and republic',28],['Stone and Bronze Ages',26]]],['modern','Modern life','pc',618,'Festivals, places, science and sport, with the arts in a tab of their own.',[['Sports and events',81],['Landmarks and heritage',55],['Science and inventions',54],['Film',43]]],['law','Government and law','pd',629,'Parliament, devolution, the courts and everyday rules.',[['Devolved governments',85],['Parliament',62],['Courts',44],['Community and charities',41]]]].map(p=>`<a class="pcard" href="#${p[0]}" style="--p:var(--${p[2]})"><b class="n">${p[3]}<span>questions</span></b><h3>${p[1]}</h3><p>${p[4]}</p><ul class="mini">${p[5].map(t=>`<li><span>${t[0]}</span><span class="tr"><i style="width:${t[1]/85*100}%"></i></span><b>${t[1]}</b></li>`).join('')}</ul><span class="go">Open this part</span></a>`).join('');
+document.querySelectorAll('.jury').forEach(j=>j.innerHTML='<i></i>'.repeat(+j.dataset.n));
+
+/* nations */
+const pet=(n,r,f)=>Array.from({length:n},(_,i)=>f(i*360/n)).join('');
+const F={
+rose:`<svg viewBox="0 0 80 80" aria-hidden="true">${pet(5,0,a=>`<path d="M40 40L33 8L47 8Z" fill="#2f8f4e" transform="rotate(${a+36} 40 40)"/>`)}${pet(5,0,a=>`<circle cx="40" cy="23" r="14" fill="#d4242b" transform="rotate(${a} 40 40)"/>`)}${pet(5,0,a=>`<circle cx="40" cy="31" r="8" fill="#f4848a" transform="rotate(${a} 40 40)"/>`)}<circle cx="40" cy="40" r="6" fill="#f0c03a"/></svg>`,
+thistle:`<svg viewBox="0 0 80 80" aria-hidden="true"><path d="M40 50V78" stroke="#2f8f4e" stroke-width="5"/><path d="M40 70Q22 68 14 54Q32 54 40 66Q48 54 66 54Q58 68 40 70" fill="#2f8f4e"/>${[-40,-26,-13,0,13,26,40].map(a=>`<path d="M36 38L40 4L44 38Z" fill="#8b46b5" transform="rotate(${a} 40 42)"/>`).join('')}<ellipse cx="40" cy="43" rx="16" ry="13" fill="#3da763"/><path d="M28 38L52 50M28 50L52 38M40 30V56" stroke="#1f6b39" stroke-width="2"/></svg>`,
+daffodil:`<svg viewBox="0 0 80 80" aria-hidden="true">${pet(6,0,a=>`<ellipse cx="40" cy="19" rx="10" ry="18" fill="#f7cf2e" stroke="#d9a800" transform="rotate(${a} 40 40)"/>`)}<circle cx="40" cy="40" r="15" fill="#f08a1c"/><circle cx="40" cy="40" r="9" fill="#c9610a"/></svg>`,
+shamrock:`<svg viewBox="0 0 80 80" aria-hidden="true"><path d="M40 42Q42 62 52 76" stroke="#11874a" stroke-width="5" fill="none"/>${[0,120,240].map(a=>`<path d="M40 42C22 30 22 8 34 8Q40 8 40 14Q40 8 46 8C58 8 58 30 40 42Z" fill="#19a35c" stroke="#0c6b39" transform="rotate(${a} 40 42)"/>`).join('')}</svg>`};
+$('nat').innerHTML=[['England','rose','Rose','London','St George','23 April','Church of England','Lake District, its largest park; Stonehenge, Wiltshire; Eden Project, Cornwall: giant greenhouses. Food: roast beef'],['Scotland','thistle','Thistle','Edinburgh','St Andrew','30 November, a holiday','Church of Scotland, Presbyterian','Loch Lomond; Skara Brae, Orkney; Crathes and Inveraray castles; St Andrews, home of golf. Gaelic in parts of the Highlands and Islands. Food: haggis'],['Wales','daffodil','Daffodil','Cardiff','St David','1 March','None established','Snowdonia; Swansea; Bodnant Garden. A dragon on its flag. Welsh is taught in schools. Food: Welsh cakes'],['Northern Ireland','shamrock','Shamrock','Belfast','St Patrick','17 March, a holiday','None established','Giant’s Causeway; Mount Stewart garden. Food: Ulster fry']].map(n=>`<div class="box na">${F[n[1]]}<h3>${n[0]}</h3><dl class="kv">${['Flower','Capital','Saint','Day','Church','Know'].map((k,i)=>`<dt>${k}</dt><dd class="a">${n[i+2]}</dd>`).join('')}</dl></div>`).join('');
+
+/* calendar */
+const C={January:[['1–2','New Year; both days are holidays in Scotland']],February:[['14','Valentine’s Day']],March:[['1','St David’s Day, Wales'],['17','St Patrick’s Day, Northern Ireland']],April:[['1','April Fool’s Day, jokes until midday'],['14','Vaisakhi: Sikhs mark the founding of the Khalsa'],['23','St George’s Day, England']],October:[['31','Halloween: carved pumpkins']],November:[['5','Bonfire Night: the Gunpowder Plot failed'],['11','Remembrance Day: two minutes’ silence at 11 am; poppies'],['30','St Andrew’s Day, Scotland']],December:[['24','Christmas Eve'],['25','Christmas Day'],['26','Boxing Day'],['31','Hogmanay, Scotland; “Auld Lang Syne”']]};
+$('cal').innerHTML='January February March April May June July August September October November December'.split(' ').map(m=>`<li class="${C[m]?'':'no'}"><h4>${m}</h4>${(C[m]||[]).map(x=>`<p><b>${x[0]}</b> <span class="a">${x[1]}</span></p>`).join('')}</li>`).join('');
+
+/* people */
+$('sci').innerHTML=[['Isaac Newton','Gravity','<path d="M20 12c-8-5-14 2-12 11s8 12 12 9c4 3 10 0 12-9s-4-16-12-11zM20 12c0-4 2-7 5-8"/>'],['John Logie Baird','Television, 1920s','<rect x="5" y="11" width="30" height="21" rx="3"/><path d="M13 3l7 8 7-8M12 36h16"/><rect x="10" y="16" width="16" height="11"/>'],['Sir Frank Whittle','Jet engine, 1930s','<path d="M6 12h18l10 5v6l-10 5H6z"/><ellipse cx="7" cy="20" rx="4" ry="9"/><path d="M14 15v10M20 15v10M36 17h3M36 23h3"/>'],['Alan Turing','Turing machine, 1930s','<path d="M2 22h36M2 32h36M8 22v10M16 22v10M24 22v10M32 22v10"/><path d="M20 19l-5-7h10zM20 12V5"/>'],['Sir Robert Watson-Watt','Radar','<path d="M8 8c-2 14 8 24 22 22zM19 19l8-8M15 29l-5 8h14"/><circle cx="28" cy="10" r="2"/><path d="M32 4c3 2 4 5 3 9"/>'],['Ernest Rutherford','Led the team that first split the atom','<circle cx="20" cy="20" r="3"/><ellipse cx="20" cy="20" rx="17" ry="7"/><ellipse cx="20" cy="20" rx="17" ry="7" transform="rotate(60 20 20)"/><ellipse cx="20" cy="20" rx="17" ry="7" transform="rotate(120 20 20)"/>'],['Francis Crick','Structure of DNA, 1953','<path d="M12 3c0 11 16 12 16 23 0 5-3 8-4 11M28 3c0 11-16 12-16 23 0 5 3 8 4 11M13 8h14M16 12h8M14 22h12M12 27h16M14 32h12"/>'],['Sir Tim Berners-Lee','World Wide Web','<circle cx="20" cy="20" r="16"/><ellipse cx="20" cy="20" rx="7" ry="16"/><path d="M4 20h32M7 11h26M7 29h26"/>'],['Sir Alexander Fleming','Penicillin, 1928','<circle cx="20" cy="20" r="16"/><circle cx="20" cy="20" r="12"/><circle cx="15" cy="16" r="3"/><circle cx="25" cy="23" r="2.5"/><circle cx="24" cy="14" r="1.5"/><circle cx="15" cy="25" r="1.5"/>'],['Sir Christopher Cockerell','Hovercraft, 1950s','<path d="M4 27h32l-3 6H7z"/><path d="M9 27v-8h17l7 8"/><path d="M14 19v-5h7v5M31 13v6"/><circle cx="31" cy="10" r="2.5"/>'],['James Goodfellow','Cash machine (ATM)','<rect x="6" y="4" width="28" height="32" rx="2"/><rect x="11" y="9" width="18" height="10"/><path d="M12 24h16M14 29h12"/><path d="M16 36v-3h8v3"/>'],['Ian Wilmut and Keith Campbell','Dolly the sheep, the first cloned mammal','<ellipse cx="18" cy="21" rx="12" ry="8"/><path d="M9 15c-1-3 2-5 4-3M15 13c0-3 5-3 5 0M21 13c1-3 5-2 5 1"/><circle cx="33" cy="18" r="4"/><path d="M11 28v7M16 29v6M21 29v6M26 28v7"/>']].map(s=>`<li><svg viewBox="0 0 40 40" aria-hidden="true">${s[2]}</svg><b>${s[0]}</b><span class="a">${s[1]}</span></li>`).join('');
+const grp=(id,G)=>$(id).innerHTML=G.map(g=>`<div class="box"><h3>${g[0]}</h3><ul class="ppl">${g[1].map(r=>`<li><b>${r[0]}</b><span class="a">${r[1]}</span></li>`).join('')}</ul></div>`).join('');
+grp('sci2',[['More science',[['Sir Peter Mansfield','Co-invented the MRI scanner'],['John Macleod','Scottish doctor who co-discovered insulin'],['Sir Robert Edwards, Patrick Steptoe','Pioneered IVF'],['Harrier jump jet','Takes off vertically'],['Television','First broadcast 1932; the BBC’s regular service began in 1936'],['Not British inventions','The mobile phone; radioactivity is not 20th-century British'],['Isaac Newton','From Lincolnshire; studied at Cambridge']]]]);
+grp('lei',[['Leisure',[['Soap operas','Coronation Street and EastEnders'],['Pub games','Darts and pool'],['Shops','Most open seven days a week'],['National Lottery','Draws every week'],['Pubs','Usually open at 12 noon on Sundays'],['Countryside','Walking, camping and fishing'],['Social media','Facebook and Twitter']]]]);
+const MIX=[['a','Belfast','Capital of Northern Ireland, in the UK.','Dublin','Capital of the Republic of Ireland, not in the UK.'],['a','Great Britain','England, Scotland and Wales.','United Kingdom','Great Britain and Northern Ireland.'],['a','Crown dependencies','Channel Islands, Isle of Man: linked to the UK, not part of it.','Overseas territories','St Helena, Falkland Islands.'],
+['b','Trafalgar','At sea. Nelson, who died there.','Waterloo','On land, 1815. Wellington beat Napoleon.'],['b','Charles I','Executed in 1649.','Charles II','Hid in an oak tree. King again from 1660.'],['b','William the Conqueror','From Normandy, 1066.','William of Orange','From the Netherlands, 1688.'],['b','Julius Caesar','First Roman invasion. It failed.','Claudius','The Roman invasion that succeeded.'],['b','Lancaster and York','Wars of the Roses.','Cavaliers and Roundheads','Civil War.'],['b','Domesday Book','William’s survey of towns, land and animals.','Magna Carta','1215. Limited the king’s power.'],['b','Reformation','Against the Pope, 1500s.','Enlightenment','New ideas and science, 1700s.'],['b','Elizabeth I','Protestant.','Mary, Queen of Scots','Her Catholic cousin.'],['b','Dunkirk','Evacuation by sea, 1940.','Battle of Britain','Fought in the air, 1940.'],['b','Huguenots','French Protestant refugees.','Boers','Dutch settlers in South Africa.'],
+['c','Monarch','Head of the Church of England.','Archbishop of Canterbury','Its spiritual leader.'],['c','Eid al-Fitr','Ends Ramadan.','Eid ul Adha','Ibrahim’s sacrifice; an animal is sacrificed.'],['c','Rugby union','Six Nations.','Rugby league','Super League.'],['c','Sir Francis Chichester','Sailed alone round the world, 1966 to 1967.','Sir Robin Knox-Johnston','First to do it without stopping.'],['e','Gainsborough','Portraits in country settings.','Turner','Landscapes.'],['e','Handel','Messiah; wrote for George I and II.','Holst','The Planets.'],['e','Hitchcock','The 39 Steps.','David Lean','Brief Encounter; Lawrence of Arabia.'],
+['d','Scottish Parliament','129 MSPs, Edinburgh.','Senedd','60 members in the guide, Cardiff Bay.'],['d','Crown Court','Serious crimes, England, Wales, NI.','County Court','Civil cases: divorce, contracts, injury.'],['d','Criminal law','Crimes, such as carrying a weapon.','Civil law','Disputes, such as faulty goods or unpaid rent.'],
+['e','Brit Awards','Best British group and best solo artist.','Mercury Prize','Best album from the UK and Ireland.'],['e','Olivier Awards','Theatre.','BAFTAs','Film.'],['e','Booker Prize','Fiction.','Turner Prize','Contemporary art.'],['e','Gilbert and Sullivan','Comic operas, such as The Mikado.','Andrew Lloyd Webber','Musicals, such as Jesus Christ Superstar.'],['e','Robert Burns','“Auld Lang Syne”. Scotland’s Bard.','William Wordsworth','“The Daffodils”. Nature.'],['e','The Fringe','Arts festival in Edinburgh.','National Eisteddfod','Music, dance and art in Wales, mostly in Welsh.'],['e','Wilfred Owen','First World War poems.','Sir Walter Scott','Poems and novels of Scotland.'],
+['w','Anne Boleyn','2nd wife. English. Mother of Elizabeth I. Executed at the Tower of London.','Anne of Cleves','4th wife. German princess, married for political reasons. Divorced.'],['w','Catherine of Aragon','1st wife. Spanish princess. Mother of Mary. Divorced.','Catherine Howard','5th wife. Anne Boleyn’s cousin. Executed.'],['w','Catherine Howard','5th wife. Anne Boleyn’s cousin. Executed.','Catherine Parr','6th wife. A widow. Outlived Henry.'],['w','Mary I','Daughter of Catherine of Aragon. Catholic: “Bloody Mary”.','Elizabeth I','Daughter of Anne Boleyn. Protestant.']];
+for(const u of document.querySelectorAll('.mix[data-p]'))u.innerHTML=MIX.filter(m=>m[0]===u.dataset.p).map(m=>`<li><div><b>${m[1]}</b><span class="a">${m[2]}</span></div><div><b>${m[3]}</b><span class="a">${m[4]}</span></div></li>`).join('');
+document.querySelectorAll('.stack td').forEach(c=>c.dataset.l=c.closest('table').rows[0].cells[c.cellIndex].textContent);
+
+/* population, flags, film and sport */
+{
+const POP=[['Slow growth','The start of each century. It took 200 years to double.',[['1600',4.1,'Just over 4 million'],['1700',5,'5 million'],['1801',8,'8 million']]],
+['Industrial boom','Every 50 years from 1851. It doubled in just 50 years.',[['1851',20,'20 million'],['1901',40,'40 million'],['1951',50,'50 million']]],
+['Recent years','It passed 60 million between 2005 and 2010.',[['1998',57,'57 million'],['2005',59.8,'Just under 60 million'],['2010',62.3,'Just over 62 million']]]];
+$('popb').innerHTML=POP.map((g,n)=>`<section class="pgrp"><p class="pgh"><b><em>${n+1}</em>${g[0]}</b><small>${g[1]}</small></p><ol aria-label="${g[0]}: UK population by year">${g[2].map(r=>`<li><time>${r[0]}</time><div><i style="--v:${r[1]}"></i><span class="a">${r[2]}</span></div></li>`).join('')}</ol></section>`).join('');
+const W=[[84,'w1','England'],[8,'w2','Scotland'],[5,'w3','Wales'],[3,'w4','Northern Ireland']];
+$('waf').innerHTML=W.map(w=>Array.from({length:w[0]},()=>`<i style="--c:var(--${w[1]})" title="${w[2]}"></i>`).join('')).join('');
+const R='#c8102e',B='#012169';
+const FL=[['St George’s cross','England: an upright red cross on white',`<rect width="60" height="36" fill="#fff"/><path d="M0 18h60M30 0v36" stroke="${R}" stroke-width="7"/>`],
+['St Andrew’s cross','Scotland: a diagonal white cross on blue',`<rect width="60" height="36" fill="#0065bd"/><path d="M0 0l60 36M60 0L0 36" stroke="#fff" stroke-width="7"/>`],
+['St Patrick’s cross','Ireland: a diagonal red cross on white',`<rect width="60" height="36" fill="#fff"/><path d="M0 0l60 36M60 0L0 36" stroke="${R}" stroke-width="5"/>`]];
+$('flags').innerHTML=FL.map((f,i)=>`${i?'<span class="op" aria-hidden="true">+</span>':''}<figure class="flag"><svg viewBox="0 0 60 36" role="img" aria-label="${f[0]}">${f[2]}</svg><figcaption><b class="a">${f[0]}</b>${f[1]}</figcaption></figure>`).join('')+`<span class="op" aria-hidden="true">=</span><figure class="flag big"><svg viewBox="0 0 60 30" role="img" aria-label="The Union Flag"><clipPath id="uf"><rect width="60" height="30"/></clipPath><g clip-path="url(#uf)"><rect width="60" height="30" fill="${B}"/><path d="M0 0l60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30M60 0L0 30" stroke="${R}" stroke-width="2"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="${R}" stroke-width="6"/></g></svg><figcaption><b>The Union Flag, or Union Jack</b>First made in 1606, joining the crosses of England, Scotland and Ireland</figcaption></figure>`;
+
+const M={steps:'<path d="M8 70h16V58h16V46h16V34h16V22h20" fill="none" stroke-width="5"/>',
+ship:'<path d="M6 54h88l-12 14H18z"/><path d="M28 54V42h14v-9h10v9h14v12z"/><path d="M64 46h22" fill="none" stroke-width="3"/><path d="M2 76q8-6 16 0t16 0 16 0 16 0 16 0 16 0" fill="none" stroke-width="3"/>',
+clock:'<circle cx="50" cy="36" r="25" fill="none" stroke-width="5"/><path d="M50 36V20M50 36l12 8" fill="none" stroke-width="4"/><circle cx="18" cy="72" r="6"/><circle cx="32" cy="68" r="8"/><circle cx="48" cy="72" r="6"/>',
+dunes:'<circle cx="64" cy="28" r="15"/><path d="M0 62q24-20 50-6t50-10v34H0z"/>',
+track:'<path d="M50 6c9 10 11 18 3 27 2-8-6-11-6-17-6 6-8 13-2 19-11-4-11-17 5-29z"/><path d="M0 76q50-42 100-34M0 68q50-42 100-34M0 60q50-42 100-34" fill="none" stroke-width="3"/>',
+field:'<circle cx="50" cy="38" r="17"/><path d="M0 62h100M0 70h100M0 78h100" fill="none" stroke-width="3"/>',
+rings:'<g fill="none" stroke-width="4"><circle cx="24" cy="40" r="12"/><circle cx="41" cy="40" r="12"/><circle cx="58" cy="40" r="12"/><circle cx="75" cy="40" r="12"/></g>',
+cheese:'<path d="M12 62L84 34v28z"/><path d="M12 62L84 34l-10-9z" opacity=".65"/><g style="fill:var(--pb1);stroke:none"><circle cx="66" cy="50" r="5"/><circle cx="44" cy="55" r="3.5"/><circle cx="76" cy="57" r="2.5"/></g>',
+hat:'<path d="M30 46a20 18 0 0 1 40 0z"/><path d="M18 48h64q0 7-9 7H27q-9 0-9-7z"/><path d="M80 78V40a8 8 0 0 0-16 0" fill="none" stroke-width="4"/>'};
+const DIR=[['alfred-hitchcock','Sir Alfred Hitchcock','Suspense films. He later worked in Hollywood, and died in 1980.',[['The 39 Steps','1935','#1d2430','#e9dcb5','steps']]],
+['david-lean','Sir David Lean','Directed British classics over four decades.',[['In Which We Serve','1942','#22364c','#dbe6ee','ship','With Noël Coward'],['Brief Encounter','1945','#3d2a34','#f2d9c9','clock'],['Lawrence of Arabia','1962','#c46a24','#fff2d8','dunes']]],
+['hugh-hudson','Hugh Hudson','',[['Chariots of Fire','1981','#9c1d24','#ffd9a6','track']]],
+['roland-joffe','Roland Joffé','',[['The Killing Fields','1984','#26311b','#ec5a32','field']],'50% 0%'],
+['mike-newell','Mike Newell','',[['Four Weddings and a Funeral','1994','#f2ede2','#6b5217','rings']]],
+['nick-park','Nick Park','Animated films. He has won four Oscars, three of them for Wallace and Gromit.',[['Wallace and Gromit','From 1989','#236b93','#ffd54f','cheese']]],
+['charlie-chaplin','Charlie Chaplin','Actor and director, famous for silent films.',[['The tramp','His best-known character','#141414','#eeeeee','hat']]]];
+$('dirs').innerHTML=DIR.map(d=>`<article class="dir"${d[4]?` style="--op:${d[4]}"`:''}><img src="img/${d[0]}.jpg" alt="${d[1]}" loading="lazy" width="208" height="260"><div><h4>${d[1]}</h4>${d[2]?`<p>${d[2]}</p>`:''}<div class="pos">${d[3].map(f=>`<figure class="po" style="--pb1:${f[2]};--pf:${f[3]}"><div><svg viewBox="0 0 100 80" aria-hidden="true">${M[f[4]]}</svg><b class="a">${f[0]}</b><span>${f[1]}</span></div>${f[5]?`<figcaption>${f[5]}</figcaption>`:''}</figure>`).join('')}</div></div></article>`).join('');
+const card=(c,p)=>`<figure class="pc${c[4]?' no':''}" style="${c[5]?`--op:${c[5]};`:''}--p:${p}"><img src="img/${c[0]}.jpg" alt="${c[1]}" loading="lazy" width="300" height="375"><figcaption><b>${c[1]}</b>${c[2]?`<em>${c[2]}</em>`:''}<span class="a">${c[3]}</span></figcaption></figure>`;
+$('stars').innerHTML=[['colin-firth','Colin Firth','Oscar 2011','The King’s Speech'],['anthony-hopkins','Sir Anthony Hopkins','Oscars 1992, 2021','Two Best Actor awards'],['judi-dench','Dame Judi Dench','Oscar 1999','Shakespeare in Love'],['kate-winslet','Kate Winslet','Oscar 2009','The Reader'],['tilda-swinton','Tilda Swinton','Oscar 2008','Michael Clayton'],['emily-watson','Emily Watson','No Oscar','Nominated twice but has not won',1]].map(c=>card(c,'var(--pc)')).join('');
+const SP=[['Athletics',[['roger-bannister','Sir Roger Bannister','1954','First mile in under four minutes'],['mary-peters','Dame Mary Peters','1972','Olympic gold in the pentathlon'],['kelly-holmes','Dame Kelly Holmes','2004','Two Olympic running golds'],['jessica-ennis-hill','Jessica Ennis','2012','Olympic gold in the heptathlon'],['mo-farah','Sir Mo Farah','2012','First British Olympic gold in the 10,000 metres']]],
+['Paralympics',[['tanni-grey-thompson','Baroness Tanni Grey-Thompson','1988 to 2004','16 Paralympic medals over five Games, 11 of them gold'],['ellie-simmonds','Ellie Simmonds','2008, 2012, 2016','Swimming golds at three Games']]],
+['Motor racing',[['jackie-stewart','Sir Jackie Stewart','3 titles','Formula 1 world champion three times'],['damon-hill','Damon Hill','1996','Formula 1 world champion'],['jenson-button','Jenson Button','2009','Formula 1 world champion'],['lewis-hamilton','Sir Lewis Hamilton','First title 2008','Formula 1 world champion']]],
+['On the water',[['steve-redgrave','Sir Steve Redgrave','1984 to 2000','Rowing gold at five Olympic Games in a row'],['francis-chichester','Sir Francis Chichester','1966 to 1967','Sailed alone around the world'],['robin-knox-johnston','Sir Robin Knox-Johnston','1968 to 1969','First to sail alone around the world without stopping'],['ellen-macarthur','Dame Ellen MacArthur','2005','Fastest to sail alone around the world']]],
+['Football, cricket, cycling and skating',[['bobby-moore','Bobby Moore','1966','Captain of England’s World Cup winners'],['ian-botham','Sir Ian Botham','Cricket','England captain; holds several Test records'],['bradley-wiggins','Sir Bradley Wiggins','2012','First Briton to win the Tour de France'],['torvill-and-dean','Jayne Torvill and Christopher Dean','1984','Olympic gold in ice dancing',0,'40% 50%']]]];
+$('sppl').innerHTML=SP.map(g=>`<h4 class="sg">${g[0]}</h4><div class="pgal">${g[1].map(c=>card(c,'var(--pc)')).join('')}</div>`).join('');
+const CR=[["Alfred Hitchcock", "Ante Brkan", "Public domain", "", "https://commons.wikimedia.org/wiki/File:Hitchcock,_Alfred_02.jpg"], ["Anthony Hopkins", "Omar David Sandoval Sida", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Anthony_Hopkins_Red_Sea_Festival_2025_Portrait_(cropped).jpg"], ["Bobby Moore", "Unknown author (El Gráfico, 1970)", "Public domain", "", "https://commons.wikimedia.org/wiki/File:Bobby_moore_elgrafico_1970.jpg"], ["Bradley Wiggins", "Nicola", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:2015_UEC_Track_Elite_European_Championships_158_(cropped).JPG"], ["Charlie Chaplin", "Strauss-Peyton Studio", "Public domain", "", "https://commons.wikimedia.org/wiki/File:Charlie_Chaplin_portrait_Getty_1739411952.jpg"], ["Colin Firth", "Gage Skidmore", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0", "https://commons.wikimedia.org/wiki/File:Colin_Firth_(36124162705)_(cropped).jpg"], ["Damon Hill", "Yu Chu Chin", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Damon_Hill_at_the_Atlassian_Williams_Racing_Fan_Zone_of_2026_(028A8241).jpg"], ["David Lean", "Harry Pot / Anefo", "CC0", "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "https://commons.wikimedia.org/wiki/File:Aankomst_filmster_Ann_Todd_en_haar_echtgenoot_filmregisseur_David_Lean_op_Schiph,_Bestanddeelnr_905-4605_(2).jpg"], ["Ellen MacArthur", "Amplified2010", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", "https://commons.wikimedia.org/wiki/File:Ellen-MacArthur_(1).jpg"], ["Ellie Simmonds", "Duk3L1xon", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Ellie_Simmonds_at_SXSW_London_June_2025_(cropped).jpg"], ["Emily Watson", "Raph_PH", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0", "https://commons.wikimedia.org/wiki/File:Emily_Watson.jpg"], ["Francis Chichester", "Unknown author (State Library of New South Wales, 1930)", "Public domain", "", "https://commons.wikimedia.org/wiki/File:Francis_Chichester_1930_SLNSW_FL20811658.jpg"], ["Hugh Hudson", "Tctv", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Alan_parker,_Hugh_Hudson_and_L%C3%A9olo_Victor-Pujebet~2.jpg"], ["Ian Botham", "Nic Redhead", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0", "https://commons.wikimedia.org/wiki/File:Ian_Botham_headshot.jpg"], ["Jackie Stewart", "David Merrett", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", "https://commons.wikimedia.org/wiki/File:Jackie_Stewart_at_the_2014_WEC_Silverstone_round.jpg"], ["Jenson Button", "Asalover2004", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Token2049_JensonButton_08102026.jpg"], ["Jessica Ennis-Hill", "Barcex", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:25th_Laureus_World_Sports_Awards_-_Red_Carpet_-_Jessica_Ennis-Hill_-_240422_175644_(cropped).jpg"], ["Judi Dench", "Raph_PH", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", "https://commons.wikimedia.org/wiki/File:Judi_Dench_2023.jpg"], ["Kate Winslet", "Colleen Sturtevant", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:KateWinslet_(cropped).jpg"], ["Kelly Holmes", "Russell Garner, cropped by MachoCarioca", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0", "https://commons.wikimedia.org/wiki/File:Kelly_Holmes_at_Athens_2004_cropped.jpg"], ["Lewis Hamilton", "Lauren Hurley, No 10 Downing Street", "OGL 3", "http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3", "https://commons.wikimedia.org/wiki/File:Prime_Minister_Keir_Starmer_meets_Sir_Lewis_Hamilton_(54566928382)_(cropped).jpg"], ["Mary Peters", "Nedkennedy", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:MARY_PETERS_1_WEB.jpg"], ["Mike Newell", "BrokenSphere", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Mike_Newell.jpg"], ["Mo Farah", "Katie Chan", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:2023_London_Marathon_-_Sir_Mo_Farah_(2)_(cropped).jpg"], ["Nick Park", "Bryan Ledgard", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", "https://commons.wikimedia.org/wiki/File:Nick_Park,_BBC_Radio_2_Folk_Awards_2007.jpg"], ["Robin Knox-Johnston", "GeorgeCaulfield", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Robin_Knox-Johnston.jpg"], ["Roger Bannister", "Pruneau", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Roger_Bannister_2.jpg"], ["Roland Joffé", "Franek Vetulani", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:RolandJoffe_OffPlusCamera.JPG"], ["Steve Redgrave", "Barcex", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Steve_Redgrave_at_Laureus_World_Sports_Awards_(cropped).jpg"], ["Tanni Grey-Thompson", "House of Lords, photo by Roger Harris", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "https://commons.wikimedia.org/wiki/File:Official_portrait_of_Baroness_Grey-Thompson_crop_2,_2025.jpg"], ["Tilda Swinton", "Elena Ternovaja", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Tilda_Swinton_at_Berlinale_2025-2.jpg"], ["Torvill and Dean", "vagueonthehow", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", "https://commons.wikimedia.org/wiki/File:Jayne_Torvill_and_Christopher_Dean_-_Dancing_on_Ice_2011.jpg"]];
+const e=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('cred').innerHTML=CR.map(c=>`<li><a href="${e(c[4])}">${e(c[0])}</a>: ${e(c[1])}, ${c[3]?`<a href="${e(c[3])}">${e(c[2])}</a>`:e(c[2])}</li>`).join('');
+}
+
+/* Henry VIII and his wives */
+{
+const sk=(d,w)=>`<path d="${d}" fill="none" stroke="currentColor" stroke-width="${w||4}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const WI={
+pome:`<circle cx="50" cy="36" r="22"/><path d="M40 16l3-8 4 6 3-8 3 8 4-6 3 8z"/><g fill="var(--bg)">${[[42,32],[50,28],[58,32],[46,40],[54,40],[50,48],[42,46],[58,46]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2.6"/>`).join('')}</g>`,
+tower:`<rect x="30" y="24" width="40" height="38"/>${[0,1,2,3,4].map(i=>`<rect x="${33+i*7}" y="19" width="4" height="6"/>`).join('')}<rect x="25" y="14" width="10" height="48"/><rect x="65" y="14" width="10" height="48"/><path d="M25 14q5-11 10 0zM65 14q5-11 10 0z"/><g fill="var(--bg)"><path d="M40 40v-5a2 2 0 0 1 4 0v5zM56 40v-5a2 2 0 0 1 4 0v5z"/><path d="M45 62v-9a5 5 0 0 1 10 0v9z"/></g>`,
+cradle:`<path d="M20 28h60c0 16-13 26-30 26S20 44 20 28z"/>${sk('M22 58q28 10 56 0',4)}<path d="M20 28c0-12 8-20 18-20v20z" opacity=".7"/><circle cx="56" cy="22" r="7"/><path d="M46 28c2-5 6-7 10-7s8 2 10 7z" opacity=".75"/>`,
+scroll:`<path d="M24 12h46a8 8 0 0 1 8 8v30H32a8 8 0 0 1-8-8z"/><path d="M32 50a8 8 0 0 1-8-8 8 8 0 0 0 8 8h46a8 8 0 0 0 0-16" opacity=".7"/><g fill="var(--bg)" opacity=".8"><rect x="32" y="20" width="30" height="3"/><rect x="32" y="27" width="34" height="3"/><rect x="32" y="34" width="22" height="3"/></g><circle cx="66" cy="44" r="8" fill="#c8232a"/><path d="M62 50l-3 10 7-4 7 4-3-10z" fill="#c8232a"/>`,
+axe:`${sk('M34 60L70 10',5)}<path d="M62 6c12 0 22 10 22 22-8-2-14-6-18-12-4 4-8 6-12 6 2-6 4-12 8-16z"/>${sk('M14 60h40',3)}`,
+wreath:`${[...Array(7)].map((_,i)=>{const a=(200+i*22)*Math.PI/180,x=50+26*Math.cos(a),y=32+24*Math.sin(a);return `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="5" ry="9" transform="rotate(${(200+i*22+90)%360} ${x.toFixed(1)} ${y.toFixed(1)})"/>`}).join('')}${[...Array(7)].map((_,i)=>{const a=(-20-i*22)*Math.PI/180,x=50+26*Math.cos(a),y=32+24*Math.sin(a);return `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="5" ry="9" transform="rotate(${(-20-i*22+90)%360} ${x.toFixed(1)} ${y.toFixed(1)})"/>`}).join('')}<path d="M38 36l-4-14 9 7 7-11 7 11 9-7-4 14z"/>`};
+const F={div:['Divorced','scot'],exe:['Executed','war'],died:['Died','life'],out:['Outlived him','ire']};
+/* name, short name, rhyme word, fate, picture, tags, facts, questions asked in the papers */
+const W=[
+['Catherine of Aragon','Catherine of Aragon','Divorced','div','pome',[['From','Spain, a princess'],['Child','Mary, later Queen Mary I']],
+ ['A Spanish princess','They had several children, but only one, Mary, survived','Too old to give him another child, so Henry wanted a divorce, hoping a new wife would give him a son as heir','The Pope would not approve the divorce, so Henry set up the Church of England'],
+ [['Who was Henry VIII’s first wife?','Catherine of Aragon'],['Where did she come from?','Spain'],['Why did Henry want to divorce her?','She was too old to give him another child'],['Why did Henry set up the Church of England?','The Pope would not let him divorce Catherine of Aragon']]],
+['Anne Boleyn','Anne Boleyn','Beheaded','exe','tower',[['From','England'],['Child','Elizabeth, later Elizabeth I']],
+ ['English','They had one daughter, Elizabeth','Unpopular in the country, and accused of taking lovers','Executed at the Tower of London'],
+ [['Where was Anne Boleyn executed?','The Tower of London'],['Who was Elizabeth I’s mother?','Anne Boleyn'],['Which two wives were accused of taking lovers and executed?','Anne Boleyn and Catherine Howard']]],
+['Jane Seymour','Jane Seymour','Died','died','cradle',[['Child','Edward, later Edward VI']],
+ ['Henry married her after Anne Boleyn’s execution','She gave Henry the son he wanted, Edward','She died soon after the birth'],
+ [['Which wife gave Henry the son he wanted, Edward?','Jane Seymour'],['Who became king after Henry VIII died?','Her son, Edward VI']]],
+['Anne of Cleves','Anne of Cleves','Divorced','div','scroll',[['From','Germany, a princess']],
+ ['A German princess','Henry married her for political reasons','He divorced her soon after'],
+ [['Which German princess married Henry VIII?','Anne of Cleves'],['Why did Henry marry her?','For political reasons']]],
+['Catherine Howard','Catherine Howard','Beheaded','exe','axe',[['Family','Anne Boleyn’s cousin']],
+ ['A cousin of Anne Boleyn','Also accused of taking lovers','Executed'],
+ [['Which wife was Anne Boleyn’s cousin?','Catherine Howard, the fifth wife, not Catherine Parr'],['Which two wives were executed?','Catherine Howard and Anne Boleyn']]],
+['Catherine Parr','Catherine Parr','Survived','out','wreath',[['Before','A widow']],
+ ['A widow who married Henry late in his life','She outlived him','She married again, but died soon after'],
+ [['Catherine Parr was Anne Boleyn’s cousin: true or false?','False. Parr was a widow who outlived Henry'],['How many wives did Henry VIII have?','Six']]]];
+$('rhyme').innerHTML=W.map((w,i)=>`<li style="--w:var(--${F[w[3]][1]})"><i>${i+1}</i><b>${w[1]}</b><span class="a">${w[2]}</span></li>`).join('');
+$('wfs').innerHTML=W.map((w,i)=>`<article class="wf" style="--w:var(--${F[w[3]][1]})"><div class="wtop"><span class="wn">${i+1}</span><svg viewBox="0 0 100 64" aria-hidden="true">${WI[w[4]]}</svg><span class="fate a">${F[w[3]][0]}</span></div><div class="wb"><h4>${w[0]}</h4><p class="wm">${w[5].map(t=>`<span><b>${t[0]}:</b> <span class="a">${t[1]}</span></span>`).join('')}</p><ul class="wx">${w[6].map(f=>`<li><span class="a">${f}</span></li>`).join('')}</ul><div class="wq"><p>Asked in the practice papers</p><ul>${w[7].map(q=>`<li><span>${q[0]}</span><b class="a">${q[1]}</b></li>`).join('')}</ul></div></div></article>`).join('');
+$('why8').innerHTML=[['Henry wants a son','He needs a male heir'],['Catherine is too old','to give him another child'],['He asks the Pope','for a divorce'],['The Pope refuses','to approve it'],['Henry sets up the Church of England','The king, not the Pope, appoints bishops and decides how people worship']].map((s,i)=>`<li style="--k:${i}"><b>${s[0]}</b><span class="a">${s[1]}</span></li>`).join('');
+$('htree').innerHTML=`<div class="top">Henry VIII</div><div class="kids">${[['Catherine of Aragon, 1st wife','div','Mary','Queen Mary I','A devout Catholic who persecuted Protestants, so she was called “Bloody Mary”. Died young.',2],['Anne Boleyn, 2nd wife','exe','Elizabeth','Elizabeth I','Henry’s younger daughter. A Protestant who balanced the views of Catholics and stricter Protestants.',3],['Jane Seymour, 3rd wife','died','Edward','Edward VI','A strong Protestant. Became king when Henry died, and died aged 15 after ruling just over six years.',1]].map(k=>`<div class="kid" style="--w:var(--${F[k[1]][1]})"><span class="mum">${k[0]}</span><b>${k[2]}</b><span class="ord"><i>${k[5]}</i>Reigned as <span class="a">${k[3]}</span></span><p class="a">${k[4]}</p></div>`).join('')}</div><p class="then">After Henry: <span>1 · Edward VI</span><em>then his half-sister</em><span>2 · Mary I</span><em>then</em><span>3 · Elizabeth I</span></p>`;
+const hi=k=>`<svg viewBox="0 0 40 40" aria-hidden="true">${{church:'<path d="M20 4v8M16 8h8M10 36V20l10-8 10 8v16M5 36h30M17 36v-7a3 3 0 0 1 6 0v7"/>',wales:'<circle cx="15" cy="20" r="9"/><circle cx="25" cy="20" r="9"/>',crown:'<path d="M6 30L4 12l9 7 7-11 7 11 9-7-2 18z"/><path d="M6 34h28"/>',cal:'<rect x="5" y="8" width="30" height="27" rx="4"/><path d="M5 16h30M13 4v8M27 4v8"/>'}[k]}</svg>`;
+$('hmore').innerHTML=[['cal','His reign','From April 1509 to January 1547'],['church','His new Church','The king, not the Pope, appointed bishops and decided how people worshipped'],['wales','Wales','Formally united with England by the Act for the Government of Wales'],['crown','King of Ireland','English laws were brought in; local leaders had to follow the Lord Lieutenants in Dublin']].map(t=>`<div class="tl">${hi(t[0])}<div><b>${t[1]}</b><span class="a">${t[2]}</span></div></div>`).join('');
+}
+
+/* arts and culture, landmarks, festival and sport pictures */
+{
+const pt=(n,f)=>Array.from({length:n},(_,i)=>f(i*360/n,i)).join('');
+const sk=(d,w)=>`<path d="${d}" fill="none" stroke="currentColor" stroke-width="${w||4}" stroke-linecap="round" stroke-linejoin="round"/>`;
+/* one-colour cover drawings, 100 x 64: currentColor is the ink, var(--cb) the cover colour */
+const G={
+pilgrim:`<circle cx="84" cy="12" r="6" opacity=".55"/>${sk('M2 62C22 58 36 52 50 46',5)}<path d="M46 46V31h4l2-6 2 6h6V15l5-9 5 9v16h6l2-6 2 6h4v15z"/><g fill="var(--cb)"><path d="M63 24a2 2 0 0 1 4 0v5h-4z"/><path d="M61 46v-7a4 4 0 0 1 8 0v7z"/></g><circle cx="18" cy="49" r="2.8"/><path d="M14.5 60l3.5-9 3.5 9z"/><circle cx="30" cy="45" r="2.8"/><path d="M26.5 56l3.5-9 3.5 9z"/>`,
+quill:`<path d="M80 3C59 6 42 22 35 50l4 1C47 30 62 14 80 3z"/>${sk('M80 3L36 54',1.6)}<path d="M18 50h24l-3 12H21z"/><path d="M22 45h16v6H22z" opacity=".7"/>`,
+cup:`<path d="M28 26h38v6c0 11-8 18-19 18s-19-7-19-18z"/>${sk('M66 29c10 0 10 13-3 13',4)}<path d="M18 54h58c-1 5-7 7-13 7H31c-6 0-12-2-13-7z"/>${sk('M40 20c-3-4 3-6 0-11M52 20c-3-4 3-6 0-11',2.6)}`,
+castle:`<path d="M0 64C22 46 78 46 100 64z" opacity=".45"/><path d="M26 52V30h5v4h5v-4h5v4h4V16h5v4h5v-4h5v18h4v-4h5v4h5v-4h5v22z"/><g fill="var(--cb)"><path d="M48 28a2.5 2.5 0 0 1 5 0v6h-5z"/><path d="M45 52v-8a5.5 5.5 0 0 1 11 0v8z"/></g>`,
+lens:`${sk('M42 9a17 17 0 1 0 0.1 0',6)}${sk('M54 40l19 17',9)}<g opacity=".5"><ellipse cx="12" cy="58" rx="3" ry="5"/><ellipse cx="22" cy="52" rx="3" ry="5"/><ellipse cx="82" cy="18" rx="3" ry="5"/><ellipse cx="91" cy="11" rx="3" ry="5"/></g>`,
+books:`<rect x="20" y="14" width="14" height="44" rx="2"/><rect x="37" y="7" width="12" height="51" rx="2" opacity=".72"/><rect x="52" y="17" width="16" height="41" rx="2"/><path d="M71 21l10-3 10 38-10 3z" opacity=".6"/><rect x="12" y="58" width="82" height="4" rx="2"/><g fill="var(--cb)"><rect x="20" y="20" width="14" height="3"/><rect x="52" y="24" width="16" height="3"/><rect x="52" y="48" width="16" height="3"/></g>`,
+house:`<path d="M10 58V32h20v-6l20-13 20 13v6h20v26z"/><g fill="var(--cb)">${[16,24,34,46,54,66,76,84].map(x=>`<rect x="${x-2}" y="37" width="4" height="6"/><rect x="${x-2}" y="48" width="4" height="6"/>`).join('')}<path d="M46 58v-8a4 4 0 0 1 8 0v8z"/><circle cx="50" cy="24" r="3"/></g>`,
+ring:`<path d="M0 62L22 28l12 14 14-26 18 28 10-11 24 29z" opacity=".42"/><ellipse cx="50" cy="30" rx="17" ry="12" fill="none" stroke="currentColor" stroke-width="6"/>${sk('M72 10v8M68 14h8',2)}`,
+choc:`<rect x="24" y="8" width="52" height="40" rx="3"/><g fill="none" stroke="var(--cb)" stroke-width="2.5"><path d="M41.3 8v28M58.6 8v28M24 21h52"/></g><path d="M20 30l6-4 6 4 6-4 6 4 6-4 6 4 6-4 6 4 6-4 6 4 4-3V62H20z" opacity=".62"/>`,
+trap:`<rect x="12" y="44" width="76" height="12" rx="2"/>${sk('M22 44V24h44',4)}<circle cx="22" cy="44" r="5" fill="none" stroke="var(--cb)" stroke-width="2.5"/><path d="M66 44l16-12v12z" opacity=".75"/><g fill="var(--cb)"><circle cx="76" cy="40" r="1.6"/><circle cx="71" cy="42" r="1.2"/></g>`,
+prize:`<path d="M44 22C35 16 21 16 12 20v36c9-4 23-4 32 2 9-6 23-6 32-2V20c-9-4-23-4-32 2z"/>${sk('M44 22v35',2)}<g fill="var(--cb)" opacity=".55"><rect x="18" y="28" width="20" height="2"/><rect x="18" y="34" width="20" height="2"/><rect x="50" y="28" width="20" height="2"/><rect x="50" y="34" width="20" height="2"/></g><circle cx="80" cy="16" r="10"/><circle cx="80" cy="16" r="5" fill="var(--cb)"/><path d="M74 24l-4 14 7-4 3 6 1-15zM86 24l4 14-7-4-3 6-1-15z"/>`,
+shield:`${sk('M18 58L82 6',5)}${sk('M76 4l8 8M16 56l-4 6',4)}<path d="M50 10c10 5 19 6 24 6 0 21-8 35-24 44C34 51 26 37 26 16c5 0 14-1 24-6z"/><circle cx="50" cy="31" r="6" fill="var(--cb)"/>`,
+helm:`<path d="M28 56V30c0-15 10-24 22-24s22 9 22 24v26z"/><g fill="var(--cb)"><rect x="33" y="28" width="34" height="5" rx="2"/><circle cx="42" cy="44" r="1.8"/><circle cx="50" cy="44" r="1.8"/><circle cx="58" cy="44" r="1.8"/></g>${sk('M84 6v54',4)}<path d="M84 10c11 2 15 11 13 22-4-5-8-6-13-5z"/>`,
+thistle:`${sk('M50 40v22',4)}<path d="M50 60c-10 0-18-6-22-14 10 0 18 4 22 10 4-6 12-10 22-10-4 8-12 14-22 14z" opacity=".7"/><ellipse cx="50" cy="38" rx="12" ry="10"/>${sk('M40 32L35 8M45 29L43 4M50 28V2M55 29l2-25M60 32l5-24',4)}<g fill="none" stroke="var(--cb)" stroke-width="1.8"><path d="M40 34l20 9M40 43l20-9"/></g>`,
+daff:`${sk('M50 44q2 10-4 18',3)}${pt(6,a=>`<ellipse cx="50" cy="14" rx="7" ry="12" transform="rotate(${a} 50 28)"/>`)}<circle cx="50" cy="28" r="9" fill="var(--cb)"/><circle cx="50" cy="28" r="6"/>`,
+openbook:`<path d="M50 20C40 13 24 13 12 18v38c12-5 28-5 38 2 10-7 26-7 38-2V18c-12-5-28-5-38 2z"/>${sk('M50 20v37',2)}<path d="M92 2C80 6 70 16 64 34l3 1C74 20 82 10 92 2z" opacity=".75"/>`,
+poppy:`${sk('M50 44q3 10-4 18',3)}<circle cx="41" cy="23" r="12"/><circle cx="59" cy="23" r="12"/><circle cx="41" cy="37" r="12"/><circle cx="59" cy="37" r="12"/><circle cx="50" cy="30" r="7" fill="var(--cb)"/><circle cx="50" cy="30" r="4"/>`,
+organ:`${[20,28,36,44,52,60,68,76].map((x,i)=>{const h=[22,30,38,46,46,38,30,22][i];return `<rect x="${x}" y="${52-h}" width="6" height="${h}" rx="3"/><rect x="${x+1.5}" y="${46}" width="3" height="3" fill="var(--cb)"/>`}).join('')}<rect x="14" y="52" width="74" height="9" rx="2"/>`,
+crown:`<path d="M20 48L14 16l18 14 18-22 18 22 18-14-6 32z"/><rect x="20" y="51" width="60" height="8" rx="2"/><g fill="var(--cb)"><circle cx="50" cy="38" r="4"/><circle cx="34" cy="41" r="3"/><circle cx="66" cy="41" r="3"/></g>`,
+mask:`<path d="M24 10c16 6 36 6 52 0 2 23-6 41-26 45C30 51 22 33 24 10z"/><g fill="var(--cb)"><path d="M32 25q6-7 13 0-6 4-13 0zM55 25q6-7 13 0-6 4-13 0z"/><path d="M35 36q15 13 30 0-15 5-30 0z"/></g>`,
+rays:`<path d="M24 56a26 26 0 0 1 52 0z"/>${pt(9,a=>`<path d="M50 56L50 24" stroke="currentColor" stroke-width="3" transform="rotate(${a/2-80} 50 56)" opacity=".7"/>`)}<rect x="0" y="56" width="100" height="8" opacity=".6"/>`,
+planet:`<circle cx="50" cy="32" r="16"/><ellipse cx="50" cy="32" rx="31" ry="8" fill="none" stroke="currentColor" stroke-width="3.5" transform="rotate(-16 50 32)"/><path d="M34 30a16 16 0 0 0 32 4" fill="none" stroke="var(--cb)" stroke-width="2" opacity=".5"/><g opacity=".7"><circle cx="12" cy="12" r="1.8"/><circle cx="88" cy="54" r="1.8"/><circle cx="84" cy="10" r="1.3"/><circle cx="16" cy="52" r="1.3"/></g>`,
+spot:`<path d="M6 2h14l40 54H26z" opacity=".32"/><rect x="0" y="56" width="100" height="8"/><circle cx="44" cy="28" r="4.5"/><path d="M40 56l2-16-9-8 3-3 8 6h4l8-6 3 3-9 8 2 16h-4l-2-11-2 11z"/>`,
+violin:`<g transform="rotate(-32 50 32)"><path d="M50 12c-8 0-12 4-12 9 0 3 2 5 2 7s-5 4-5 10c0 8 7 14 15 14s15-6 15-14c0-6-5-8-5-10s2-4 2-7c0-5-4-9-12-9z"/><rect x="48" y="-6" width="4" height="22"/><circle cx="50" cy="-7" r="3.5"/><g fill="var(--cb)"><path d="M44 30q-2 5 0 10M56 30q2 5 0 10" fill="none" stroke="var(--cb)" stroke-width="1.6"/></g></g>${sk('M10 52L92 14',2)}`,
+mic:`<rect x="40" y="4" width="20" height="32" rx="10"/><g fill="var(--cb)"><rect x="43" y="12" width="14" height="2"/><rect x="43" y="18" width="14" height="2"/><rect x="43" y="24" width="14" height="2"/></g>${sk('M31 28c0 11 8 19 19 19s19-8 19-19M50 47v10M38 59h24',4)}`,
+record:`<circle cx="50" cy="32" r="29"/><g fill="none" stroke="var(--cb)" stroke-width="1" opacity=".45"><circle cx="50" cy="32" r="23"/><circle cx="50" cy="32" r="18"/></g><circle cx="50" cy="32" r="10" fill="var(--cb)"/><circle cx="50" cy="32" r="2.4"/>`,
+arena:`<path d="M10 58a40 30 0 0 1 80 0z"/>${[18,30,42,58,70,82].map((x,i)=>sk(`M${x} ${[46,34,29,29,34,46][i]}l${x<50?-5:5}-14`,2.5)).join('')}<rect x="0" y="58" width="100" height="6" opacity=".6"/>`,
+skull:`<path d="M50 8c-14 0-22 9-22 21 0 8 4 12 8 14v9h28v-9c4-2 8-6 8-14 0-12-8-21-22-21z"/><g fill="var(--cb)"><ellipse cx="42" cy="29" rx="5" ry="6"/><ellipse cx="58" cy="29" rx="5" ry="6"/><path d="M48 40l2-5 2 5z"/><rect x="41" y="46" width="2" height="6"/><rect x="47" y="46" width="2" height="6"/><rect x="53" y="46" width="2" height="6"/></g>${sk('M28 60h44',3)}`,
+masks:`<path d="M14 12c13 5 28 5 41 0 2 19-5 33-21 36C19 44 12 30 14 12z"/><g fill="var(--cb)"><path d="M21 24q5-5 10 0-5 3-10 0zM38 24q5-5 10 0-5 3-10 0z"/><path d="M24 33q10 9 20 0-10 4-20 0z"/></g><path d="M46 20c13 5 28 5 41 0 2 19-5 33-21 36C51 52 44 38 46 20z" opacity=".7"/><g fill="var(--cb)"><path d="M53 31q5 4 10 0-5-3-10 0zM70 31q5 4 10 0-5-3-10 0z"/><path d="M56 46q10-9 20 0-10-4-20 0z"/></g>`,
+slipper:`<path d="M10 48c12-2 22-10 30-20 5-5 11-4 13 2 3 8 9 12 20 14 9 2 15 6 16 12H70l-2 8h-6l1-8H18c-7 0-11-4-8-8z"/><g fill="var(--cb)" opacity=".6"><path d="M40 34c4 2 8 2 12 0"/></g><g opacity=".7">${sk('M78 10v10M73 15h10M24 14v8M20 18h8M88 30v6M85 33h6',2)}</g>`,
+juggle:`<path d="M0 64V50l14-6 10 4 8-10 16 2 10-8 12 6 10-2 20 10v18z" opacity=".45"/><path d="M56 32h3v-4h3v4h3v-4h3v8H56z" opacity=".45"/><circle cx="48" cy="40" r="3.5"/><path d="M45 56l1-11h4l1 11zM44 47l-6-6M52 47l6-6" stroke="currentColor" stroke-width="2.5"/>${sk('M36 38C36 14 60 14 60 38',1.5)}<circle cx="38" cy="24" r="4"/><circle cx="48" cy="16" r="4"/><circle cx="58" cy="24" r="4"/>`,
+harp:`${sk('M30 58V8c19 0 35 11 44 28l6 22z',6)}${[37,44,51,58,65].map((x,i)=>sk(`M${x} ${[10,13,17,22,29][i]}V58`,1.6)).join('')}<rect x="24" y="56" width="60" height="6" rx="2"/>`,
+marquee:`<rect x="14" y="12" width="72" height="48"/><rect x="20" y="16" width="60" height="16" fill="var(--cb)"/><g>${pt(11,(a,i)=>`<circle cx="${23+i*5.4}" cy="19" r="1.4"/><circle cx="${23+i*5.4}" cy="29" r="1.4"/>`)}</g><g fill="var(--cb)"><rect x="24" y="38" width="12" height="22"/><rect x="44" y="38" width="12" height="22"/><rect x="64" y="38" width="12" height="22"/></g>${sk('M10 12h80',3)}`,
+mike:`<path d="M36 58h28l-4-28H40z"/><circle cx="50" cy="22" r="9"/>${sk('M34 38l-12-10M66 38l12-10',4)}<g opacity=".6">${sk('M14 18l-6-4M86 18l6-4M14 26H6M86 26h8',2.5)}</g>`,
+easel:`${sk('M24 8h52v38H24z',5)}<path d="M30 42l13-14 9 9 8-6 11 11z"/><circle cx="62" cy="18" r="4"/>${sk('M36 46l-8 16M64 46l8 16M50 46v12',4)}`,
+clap:`<path d="M18 28h66v30H18z"/><path d="M16 14l64-9 2 12-64 9z"/><g fill="var(--cb)"><path d="M26 13l8 11h6l-8-12zM42 11l8 11h6l-8-12zM58 9l8 11h6l-8-12z"/><rect x="18" y="34" width="66" height="2"/></g>`};
+const ill=(c,cls,p)=>`<figure class="ill ${cls||'book'}" style="--cb:${c[3]};--ci:${c[4]}"><div class="cv"><svg viewBox="0 0 100 64" aria-hidden="true"${cls==='frame'?' preserveAspectRatio="xMidYMid slice"':''}>${p||G[c[5]]}</svg></div><figcaption><b>${c[0]}</b>${c[1]?`<em>${c[1]}</em>`:''}<span class="a">${c[2]}</span></figcaption></figure>`;
+
+/* timeline lanes */
+const ERA=[['Before 1500','Anglo-Saxon and medieval'],['1500s and 1600s','Tudors and Stuarts'],['1700s','Georgian'],['1800s','Regency and Victorian'],['1900s to today','Modern']];
+const LN=[['Writing','war',[[['Geoffrey Chaucer','The Canterbury Tales']],[['William Shakespeare','Plays such as Macbeth and Hamlet']],[],[['Jane Austen','Pride and Prejudice'],['Sir Walter Scott','Novels of Scotland'],['Sir Arthur Conan Doyle','Sherlock Holmes'],['Robert Louis Stevenson','Novelist']],[['Evelyn Waugh','Brideshead Revisited'],['JRR Tolkien','The Lord of the Rings'],['Dame Agatha Christie','The Mousetrap, 1952'],['Roald Dahl','Charlie and the Chocolate Factory'],['Graham Greene, Kingsley Amis','Novelists'],['Booker winners','McEwan, Mantel, Barnes']]]],
+['Poetry','crown',[[['Beowulf','Hero fights monsters'],['Sir Gawain and the Green Knight','King Arthur’s knights']],[],[['Robert Burns','“Auld Lang Syne”']],[['William Wordsworth','“The Daffodils”'],['Blake, Keats, Byron','19th-century poets']],[['Wilfred Owen, Siegfried Sassoon','First World War poems']]]],
+['Music','scot',[[],[['Henry Purcell','Organist, Westminster Abbey']],[['George Frederick Handel','Messiah']],[['Gilbert and Sullivan','Comic operas: The Mikado']],[['Sir Edward Elgar','“Land of Hope and Glory”'],['Gustav Holst','The Planets'],['Andrew Lloyd Webber','Musicals']]]],
+['Art and design','faith',[[],[],[['Thomas Gainsborough','Portraits in landscapes'],['Capability Brown','Natural-looking grounds'],['Thomas Chippendale','Furniture']],[['Joseph Turner','Landscapes'],['The Pre-Raphaelites','Late 1800s, bright detail'],['Gothic Revival','Medieval style again']],[['Clarice Cliff','Art Deco ceramics'],['David Hockney','1960s pop art'],['Sir Terence Conran','Modern homes'],['Damien Hirst','Turner Prize']]]]];
+$('lanes').innerHTML='<div class="e0"></div>'+ERA.map(e=>`<div class="eh">${e[0]}<span>${e[1]}</span></div>`).join('')+LN.map(l=>`<div class="lh" style="--c:var(--${l[1]})"><i></i>${l[0]}</div>`+l[2].map(c=>`<div>${c.map(x=>`<span class="ch" style="--c:var(--${l[1]})"><b>${x[0]}</b><span class="a">${x[1]}</span></span>`).join('')}</div>`).join('')).join('');
+$('lanesm').innerHTML=`<ul class="legend">${LN.map(l=>`<li style="--c:var(--${l[1]})">${l[0]}</li>`).join('')}</ul>`+ERA.map((e,k)=>`<section><h4>${e[0]}<span>${e[1]}</span></h4><div>${LN.map(l=>l[2][k].map(x=>`<span class="ch" style="--c:var(--${l[1]})"><b>${x[0]}</b><span class="a">${x[1]}</span></span>`).join('')).join('')}</div></section>`).join('');
+
+/* writers: name, when, work, cover, ink, picture */
+$('ewr').innerHTML=[['Geoffrey Chaucer','1300s','The Canterbury Tales: travellers’ stories on a pilgrimage','#5b2a1e','#f4d9a8','pilgrim'],['William Shakespeare','1500s and 1600s','Born in Stratford-upon-Avon. Macbeth, A Midsummer Night’s Dream','#2a2340','#f0c03a','quill'],['Jane Austen','Early 1800s','Pride and Prejudice; Sense and Sensibility','#ecd9c6','#6b2c3a','cup'],['Sir Walter Scott','Early 1800s','Poems and novels inspired by Scotland and the Scottish borders','#24496b','#e8eef4','castle'],['Sir Arthur Conan Doyle','Late 1800s','Sherlock Holmes, the detective','#1f1f1f','#e7c46a','lens'],['Robert Louis Stevenson, Graham Greene, Sir Kingsley Amis','1800s and 1900s','All British novelists','#3c5a3a','#eaf2d8','books'],['Evelyn Waugh','1900s','Satirical novels, including Brideshead Revisited','#7a5c2e','#fff1d6','house'],['JRR Tolkien','1900s','The Lord of the Rings, voted best-loved novel in 2003','#18324a','#f3c64b','ring'],['Roald Dahl','1900s','Charlie and the Chocolate Factory','#6b3a1f','#f7d36b','choc'],['Dame Agatha Christie','1900s','Murder mysteries. Her play The Mousetrap has run in the West End since 1952.','#8c1c24','#fde8d0','trap'],['Man Booker Prize','Today','Fiction. Ian McEwan, Hilary Mantel and Julian Barnes have won it.','#0f3a94','#ffffff','prize']].map(c=>ill(c)).join('');
+
+/* poets */
+$('epo').innerHTML=[['Beowulf','Anglo-Saxon','A poem about a hero who fights monsters','#2c3e2d','#d9c27a','shield'],['Sir Gawain and the Green Knight','Medieval','A poem about one of King Arthur’s knights','#1f5a33','#cfe9b9','helm'],['Robert Burns','1700s, Scotland','Scotland’s poet, “the Bard”. Wrote “Auld Lang Syne”, sung at Hogmanay.','#3a2a5c','#c9a3f0','thistle'],['William Wordsworth','1800s','“The Daffodils”: poems inspired by nature','#2f6b8a','#ffd54a','daff'],['William Blake, John Keats, Lord Byron','1800s','All 19th-century poets','#4a3b2c','#f2e3c6','openbook'],['Wilfred Owen, Siegfried Sassoon','1914 to 1918','Poems about the First World War','#2a2a2a','#e0393e','poppy']].map(c=>ill(c)).join('');
+$('etk').innerHTML=[['All the world’s a stage','As You Like It'],['A rose by any other name','Romeo and Juliet'],['To be or not to be','Hamlet']].map(t=>`<div class="tk"><q>${t[0]}</q><div><span>From the play</span><b class="a">${t[1]}</b></div></div>`).join('');
+
+/* music */
+$('emu').innerHTML=[['Henry Purcell','1600s','Organist at Westminster Abbey','#3b2b1d','#e8c48a','organ'],['George Frederick Handel','1700s','Wrote for George I and George II. His oratorio Messiah is sung at Easter.','#4b1d3f','#f3c64b','crown'],['Gilbert and Sullivan','1800s','Comic operas, such as The Mikado','#7a1f2b','#ffe2b8','mask'],['Sir Edward Elgar','1900s','Composer of “Land of Hope and Glory”','#14365c','#f5c86a','rays'],['Gustav Holst','1900s','The Planets','#0d1b2e','#9cc8ff','planet'],['Andrew Lloyd Webber','1900s to today','Musicals, such as Jesus Christ Superstar','#1b1b1b','#f7d36b','spot']].map(c=>ill(c,'round')).join('');
+$('emu2').innerHTML=[['The Proms','Every summer','Eight weeks of orchestral concerts','#7a2e1a','#ffd9b0','violin'],['Brit Awards','Music award','Best British group and best solo artist','#173a7a','#ffffff','mic'],['Mercury Prize','Music award','Best album from the UK and Ireland','#3a1e5c','#d8c2ff','record'],['The O2 and the SEC Centre','Music venues','The O2 is in London; the SEC Centre is in Glasgow','#203040','#b9d7f0','arena']].map(c=>ill(c,'round')).join('');
+
+/* theatre and festivals */
+$('est').innerHTML=[['Sir Laurence Olivier','Actor','Best known for his Shakespeare roles','#2a2340','#e9e1ff','skull'],['Olivier Awards','Theatre award','Given each year at venues in London','#5a1730','#ffd1dc','masks'],['Pantomime','At Christmas','Family plays based on fairy stories, with a Dame','#1d4e6b','#bfe6ff','slipper'],['The West End','Theatreland','London’s theatre district. The Mousetrap has run there since 1952.','#7a1f2b','#ffd54a','marquee'],['The Fringe','Edinburgh','Scotland’s big arts festival','#2e2a4a','#f6c35b','juggle'],['National Eisteddfod','Wales','Music, dance and art, mostly in Welsh','#1f5a33','#ffe9a8','harp']].map(c=>ill(c,'round')).join('');
+
+/* art: small painted scenes */
+const P={
+portrait:`<rect width="100" height="64" fill="#c8d2bd"/><path d="M0 46Q40 40 100 49V64H0z" fill="#7d8a47"/><path d="M71 64V28" stroke="#4a3a22" stroke-width="4"/><ellipse cx="74" cy="20" rx="21" ry="16" fill="#4c5a2c"/><ellipse cx="60" cy="27" rx="12" ry="10" fill="#5f6f36"/><path d="M33 63l8-27h9l8 27z" fill="#4f75a8"/><circle cx="45.5" cy="30" r="5" fill="#efd2b4"/><path d="M37 28q8.5-9 17 0z" fill="#2d2a26"/>`,
+turner:`<rect width="100" height="64" fill="#f2cf74"/><circle cx="58" cy="24" r="20" fill="#fff1bd" opacity=".85"/><circle cx="58" cy="24" r="9" fill="#fffbe8"/><path d="M0 40Q50 33 100 42V64H0z" fill="#d79f48"/><path d="M0 51Q50 45 100 53V64H0z" fill="#a46f38" opacity=".85"/><path d="M22 41V24l6 15zM17 41h14l-2 3H19z" fill="#5a4630" opacity=".7"/>`,
+prerap:`<rect width="100" height="64" fill="#2e5a37"/>${[[12,10,'#f5d142'],[22,52,'#e8618c'],[80,14,'#ffffff'],[88,44,'#f5d142'],[70,56,'#e8618c'],[14,34,'#ffffff'],[30,22,'#e8618c'],[76,30,'#f08a1c'],[90,58,'#ffffff'],[8,58,'#f08a1c']].map(f=>`<circle cx="${f[0]}" cy="${f[1]}" r="3" fill="${f[2]}"/><circle cx="${f[0]}" cy="${f[1]}" r="1.1" fill="#2e5a37"/>`).join('')}<path d="M36 64c0-18 5-28 14-28s14 10 14 28z" fill="#3b5fa8"/><path d="M40 44c-3-17 2-28 10-28s13 11 10 28c-3-6-4-13-10-13s-7 7-10 13z" fill="#c4472a"/><circle cx="50" cy="26" r="6" fill="#f3d8c2"/>`,
+brown:`<rect width="100" height="64" fill="#cfe5f2"/><path d="M0 36Q30 26 60 34T100 30V64H0z" fill="#8cbf6a"/><path d="M12 52Q44 42 84 52Q60 61 24 59z" fill="#6aa7d6"/><g fill="#3f7a3a"><circle cx="14" cy="32" r="7"/><circle cx="22" cy="29" r="6"/><circle cx="80" cy="29" r="7"/><circle cx="88" cy="32" r="6"/><circle cx="62" cy="38" r="4"/></g><rect x="40" y="24" width="20" height="10" fill="#efe3c6"/><path d="M38 24l12-6 12 6z" fill="#b5a27a"/>`,
+gothic:`<rect width="100" height="64" fill="#d8ccb2"/><path d="M28 64V30Q28 8 50 4Q72 8 72 30v34z" fill="#8a7a5c"/><path d="M33 64V31Q33 13 50 9Q67 13 67 31v33z" fill="#2f4f86"/><g fill="#d4242b"><rect x="37" y="36" width="5" height="8"/><rect x="58" y="44" width="5" height="8"/><rect x="47" y="52" width="6" height="8"/></g><g fill="#f0c03a"><rect x="58" y="34" width="5" height="6"/><rect x="38" y="50" width="5" height="8"/></g><path d="M50 9v55M33 31h34" stroke="#8a7a5c" stroke-width="3"/><circle cx="50" cy="22" r="6" fill="none" stroke="#8a7a5c" stroke-width="3"/>`,
+pop:`<rect width="100" height="64" fill="#2bb3e6"/><rect y="40" width="100" height="24" fill="#ffd23f"/><path d="M0 46h100M0 52h100M0 58h100" stroke="#ff5fa2" stroke-width="2.5"/><circle cx="34" cy="26" r="15" fill="#ff5fa2"/><circle cx="34" cy="26" r="7" fill="#fff"/><path d="M62 10h22v22H62z" fill="#fff"/><path d="M68 16h10v10H68z" fill="#1d1d1d"/>`,
+modern:`<rect width="100" height="64" fill="#f1f1f1"/><rect y="48" width="100" height="16" fill="#cfcfcf"/><rect x="60" y="30" width="18" height="20" fill="#fff" stroke="#bdbdbd"/><circle cx="69" cy="22" r="9" fill="#d4242b"/><rect x="16" y="12" width="24" height="24" fill="#1769d2"/><rect x="21" y="17" width="14" height="14" fill="#f0c03a"/>`};
+$('ear').innerHTML=[['Thomas Gainsborough','1700s','Portraits, often in country or garden settings','','','','portrait'],['Joseph Turner','1800s','Raised the profile of landscape painting','','','','turner'],['The Pre-Raphaelites','Late 1800s','Detailed, brightly coloured scenes from religion and literature','','','','prerap'],['Capability Brown','1700s','Grounds of country houses, designed to look natural','','','','brown'],['Gothic Revival','1800s','The medieval style, popular again. Houses of Parliament, St Pancras.','','','','gothic'],['David Hockney','1960s','Pop art','','','','pop'],['Damien Hirst','Today','Won the Turner Prize, for contemporary art','','','','modern']].map(c=>ill(c,'frame',P[c[6]])).join('');
+const D2={
+chair:`<rect width="100" height="64" fill="#f3e7d3"/><g fill="#7a4a24"><path d="M34 6h32l-2 6H36z"/><rect x="36" y="10" width="4" height="29"/><rect x="60" y="10" width="4" height="29"/><path d="M46 12h8l-2 27h-4z"/><rect x="30" y="38" width="40" height="5" rx="1"/><path d="M32 43h4l-3 18h-3zM64 43h4l3 18h-3z"/></g>`,
+deco:`<rect width="100" height="64" fill="#f6efe0"/><circle cx="50" cy="32" r="27" fill="#fff8e6" stroke="#1d1d1d" stroke-width="1.5"/><clipPath id="dp"><circle cx="50" cy="32" r="22"/></clipPath><g clip-path="url(#dp)"><rect x="20" y="8" width="60" height="50" fill="#f2c230"/><path d="M20 30l10-8 10 8 10-8 10 8 10-8 10 8v30H20z" fill="#f08a1c"/><path d="M20 44l10-8 10 8 10-8 10 8 10-8 10 8v14H20z" fill="#3a8f4e"/><circle cx="62" cy="18" r="6" fill="#d4242b"/></g>`,
+sofa:`<rect width="100" height="64" fill="#e6e8e4"/><rect x="14" y="34" width="56" height="16" rx="3" fill="#1f7a7a"/><rect x="14" y="26" width="56" height="10" rx="3" fill="#2a9494"/><path d="M18 50v6M66 50v6" stroke="#1d1d1d" stroke-width="2"/><path d="M84 58V16Q84 8 74 10" fill="none" stroke="#1d1d1d" stroke-width="2.5"/><path d="M66 12h14l-3 8h-8z" fill="#fff" stroke="#1d1d1d" stroke-width="1.5"/><rect x="78" y="56" width="12" height="3" fill="#1d1d1d"/>`,
+tate:`<rect width="100" height="64" fill="#cfe5f2"/><rect x="4" y="34" width="38" height="24" fill="#efe6d2"/><path d="M2 34l21-10 21 10z" fill="#ddd2b8"/><g fill="#c9bea4">${[8,15,22,29,36].map(x=>`<rect x="${x}" y="37" width="3" height="21"/>`).join('')}</g><rect x="48" y="30" width="48" height="28" fill="#8b5a3c"/><rect x="66" y="8" width="12" height="24" fill="#7a4d33"/><g fill="#6e4430">${[52,58,84,90].map(x=>`<rect x="${x}" y="34" width="3" height="20"/>`).join('')}</g><rect y="58" width="100" height="6" fill="#7f9a7a"/>`};
+$('ear2').innerHTML=[['Thomas Chippendale','1700s','Designed furniture','','','','chair'],['Clarice Cliff','1930s','Art Deco ceramics','','','','deco'],['Sir Terence Conran','1900s','Interior designer of modern homes','','','','sofa'],['Tate Britain and Tate Modern','London','Galleries of British and modern art','','','','tate']].map(c=>ill(c,'frame',D2[c[6]])).join('');
+
+/* awards */
+$('eaw').innerHTML=[['Booker Prize','Fiction','Ian McEwan, Hilary Mantel and Julian Barnes have won it','war','prize'],['Turner Prize','Contemporary art','Damien Hirst has won it','faith','easel'],['Brit Awards','Music: groups and solo artists','Best British group and best solo artist','scot','mic'],['Mercury Prize','Music: albums','Best album from the UK and Ireland','crown','record'],['Olivier Awards','Theatre','Each year, at venues in London','right','masks'],['BAFTAs','Film','The British Academy Film Awards','ire','clap']].map(a=>`<div class="aw" style="--c:var(--${a[3]});--cb:var(--${a[3]})"><svg viewBox="0 0 100 64" aria-hidden="true">${G[a[4]]}</svg><div><h4>${a[0]}</h4><p><b>Art form</b><span class="a">${a[1]}</span></p><p class="a" style="color:var(--soft)">${a[2]}</p></div></div>`).join('');
+
+/* landmarks: 160 x 100 postcards */
+const S='fill="var(--sil)"';
+const LM={
+tower:`<g ${S}><rect x="50" y="44" width="62" height="46"/>${pt(9,(a,i)=>`<rect x="${52+i*7}" y="39" width="4" height="6"/>`)}<rect x="44" y="30" width="14" height="60"/><rect x="104" y="30" width="14" height="60"/><path d="M44 30q7-14 14 0zM104 30q7-14 14 0z"/><path d="M51 16v6M111 16v6" stroke="var(--sil)" stroke-width="1.5"/></g><g fill="var(--win)">${[60,72,84,96].map(x=>`<path d="M${x} 60v-6a2 2 0 0 1 4 0v6z"/><path d="M${x} 76v-6a2 2 0 0 1 4 0v6z"/>`).join('')}</g><rect y="90" width="160" height="10" fill="#6f9a55"/>`,
+bigben:`<g ${S}><rect x="60" y="30" width="18" height="60"/><rect x="58" y="28" width="22" height="22"/><path d="M58 28L69 2l11 26z"/><path d="M78 90V62h70v28z"/>${pt(8,(a,i)=>`<path d="M${82+i*9} 62l2-8 2 8z"/>`)}</g><circle cx="69" cy="39" r="7" fill="#f3d27a"/><path d="M69 39V34M69 39l3 2" stroke="#22304a" stroke-width="1.4"/><g fill="var(--win)">${[86,96,106,116,126,136].map(x=>`<rect x="${x}" y="68" width="3" height="10"/>`).join('')}</g><rect y="90" width="160" height="10" fill="var(--sea)"/>`,
+eye:`<g fill="none" stroke="var(--sil)"><circle cx="80" cy="46" r="34" stroke-width="3"/>${pt(12,a=>`<path d="M80 46V12" stroke-width="1" transform="rotate(${a} 80 46)"/>`)}<path d="M80 46L62 92M80 46L98 92" stroke-width="4"/></g><g ${S}>${pt(16,a=>`<ellipse cx="80" cy="9" rx="3.4" ry="2.4" transform="rotate(${a} 80 46)"/>`)}<circle cx="80" cy="46" r="4"/></g><rect y="90" width="160" height="10" fill="var(--sea)"/>`,
+bridge:`<g ${S}><path d="M0 100V38q18 0 26 8l8 54z"/><path d="M160 100V38q-18 0-26 8l-8 54z"/><rect x="26" y="22" width="9" height="24"/><rect x="125" y="22" width="9" height="24"/></g><g fill="none" stroke="var(--sil)"><path d="M30 24Q80 56 130 24" stroke-width="2.5"/><path d="M30 46h100" stroke-width="3"/>${[42,54,66,80,94,106,118].map(x=>{const t=(x-30)/100;return `<path d="M${x} ${(24+64*t*(1-t)).toFixed(1)}V46" stroke-width="1"/>`}).join('')}</g><path d="M34 100q46-18 92 0z" fill="var(--sea)"/>`,
+ship:`<g ${S}><path d="M24 72h112l-14 16H40z"/><rect x="30" y="66" width="96" height="7"/>${[52,80,106].map((x,i)=>`<rect x="${x-1}" y="${12+i*4}" width="2.5" height="${56-i*4}"/><path d="M${x-15} ${20+i*4}h30l-2 12h-26z" opacity=".85"/><path d="M${x-13} ${36+i*4}h26l-2 12h-22z" opacity=".85"/>`).join('')}<path d="M136 72l20-14" stroke="var(--sil)" stroke-width="2"/></g><g fill="var(--win)">${pt(9,(a,i)=>`<rect x="${38+i*10}" y="76" width="4" height="3"/>`)}</g><path d="M0 92q10-4 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0V100H0z" fill="var(--sea)"/>`,
+stones:`<g ${S}><rect x="22" y="52" width="11" height="36"/><rect x="40" y="52" width="11" height="36"/><rect x="19" y="45" width="35" height="8" rx="2"/><rect x="66" y="46" width="12" height="42"/><rect x="85" y="46" width="12" height="42"/><rect x="63" y="38" width="37" height="9" rx="2"/><rect x="110" y="56" width="10" height="32"/><rect x="128" y="58" width="10" height="30"/><rect x="108" y="50" width="32" height="7" rx="2"/><rect x="140" y="80" width="18" height="8" rx="2" transform="rotate(-8 149 84)"/></g><rect y="88" width="160" height="12" fill="#6f9a55"/>`,
+minster:`<g ${S}><rect x="42" y="26" width="18" height="64"/><rect x="100" y="26" width="18" height="64"/><path d="M60 90V46l20-14 20 14v44z"/>${[42,47,52,56,100,105,110,114].map(x=>`<path d="M${x} 26l2-8 2 8z"/>`).join('')}</g><path d="M70 82V60q10-16 20 0v22z" fill="#2f4f86"/><g><rect x="73" y="62" width="4" height="7" fill="#d4242b"/><rect x="83" y="66" width="4" height="7" fill="#f0c03a"/><rect x="73" y="73" width="4" height="7" fill="#f0c03a"/><rect x="83" y="75" width="4" height="7" fill="#d4242b"/></g><path d="M80 52v30" stroke="var(--sil)" stroke-width="1.5"/><rect y="90" width="160" height="10" fill="#6f9a55"/>`,
+causeway:`${[[6,40],[16,44],[26,38],[36,34],[46,30],[56,28],[66,24],[76,20],[86,22],[96,16],[106,14],[116,10],[126,12],[136,8],[146,6]].map(([x,h],i)=>`<rect x="${x}" y="${90-h-i}" width="10" height="${h+i+10}" fill="var(--sil)"/><path d="M${x} ${90-h-i}l2.5-3h5l2.5 3-2.5 3h-5z" fill="var(--win)" opacity=".7"/>`).join('')}<path d="M64 90q12-4 24 0t24 0 24 0 24 0V100H64z" fill="var(--sea)"/>`};
+document.querySelectorAll('[data-lmk]').forEach(el=>el.innerHTML=[['tower','Tower of London','The Crown Jewels; guarded by the Beefeaters'],['bigben','Big Ben','The great bell in the clock tower at the Houses of Parliament'],['eye','London Eye','Built for the millennium, 135 metres tall. Not a World Heritage Site.'],['bridge','Clifton Suspension Bridge','Brunel’s bridge over the Avon Gorge, Bristol'],['ship','HMS Victory','Nelson’s ship at Trafalgar, now in Portsmouth'],['stones','Stonehenge','A prehistoric monument in Wiltshire'],['minster','York Minster','A medieval cathedral famous for its stained glass'],['causeway','Giant’s Causeway','Thousands of stone columns on the coast of Northern Ireland']].map(l=>`<figure class="lm"><svg viewBox="0 0 160 100" role="img" aria-label="Drawing of ${l[1]}">${LM[l[0]]}</svg><figcaption><b>${l[1]}</b><span class="a">${l[2]}</span></figcaption></figure>`).join(''));
+
+/* small coloured icons, 40 x 40 */
+const C={
+fire:`${pt(12,(a,i)=>`<path d="M20 20V5" stroke="${i%2?'#f0c03a':'#d4242b'}" stroke-width="2.4" stroke-linecap="round" transform="rotate(${a} 20 20)"/>`)}<circle cx="20" cy="20" r="3" fill="#f0c03a"/>`,
+heart:`<path d="M20 34C8 26 4 19 4 13a8 8 0 0 1 16-2 8 8 0 0 1 16 2c0 6-4 13-16 21z" fill="#d4242b"/>`,
+daff:`${pt(6,a=>`<ellipse cx="20" cy="9" rx="5" ry="8" fill="#f7cf2e" transform="rotate(${a} 20 20)"/>`)}<circle cx="20" cy="20" r="6.5" fill="#f08a1c"/>`,
+rose:`${pt(5,a=>`<circle cx="20" cy="12" r="7" fill="#d4242b" transform="rotate(${a} 20 20)"/>`)}<circle cx="20" cy="20" r="5" fill="#f4848a"/>`,
+shamrock:`${pt(3,a=>`<circle cx="20" cy="11" r="7.5" fill="#19a35c" transform="rotate(${a} 20 20)"/>`)}<path d="M20 22q2 10 8 15" stroke="#11874a" stroke-width="3" fill="none"/>`,
+flagsk:`<path d="M10 6v30" stroke="#59616e" stroke-width="2.5"/><path d="M11 7h22l-5 8 5 8H11z" fill="#f08a1c"/>`,
+pumpkin:`<path d="M20 9q2-5 6-6" stroke="#3a8f4e" stroke-width="3" fill="none"/><ellipse cx="13" cy="23" rx="8" ry="12" fill="#e5781b"/><ellipse cx="27" cy="23" rx="8" ry="12" fill="#e5781b"/><ellipse cx="20" cy="23" rx="8" ry="13" fill="#f08a1c"/><path d="M13 20l3-4 3 4zM21 20l3-4 3 4zM14 27q6 5 12 0z" fill="#3a2010"/>`,
+poppy:`<circle cx="15" cy="15" r="8" fill="#d4242b"/><circle cx="25" cy="15" r="8" fill="#d4242b"/><circle cx="15" cy="25" r="8" fill="#d4242b"/><circle cx="25" cy="25" r="8" fill="#d4242b"/><circle cx="20" cy="20" r="4.5" fill="#1d1d1d"/>`,
+tree:`<path d="M20 4l9 11h-5l8 10h-6l8 9H8l8-9h-6l8-10h-5z" fill="#1f7a3a"/><rect x="17" y="34" width="6" height="5" fill="#7a4a24"/><circle cx="20" cy="5" r="3" fill="#f0c03a"/><circle cx="15" cy="22" r="1.6" fill="#d4242b"/><circle cx="25" cy="28" r="1.6" fill="#f0c03a"/>`,
+pancake:`<ellipse cx="17" cy="24" rx="14" ry="6" fill="#59616e"/><ellipse cx="17" cy="22" rx="11" ry="4" fill="#f0c03a"/><path d="M30 23l9-4" stroke="#59616e" stroke-width="3.5" stroke-linecap="round"/><path d="M12 12q5-6 10 0" stroke="#f0c03a" stroke-width="2.5" fill="none" stroke-linecap="round"/>`,
+forty:`<rect x="5" y="7" width="30" height="28" rx="4" fill="#fff" stroke="#7a2182" stroke-width="2.5"/><rect x="5" y="7" width="30" height="8" fill="#7a2182"/><text x="20" y="31" text-anchor="middle" font-size="14" font-weight="700" fill="#7a2182" font-family="Cabin,sans-serif">40</text>`,
+cross:`<path d="M17 4h6v9h9v6h-9v18h-6V19H8v-6h9z" fill="#7a4a24"/>`,
+egg:`<path d="M20 4c7 0 13 11 13 20a13 13 0 0 1-26 0C7 15 13 4 20 4z" fill="#f2a6c2"/><path d="M8 20l4-3 4 3 4-3 4 3 4-3 4 3" stroke="#7a2182" stroke-width="2" fill="none"/><path d="M7.5 28h25" stroke="#f0c03a" stroke-width="3"/>`,
+diya:`<path d="M20 6c4 5 4 9 0 12-4-3-4-7 0-12z" fill="#f0a800"/><path d="M4 24h32c-2 7-8 10-16 10S6 31 4 24z" fill="#c4572a"/><path d="M8 24h24" stroke="#7a2e12" stroke-width="2"/>`,
+moon:`<path d="M26 5a15 15 0 1 0 9 22A12 12 0 1 1 26 5z" fill="#e0a400"/><circle cx="31" cy="11" r="1.6" fill="#e0a400"/>`,
+lantern:`<path d="M20 3v4" stroke="#8a6a10" stroke-width="2"/><path d="M13 9h14l2 4H11z" fill="#c98f00"/><rect x="12" y="13" width="16" height="17" rx="3" fill="#f6cf5a"/><path d="M16 13v17M24 13v17" stroke="#c98f00" stroke-width="1.5"/><path d="M11 30h18l-3 5H14z" fill="#c98f00"/>`,
+sheep:`<g fill="#e9e4da">${[[12,18],[19,14],[27,16],[30,23],[24,26],[15,26]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="6"/>`).join('')}</g><ellipse cx="33" cy="18" rx="4" ry="5" fill="#3a3a3a"/><path d="M14 30v6M20 30v6M26 30v6M30 29v6" stroke="#3a3a3a" stroke-width="2.4"/>`,
+menorah:`<g stroke="#c98f00" stroke-width="2" fill="none">${[3,6,9,12].map(r=>`<path d="M${20-r} 11v3a${r} ${r} 0 0 0 ${2*r} 0v-3"/>`).join('')}<path d="M20 8v25M12 35h16"/></g>${[8,11,14,17,20,23,26,29,32].map(x=>`<path d="M${x} ${x===20?7:10}q2-3 0-5q-2 2 0 5z" fill="#f08a1c"/>`).join('')}`};
+const ci=(k,l)=>`<svg viewBox="0 0 40 40" class="co" ${l?`role="img" aria-label="${l}"`:'aria-hidden="true"'}>${C[k]}</svg>`;
+const CM={January:'fire',February:'heart',March:'daff',April:'rose',October:'pumpkin',November:'poppy',December:'tree'};
+for(const h of document.querySelectorAll('#cal h4'))if(CM[h.textContent])h.insertAdjacentHTML('beforeend',ci(CM[h.textContent]));
+[...document.querySelectorAll('.hop li')].forEach((li,i)=>li.insertAdjacentHTML('afterbegin',ci(['pancake','forty','cross','egg'][i])));
+$('faith').innerHTML=[['diya','Diwali','Festival of Lights for Hindus and Sikhs: good over evil, and gaining knowledge'],['moon','Ramadan','A month when Muslims fast'],['lantern','Eid al-Fitr','Ends Ramadan; thanks for the strength to complete the fast'],['sheep','Eid ul Adha','Remembers Ibrahim’s willingness to sacrifice his son; an animal is sacrificed to eat'],['menorah','Hanukkah','Jewish, eight days: the struggle for religious freedom. Candles are lit on a menorah.'],['flagsk','Vaisakhi','Sikh, 14 April: the founding of the Khalsa']].map(f=>`<div class="tl">${ci(f[0])}<div><b>${f[1]}</b><span class="a">${f[2]}</span></div></div>`).join('');
+
+/* sport pictograms, line drawings, 40 x 40 */
+const SI={cricket:'<path d="M6 34l18-18 4 4-18 18zM25 15l7-7M29 19l-3 3"/><circle cx="31" cy="31" r="4"/>',rugby:'<ellipse cx="20" cy="20" rx="15" ry="9" transform="rotate(-35 20 20)"/><path d="M15 24l10-8M17 18l2 2M20 16l2 2M14 20l2 2"/>',tennis:'<ellipse cx="16" cy="15" rx="10" ry="12" transform="rotate(-35 16 15)"/><path d="M23 24l11 11M10 11l10 8M13 7l8 12"/><circle cx="32" cy="9" r="3.5"/>',golf:'<path d="M14 36V5l15 6-15 6"/><ellipse cx="20" cy="36" rx="12" ry="2.5"/><circle cx="27" cy="31" r="2.5"/>',horse:'<path d="M11 6v14a9 9 0 0 0 18 0V6"/><path d="M8 6h6M26 6h6"/><circle cx="11" cy="13" r=".8"/><circle cx="29" cy="13" r=".8"/><circle cx="12" cy="20" r=".8"/><circle cx="28" cy="20" r=".8"/>',row:'<path d="M4 26q16 6 32 0"/><path d="M8 34L32 12M8 12l24 22"/><circle cx="20" cy="22" r="2.5"/>',sail:'<path d="M18 4v26M18 6l12 22H18M16 10L6 28h10"/><path d="M4 31h30l-4 5H8z"/>',flag:'<path d="M8 36V5"/><path d="M8 6h24v16H8"/><path d="M8 6h6v5.3H8zM20 6h6v5.3h-6zM14 11.3h6v5.4h-6zM26 11.3h6v5.4h-6zM8 16.7h6V22H8zM20 16.7h6V22h-6z" fill="currentColor" stroke="none"/>',torch:'<path d="M15 18h10l-3 18h-4z"/><path d="M20 4c5 4 5 9 0 12-5-3-5-8 0-12z"/>',ball:'<circle cx="20" cy="20" r="14"/><path d="M20 13l6 4-2 7h-8l-2-7zM20 6v7M33 17l-7 0M30 31l-6-7M10 31l6-7M7 17h7"/>'};
+const si=k=>`<svg viewBox="0 0 40 40" aria-hidden="true" style="stroke:var(--p)">${SI[k]}</svg>`;
+$('spt').innerHTML=[['cricket','The Ashes','Cricket, England against Australia'],['rugby','Six Nations','Rugby union'],['rugby','Super League','Rugby league. Rugby began in the 19th century.'],['tennis','Wimbledon','Tennis: the oldest tournament, and the only Grand Slam on grass'],['tennis','First tennis club','Leamington Spa, 1872'],['golf','The Open','Golf major played outside the US, at a different course each year'],['golf','Golf','From 15th-century Scotland; St Andrews is its home'],['horse','Grand National','Horse racing, Aintree near Liverpool'],['horse','Scottish Grand National','Horse racing, Ayr'],['horse','Royal Ascot','Horse racing, Berkshire'],['horse','Horseracing Museum','Newmarket, Suffolk'],['row','Oxford and Cambridge','Rowing race on the Thames'],['sail','Cowes, Isle of Wight','Sailing'],['flag','Motor sport','The UK still leads in its technology'],['torch','Olympics in the UK','1908, 1948 and 2012']].map(s=>`<div class="tl">${si(s[0])}<div><b>${s[1]}</b><span class="a">${s[2]}</span></div></div>`).join('');
+
+/* heading icons */
+const HI={scales:'<path d="M12 4v16M6 20h12M5 7h14M5 7l-3 6h6zM19 7l-3 6h6z"/><path d="M2 13a3 3 0 0 0 6 0M16 13a3 3 0 0 0 6 0"/>',flag:'<path d="M5 21V3M5 4h13l-3 4 3 4H5"/>',people:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M15 14c3 0 6 2 6 5"/>',cap:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M21 9v6"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',ballot:'<path d="M4 11h16v10H4zM9 15h6"/><path d="M8 11V4h8v7M10 7l1.5 1.5L14 6"/>',ask:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.8-.9 1.4v.5M12 17v.1"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',car:'<path d="M3 16v-4l2-5h14l2 5v4z"/><circle cx="7.5" cy="16.5" r="2"/><circle cx="16.5" cy="16.5" r="2"/><path d="M5 12h14"/>',pound:'<path d="M16 6a4 4 0 0 0-7 2.5V18H6h11M6 12h7M9 18c0-2 0-3-.5-4"/>',tv:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M8 2l4 4 4-4M8 21h8"/>',phone:'<path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/>',home:'<path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-6h4v6"/>',heart:'<path d="M12 20C5 15 3 11 3 8a4.5 4.5 0 0 1 9-1 4.5 4.5 0 0 1 9 1c0 3-2 7-9 12z"/>',film:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/>',flask:'<path d="M9 3h6M10 3v6L4 19a1.5 1.5 0 0 0 1.3 2h13.4a1.5 1.5 0 0 0 1.3-2L14 9V3M7 15h10"/>',church:'<path d="M12 2v4M10 4h4M7 21V10l5-4 5 4v11M3 21h18M10 21v-4a2 2 0 0 1 4 0v4"/>',pin:'<path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',tower:'<path d="M9 21V8l3-5 3 5v13M7 21h10M9 12h6"/><circle cx="12" cy="10" r="1.3"/>',pint:'<path d="M6 4h11l-1.5 16h-8zM17 8h2a2 2 0 0 1 0 6h-2.4M7 8h9.6"/>',book:'<path d="M12 6C9 4 5 4 3 5v14c2-1 6-1 9 1 3-2 7-2 9-1V5c-2-1-6-1-9 1zM12 6v14"/>',gavel:'<path d="M14 4l6 6M11 7l6 6M12.5 5.5l5 5-3 3-5-5zM11 11l-8 8M4 21h9"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.9.7 1.5 1.6 1.5 2.6V17h4v-.5c0-1 .6-1.9 1.5-2.6A6 6 0 0 0 12 3z"/>',hands:'<path d="M3 13l4-4 3 2 3-3 3 2M7 9l5 5 4-1 5-4M8 17l2 2 3-1 3-3"/>'};
+const HM={'British values':'scales','Symbols, money and parks':'flag','Population, 1600 to 2010':'people','Where people live':'pin','A changing population':'people','Women, work and school':'cap','Living longer, and how far':'clock','Names that go with the laws':'book','Festivals of other faiths':'calendar','Religion in the 2011 Census':'church','London landmarks':'tower','Places around the UK':'pin','Film facts':'film','More science':'flask','Leisure':'pint','Elections':'ballot','Who or what is it?':'ask','The UK in the world':'globe','Human rights and equality':'scales','Who to go to':'phone','Rules at home and outside':'home','Driving':'car','Tax and National Insurance':'pound','TV licence':'tv','In the community':'hands','Sports events at a glance':'flag'};
+for(const h of document.querySelectorAll('.box>h3,h4.sh'))if(HM[h.textContent])h.insertAdjacentHTML('afterbegin',`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${HI[HM[h.textContent]]}</svg>`);
+}
+
+/* self test */
+const A=[...document.querySelectorAll('.a')],tb=$('test');
+tb.addEventListener('click',()=>{const q=document.body.classList.toggle('quiz');tb.setAttribute('aria-pressed',q);tb.textContent=q?'Show answers':'Hide answers';
+for(const a of A){a.classList.remove('on');if(q){a.tabIndex=0;a.setAttribute('role','button');a.setAttribute('aria-label','Hidden answer, select to reveal')}else{a.removeAttribute('tabindex');a.removeAttribute('role');a.removeAttribute('aria-label')}}});
+const rev=e=>{const a=e.target.closest('.a');if(a&&document.body.classList.contains('quiz')){a.classList.toggle('on');a.classList.contains('on')?a.removeAttribute('aria-label'):a.setAttribute('aria-label','Hidden answer, select to reveal');return 1}};
+document.addEventListener('click',rev);
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList?.contains('a')&&rev(e))e.preventDefault()});
+set('all');
+const ro=new ResizeObserver(()=>draw());ro.observe($('map'));
+document.fonts?.ready.then(draw);
+/* tabs: topics down the side, subtopics across the top */
+{
+const TK='lituk-guide-tab';
+const parts=[...document.querySelectorAll('.stage>.part')],tabs=[...document.querySelectorAll('.vtl [role=tab]')];
+const bandsOf=p=>[...p.children].filter(c=>c.classList.contains('band'));
+const all=parts.flatMap(bandsOf);
+const tabOf=p=>tabs.find(t=>t.dataset.t===p.id);
+const pname=p=>tabOf(p).querySelector('b').textContent;
+const sub=b=>b.parentNode.querySelector(`.sub a[href="#${b.id}"]`);
+const QN={values:'Values and principles',population:'Population',migration:'Migration','uk-territories':'What the UK is',geography:'Geography and capitals',saints:'Patron saints and flowers','magna-carta':'Magna Carta','voting-reform':'Reform and the Chartists',suffragettes:'Votes for women',slavery:'Slavery and abolition','henry-viii':'Henry VIII',tudors:'Edward VI and Mary I','elizabeth-i':'Elizabeth I',reformation:'The Reformation',customs:'Customs and holidays','christian-festivals':'Christmas and Easter','other-festivals':'Other faiths’ festivals',religion:'Religion','places-heritage':'Landmarks and heritage','national-parks':'National parks',science:'Science and inventions',newton:'Isaac Newton','sport-events':'Sports and events','sport-people':'Sports people',leisure:'Leisure',parliament:'Parliament',elections:'Elections','cabinet-government':'Government and cabinet',monarchy:'The monarchy',devolution:'Devolution',international:'International bodies','human-rights':'Human rights',eu:'Europe and the EU',courts:'Courts',jury:'Juries','criminal-civil':'Criminal and civil law','age-rules':'Age limits','youth-courts':'Youth courts',police:'Police','family-law':'Family and marriage law',pets:'Pets',driving:'Driving','tax-ni':'Tax and National Insurance',media:'Media and TV',community:'Community and charities',writers:'Writers','medieval-literature':'Medieval writing',poets:'Poets',shakespeare:'Shakespeare',music:'Music',theatre:'Theatre','festivals-arts':'Arts festivals',art:'Art, design and architecture',film:'Film'};
+const inApp=window.name==='lituk-guide'&&window.parent!==window;
+if(inApp)for(const b of document.querySelectorAll('.band[data-qz]'))b.querySelector('.in').insertAdjacentHTML('beforeend',`<div class="qz"><span>Practise in the quiz</span>${b.dataset.qz.split(' ').filter(k=>QN[k]).map(k=>`<button type="button" data-topic="${k}">${QN[k]}</button>`).join('')}</div>`);
+all.forEach((b,i)=>{
+ const btn=(x,c,w)=>{const other=x.parentNode!==b.parentNode,a=sub(x);
+  return `<button type="button" class="${c}" data-go="${x.id}"><span>${other?(a?`${w}: ${pname(x.parentNode)}`:`${w} topic`):w}</span><b>${a?a.textContent:pname(x.parentNode)}</b></button>`};
+ b.querySelector('.in').insertAdjacentHTML('beforeend',`<nav class="pnx" aria-label="Previous and next">${all[i-1]?btn(all[i-1],'pv','Previous'):''}${all[i+1]?btn(all[i+1],'nx','Next'):''}</nav>`)});
+for(const s of document.querySelectorAll('.sub'))for(const a of s.querySelectorAll('a')){a.setAttribute('role','tab');a.setAttribute('aria-controls',a.hash.slice(1))}
+let curPart=null;
+const open=(id,move)=>{
+ let el=id&&document.getElementById(id);
+ if(!el||!el.closest('.stage>.part'))el=parts[0];
+ const part=el.closest('.stage>.part');let band=el.closest('.band');
+ if(!band||band.parentNode!==part)band=bandsOf(part)[0];
+ const changed=part!==curPart;curPart=part;
+ for(const p of parts)p.hidden=p!==part;
+ for(const b of bandsOf(part))b.hidden=b!==band;
+ for(const t of tabs){t.setAttribute('aria-selected',t.dataset.t===part.id);t.tabIndex=t.dataset.t===part.id?0:-1}
+ for(const a of part.querySelectorAll('.sub a')){const on=a.hash==='#'+band.id;a.setAttribute('aria-selected',on);a.tabIndex=on?0:-1;
+  if(on){const s=a.parentNode;s.scrollLeft=a.offsetLeft-(s.clientWidth-a.offsetWidth)/2}}
+ const t=tabOf(part);if(t.parentNode.scrollWidth>t.parentNode.parentNode.clientWidth){const v=t.closest('.vt');v.scrollLeft=t.offsetLeft-16}
+ try{localStorage.setItem(TK,band.id)}catch(e){}
+ try{history.replaceState(null,'','#'+band.id)}catch(e){}
+ if(band.id==='b-route')requestAnimationFrame(draw);
+ if(move){
+  const sb=part.querySelector('.sub'),y0=scrollY;
+  let y=(changed?part:band).getBoundingClientRect().top+y0-(changed||!sb?0:sb.offsetHeight);
+  if(el!==band&&el!==part)y=el.getBoundingClientRect().top+y0-(sb?sb.offsetHeight+12:12);
+  if(y0>y||el!==band&&el!==part)scrollTo({top:y,behavior:'auto'})}};
+document.addEventListener('click',e=>{
+ const t=e.target.closest('.vtl [role=tab]');if(t){open(t.dataset.t,1);return}
+ const g=e.target.closest('[data-go]');if(g){open(g.dataset.go,1);return}
+ const q=e.target.closest('.qz [data-topic]');if(q){parent.postMessage('lituk:topic:'+q.dataset.topic,'*');return}
+ const a=e.target.closest('a[href^="#"]');if(a&&a.hash.length>1&&document.getElementById(a.hash.slice(1))){e.preventDefault();open(a.hash.slice(1),1)}});
+const keys=(list,e,back,fwd)=>{const i=list.indexOf(e.target);if(i<0)return;let j=e.key===back?i-1:e.key===fwd?i+1:e.key==='Home'?0:e.key==='End'?list.length-1:-2;if(j===-2)return;
+ e.preventDefault();j=(j+list.length)%list.length;list[j].focus();list[j].click()};
+document.querySelector('.vtl').addEventListener('keydown',e=>keys(tabs,e,matchMedia('(max-width:820px)').matches?'ArrowLeft':'ArrowUp',matchMedia('(max-width:820px)').matches?'ArrowRight':'ArrowDown'));
+for(const s of document.querySelectorAll('.sub'))s.addEventListener('keydown',e=>keys([...s.querySelectorAll('a')],e,'ArrowLeft','ArrowRight'));
+addEventListener('hashchange',()=>open(location.hash.slice(1),1));
+let start=location.hash.slice(1);
+if(!start||!document.getElementById(start)){try{start=localStorage.getItem(TK)}catch(e){start=''}}
+open(start,0);
+}
+
+/* inside the quiz app: the quiz link switches tabs, other links open outside */
+if(window.name==='lituk-guide'){for(const a of document.querySelectorAll('a[href^="http"],a[href="index.html"]')){
+ if(a.getAttribute('href')==='index.html'){a.textContent='Practise in the Quiz tab: 1,079 questions, each with an explanation';a.addEventListener('click',e=>{e.preventDefault();parent.postMessage('lituk:quiz','*')})}
+ else{a.target='_blank';a.rel='noopener'}}}
+}
+</script>
+</body>
+</html>

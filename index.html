@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Life in the UK quiz and guide</title>
+<meta name="claude:search" content="A practice quiz for the Life in the UK test: over a thousand questions grouped into topics, each answer explained with everything the tests ask about that topic. Practise by topic, unanswered questions or mistakes, or take a timed 24-question mock test; a mock history charts every score and lists the topics where marks are lost, with buttons to retry missed questions. A Guide tab holds the visual study guide, and progress syncs between devices. Also: citizenship test revision, flashcards.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;600;700&family=Hammersmith+One&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: daily revision for a test
+   IDEA a station departure board: one question at a time, and the whole line of related stops lights up after you answer
+   PICTURE the question card, with the topic's full list of questions and answers beside it
+   COLOUR white, signal blue band, a colour per subject group, green and red for right and wrong
+   TYPE Hammersmith One + Cabin, as in the visual guide
+   LAYOUT card left and topic panel right on a laptop; stacked card then panel on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#12151c);--ink:light-dark(#14171f,#eef0f4);--soft:light-dark(#545a65,#b3b9c5);--zone:light-dark(#f2f0eb,#1c202a);--rule:light-dark(#d8d5cd,#363c4a);--blue:light-dark(#0f3a94,#12306f);--pick:light-dark(#0f3a94,#8fb0ff);--ok:light-dark(#11804a,#3cc07c);--no:light-dark(#c8232a,#f2666b);--okb:light-dark(#e3f4ea,#163524);--nob:light-dark(#fbe5e5,#3d1c1f);
+--values:light-dark(#59616e,#a9b2c0);--early:light-dark(#94592c,#c98a5a);--medieval:light-dark(#7a2182,#c27acb);--tudor:light-dark(#c98f00,#f0c03a);--stuart:light-dark(#b8560f,#f08c4a);--modern18:light-dark(#11874a,#3cba78);--c20:light-dark(#d4242b,#f2666b);--culture:light-dark(#e0508e,#f291ba);--sport:light-dark(#0d8aa0,#45c4d8);--gov:light-dark(#1769d2,#5a9bf5);--law:light-dark(#4b3fa6,#9d93f0)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Cabin,"Gill Sans",Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Hammersmith One",Cabin,sans-serif;font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
+p,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--pick);outline-offset:2px}
+.wrap{max-width:1240px;margin:auto;padding:0 max(3vw,16px)}
+.head{background:var(--blue);color:#fff;padding:20px 0}
+.head .wrap{display:flex;flex-wrap:wrap;gap:10px 40px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(28px,3.6vw,40px)}
+.head p{opacity:.92;margin-top:4px;max-width:60ch}
+.stats{display:flex;gap:24px}
+.stats b{display:block;font:400 26px/1 "Hammersmith One",Cabin,sans-serif}
+.stats span{font-size:14px;white-space:nowrap}
+.bar{border-bottom:1px solid var(--rule);background:var(--bg);position:sticky;top:0;z-index:5}
+@media(max-width:600px){.bar{position:static}}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-block:10px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button,.ghost{min-height:44px;border:1px solid var(--rule);background:var(--bg);border-radius:22px;padding:0 16px;font-weight:600}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+select{min-height:44px;border:1px solid var(--rule);border-radius:10px;background:var(--bg);padding:0 10px;font-size:16px;max-width:100%}
+.prog{margin-left:auto;font-size:15px;color:var(--soft);white-space:nowrap}
+.main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;padding-block:28px 60px;align-items:start}
+@media(max-width:900px){.main{grid-template-columns:1fr}.prog{margin-left:0;width:100%}}
+.card{border:1px solid var(--rule);border-radius:14px;padding:clamp(18px,3vw,30px);border-top:8px solid var(--g,var(--pick));background:var(--bg)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:15px;color:var(--soft);margin-bottom:14px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--ink);border:0;background:none;padding:0;text-align:left}
+.chip i{width:18px;height:8px;border-radius:4px;background:var(--g)}
+.qtext{font:400 clamp(22px,2.5vw,28px)/1.25 "Hammersmith One",Cabin,sans-serif;margin-bottom:6px}
+.need{color:var(--soft);font-weight:600;margin-bottom:16px;min-height:1.5em}
+.opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;min-height:56px;padding:10px 14px;border:2px solid var(--rule);border-radius:12px;background:var(--bg);font-size:17px;line-height:1.3}
+.opt kbd{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--zone);font:700 14px Cabin,sans-serif}
+.opt[aria-checked=true]{border-color:var(--pick);box-shadow:inset 0 0 0 1px var(--pick)}
+.opt.ok{border-color:var(--ok);background:var(--okb)}
+.opt.no{border-color:var(--no);background:var(--nob)}
+.opt .mk{font-weight:700;font-size:14px;white-space:nowrap}
+.opt.ok .mk{color:var(--ok)}
+.opt.no .mk{color:var(--no)}
+.opt:disabled{cursor:default;color:inherit}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.go{min-height:48px;border:0;border-radius:24px;padding:0 26px;background:var(--pick);color:var(--bg);font-weight:700;font-size:17px}
+.go:disabled{opacity:.4;cursor:default}
+.verdict{font-weight:700;font-size:18px}
+.verdict.ok{color:var(--ok)}
+.verdict.no{color:var(--no)}
+.hint{font-size:14px;color:var(--soft);margin-top:14px}
+.why{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--zone);border-left:6px solid var(--ok)}
+.why.no{border-left-color:var(--no)}
+.why h3{font-size:20px;margin-bottom:4px}
+.why.ok h3{color:var(--ok)}
+.why.no h3{color:var(--no)}
+.why p{max-width:62ch}
+.why .wa{margin-bottom:4px}
+.xp{display:block;color:var(--soft);font-size:15px;line-height:1.4;margin-top:3px}
+.xlink{margin-top:10px;display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center}
+.xlink a,.lk{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.lk{border:0;background:none;padding:0;min-height:32px;font-size:16px}
+.mv{border:0;border-radius:16px;padding:clamp(18px,3vw,28px);width:min(560px,calc(100vw - 32px));max-height:90svh;overflow:auto;background:var(--bg);color:var(--ink);box-shadow:0 12px 40px rgb(0 0 0/.3)}
+.mv::backdrop{background:rgb(0 0 0/.5)}
+.mv h2{font-size:28px;margin-bottom:6px}
+.mv h3{font-size:20px;margin:20px 0 6px}
+.mv .acts{margin-top:10px}
+.mvs{color:var(--soft);font-size:15px;margin-bottom:6px}
+.mv textarea{width:100%;min-height:84px;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--rule);border-radius:10px;padding:10px;background:var(--zone);color:var(--ink);resize:vertical;word-break:break-all}
+.mvm{font-weight:600}
+.mvm.ok{color:var(--ok)}
+.mvm.no{color:var(--no)}
+.panel{border-radius:14px;background:var(--zone);padding:clamp(16px,2.4vw,24px);position:sticky;top:84px;max-height:calc(100svh - 104px);overflow:auto}
+@media(max-width:900px){.panel{position:static;max-height:none}}
+.panel h2{font-size:26px;margin:4px 0 8px}
+.sum{margin-bottom:14px}
+.cover{color:var(--soft);font-size:15px;margin-bottom:10px}
+.rel li{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--rule)}
+.rel li.r{display:block;padding:0}
+.row{display:grid;grid-template-columns:22px 1fr;gap:10px;width:calc(100% + 16px);margin:0 -8px;padding:10px 8px;border:0;border-radius:8px;background:none;text-align:left;line-height:1.35}
+.row:hover{background:color-mix(in srgb,var(--g) 9%,transparent)}
+.cur>.row{background:color-mix(in srgb,var(--g) 18%,transparent)}
+.cur>.row .q{font-weight:700}
+.rel .q{line-height:1.35}
+.rel .an{font-weight:700;display:block;margin-top:2px}
+.dot{width:14px;height:14px;border-radius:50%;margin-top:4px;border:3px solid var(--rule)}
+.dot.y{border-color:var(--ok);background:var(--ok)}
+.dot.n{border-color:var(--no)}
+.locked .an{filter:blur(6px);user-select:none}
+.empty{color:var(--soft)}
+.sub{font:400 19px/1.2 "Hammersmith One",Cabin,sans-serif;margin:20px 0 4px}
+.con{border-top:1px solid var(--rule);padding:4px 0}
+.con summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px;font-weight:700}
+.con summary i{width:18px;height:8px;border-radius:4px;background:var(--g);flex:none}
+.con summary span{font-weight:400;color:var(--soft);font-size:14px}
+.con .ghost{margin:10px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.grp{margin-top:26px}
+.grp h3{font-size:22px;margin-bottom:10px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.grp h3 span{font:400 15px/1.3 Cabin,sans-serif;color:var(--soft)}
+.grp h3 i{width:26px;height:10px;border-radius:5px;background:var(--g)}
+.tp{border:1px solid var(--rule);border-left:5px solid var(--g);border-radius:10px;background:var(--bg);padding:10px 12px 12px;display:grid;gap:8px;align-content:start}
+.tn{border:0;background:none;padding:0;text-align:left;font-weight:700;font-size:17px;line-height:1.25;min-height:36px}
+.tn:hover{text-decoration:underline;text-underline-offset:3px}
+.meter{height:6px;border-radius:3px;background:var(--rule);overflow:hidden;display:flex}
+.meter i{display:block;height:100%}
+.meter .y{background:var(--ok)}
+.meter .n{background:var(--no)}
+.res{text-align:center;padding:10px 0 4px}
+.res b{display:block;font:400 64px/1 "Hammersmith One",Cabin,sans-serif}
+.res .verdict{margin:8px 0 16px}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink)}
+.search{min-height:44px;border:1px solid var(--rule);border-radius:10px;background:var(--bg);padding:0 12px;font-size:16px;width:min(100%,360px)}
+.found li{padding:10px 0;border-top:1px solid var(--rule)}
+.found b{display:block}
+.found .ql{display:block;color:inherit;text-decoration:none;text-align:left;font-weight:700;line-height:1.35;padding:4px 0}
+.found .ql:hover{text-decoration:underline}
+.found button{border:0;background:none;padding:0;color:var(--pick);font-weight:700;text-decoration:underline;min-height:32px}
+.note{font-size:14px;color:var(--soft);margin-top:30px}
+[hidden]{display:none!important}
+.hh{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:18px}
+.hh p{color:var(--soft);max-width:62ch;margin-top:4px}
+.hstats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:20px}
+.hs{border:1px solid var(--rule);border-radius:12px;padding:12px 14px;background:var(--bg)}
+.hs b{display:block;font:400 30px/1.05 "Hammersmith One",Cabin,sans-serif;font-variant-numeric:tabular-nums}
+.hs span{font-size:14px;color:var(--soft);line-height:1.3;display:block;margin-top:4px}
+.hs.ok b{color:var(--ok)}
+.hs.no b{color:var(--no)}
+.hchart{margin:0 0 24px;border-radius:14px;background:var(--zone);padding:16px clamp(14px,2vw,22px) 12px}
+.hchart figcaption{margin-bottom:28px}
+.hchart h3{font-size:22px}
+.hchart figcaption span{font-size:14px;color:var(--soft)}
+.hcols{display:flex;align-items:flex-end;gap:5px;height:170px;position:relative;border-bottom:2px solid var(--ink)}
+.hcols i{flex:1 1 0;max-width:46px;min-width:0;border-radius:5px 5px 0 0;position:relative;background:var(--ok)}
+.hcols i.n{background:var(--no)}
+.hcols i b{position:absolute;bottom:100%;left:0;right:0;text-align:center;font-size:13px;font-weight:700;padding-bottom:2px}
+.hcols .pl{position:absolute;left:0;right:0;bottom:75%;border-top:2px dashed var(--ink);opacity:.55;z-index:1;pointer-events:none}
+.hcols .pl em{position:absolute;right:0;bottom:2px;font:700 12.5px Cabin,sans-serif;font-style:normal;background:var(--zone);padding:0 4px}
+.hx{display:flex;gap:5px;margin-top:4px}
+.hx span{flex:1 1 0;max-width:46px;min-width:0;font-size:11.5px;color:var(--soft);text-align:center;white-space:nowrap;overflow:hidden}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr)}.hstats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.hstats{grid-template-columns:repeat(2,minmax(0,1fr))}.hs b{font-size:24px}.hs:last-child{grid-column:1/-1}}
+.more summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;border-top:1px solid var(--rule)}
+.box2{border:1px solid var(--rule);border-radius:14px;padding:clamp(14px,2vw,20px)}
+.hh2{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.hh2 h3,.hlist>h3{font-size:22px}
+.hlist>h3{margin-bottom:10px}
+.seg{display:flex;border:1px solid var(--rule);border-radius:22px;overflow:hidden}
+.seg button{min-height:40px;border:0;background:var(--bg);padding:0 14px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.grpb li{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr) 3em;gap:10px;align-items:center;min-height:32px;font-size:15px}
+.grpb .tr{height:12px;border-radius:6px;background:color-mix(in srgb,var(--no) 22%,var(--bg));overflow:hidden}
+.grpb .tr i{display:block;height:100%;background:var(--g)}
+.grpb b{text-align:right;font-variant-numeric:tabular-nums}
+.weak li{border-top:1px solid var(--rule);padding:10px 0;display:grid;gap:7px}
+.weak .wt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;font-weight:600}
+.weak .wb{height:8px;border-radius:4px;background:var(--rule);overflow:hidden;display:block}
+.weak .wb i{display:block;height:100%;background:var(--no)}
+.weak .wa{display:flex;flex-wrap:wrap;gap:8px}
+.weak .ghost{min-height:40px;font-size:15px;padding:0 14px}
+.weak li{grid-template-columns:minmax(0,1fr)}
+.fix{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--nob);display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.hlist details{border:1px solid var(--rule);border-left:6px solid var(--r);border-radius:10px;margin-bottom:8px;background:var(--bg);padding:0 14px}
+.hlist summary{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;justify-content:space-between;min-height:58px;padding:8px 0;cursor:pointer}
+.hlist summary>span:first-child{display:flex;align-items:center;gap:10px}
+.hlist .sc{font:400 22px/1 "Hammersmith One",Cabin,sans-serif;font-variant-numeric:tabular-nums}
+.hlist .hm{font-size:14px;color:var(--soft)}
+.badge{font-weight:700;font-size:13.5px;padding:3px 10px;border-radius:12px;background:var(--okb);color:var(--ok)}
+.badge.n{background:var(--nob);color:var(--no)}
+.hlist .rel li{padding:10px 0}
+.hlist .acts{margin:6px 0 14px}
+.hempty{border:1px dashed var(--rule);border-radius:14px;padding:28px;max-width:620px}
+.hempty h3{font-size:24px;margin-bottom:6px}
+.hempty p{color:var(--soft);margin-bottom:16px}
+.res .cmp{color:var(--soft);margin:-8px 0 16px}
+.res .acts{justify-content:center}
+
+.tabs .ct{font-weight:400;opacity:.75;margin-left:6px;font-variant-numeric:tabular-nums}
+.cl{font-size:14px;color:var(--soft);margin:12px 0 6px}
+.ctr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.cn{display:grid;align-content:center;justify-items:start;gap:2px;min-height:48px;padding:5px 8px;border:1px solid var(--rule);border-radius:9px;background:var(--bg);text-align:left;line-height:1.1}
+.cn b{font:400 19px/1 "Hammersmith One",Cabin,sans-serif;font-variant-numeric:tabular-nums}
+.cn span{font-size:12.5px;color:var(--soft)}
+.cn.done b{color:var(--ok)}
+.cn.new b{color:var(--pick)}
+.cn.miss b{color:var(--no)}
+.cn:not(:disabled):hover{border-color:var(--ink)}
+.cn[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.cn[aria-pressed=true] b,.cn[aria-pressed=true] span{color:inherit}
+.cn:disabled{opacity:.45;cursor:default}
+.ctr.big{max-width:620px;margin:4px 0 20px}
+.ctr.big .cn{min-height:64px;padding:8px 12px}
+.ctr.big .cn b{font-size:28px}
+.ctr.big .cn span{font-size:14px}
+.con .ctr{margin:4px 0 8px}
+.panel>.ctr{margin-bottom:14px}
+.panel:empty{display:none}
+.card{scroll-margin-top:84px}
+.local{background:#c8232a;color:#fff;padding:12px max(3vw,16px);font-weight:600;line-height:1.4}
+.local a{color:#fff;font-weight:700;text-underline-offset:3px;white-space:nowrap}
+.app{display:flex;align-items:center;gap:6px;padding:6px max(3vw,10px);background:var(--ink);color:var(--bg)}
+.app button{min-height:44px;border:0;border-radius:22px;padding:0 18px;background:none;color:inherit;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px}
+.app button[aria-current=page]{background:var(--bg);color:var(--ink)}
+.app svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sync{margin-left:auto;font-size:13px;white-space:nowrap;display:flex;align-items:center;gap:6px;opacity:.9}
+.sync::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor;opacity:.5}
+.sync.ok::before{background:var(--ok);opacity:1}
+.sync.off::before{background:var(--soft);opacity:1}
+#vGuide iframe{display:block;width:100%;height:calc(100dvh - 56px);border:0;background:var(--bg)}
+@media(max-width:700px){
+ body{padding-bottom:64px}
+ html{scroll-padding-bottom:76px}
+ .app{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+ .app button{flex:1;padding:0 10px}
+ .sync{flex:none;margin-left:4px}
+ #vGuide iframe{height:calc(100dvh - 64px)}
+ .head .wrap>div>p:first-of-type{display:none}
+}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media(max-width:600px){
+ .head{padding:12px 0}
+ h1{font-size:24px}
+ .head .wrap{gap:8px 20px;align-items:center}
+ .xlink{margin-top:4px}
+ .xlink [data-v]{display:none}
+ .stats{gap:18px}
+ .stats b{font-size:20px}
+ .stats span{font-size:12px}
+ .bar .wrap{padding-block:8px;gap:6px}
+ .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px;width:calc(100% + 32px)}
+ .tabs::-webkit-scrollbar{display:none}
+ .tabs button{flex:none;min-height:40px;padding:0 14px}
+ #tsel{width:100%}
+ .prog{font-size:13px}
+ .main{padding-block:14px 32px;gap:18px}
+ .card{padding:16px;border-top-width:6px}
+ .meta{margin-bottom:10px;font-size:14px}
+ .qtext{font-size:21px}
+ .opt{min-height:50px;font-size:16px;padding:8px 12px;grid-template-columns:30px 1fr auto;gap:10px}
+ .panel{padding:16px}
+ .panel h2{font-size:22px}
+ .card{scroll-margin-top:12px}
+ .cn{padding:5px 6px}
+ .cn b{font-size:17px}
+ .cn span{font-size:11.5px}
+ .ctr.big .cn b{font-size:22px}
+ .ctr.big .cn span{font-size:12px}
+}
+@media(hover:none){.hint{display:none}}
+@media(prefers-reduced-motion:no-preference){.card{transition:border-color .2s}}
+</style>
+</head>
+<body>
+<nav class="app" aria-label="App"><button type="button" data-v="quiz" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.2 9.3a2.9 2.9 0 1 1 3.9 2.7c-.7.3-1.1.9-1.1 1.6v.6"/><path d="M12 17.2v.1"/></svg>Quiz</button><button type="button" data-v="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5l6-3 6 3 6-3v14l-6 3-6-3-6 3z"/><path d="M9 3.5v14M15 6.5v14"/></svg>Guide</button><span class="sync off" id="sync" role="status">This device</span></nav>
+<div id="vQuiz">
+<header class="head"><div class="wrap">
+<div><h1>Life in the UK master quiz</h1><p>Every question from the practice tests and exams, duplicates removed. After each answer you get a short explanation, plus everything the tests ask about that topic.</p><p class="xlink"><button class="lk" type="button" data-v="guide">Open the visual guide: timeline, route map and diagrams</button><button class="lk" id="mvOpen" type="button">Move your progress</button></p></div>
+<div class="stats"><div><b id="sQ">1,079</b><span>questions</span></div><div><b id="sD">0</b><span>answered</span></div><div><b id="sN">&ndash;</b><span>not answered</span></div></div>
+</div></header>
+<nav class="bar" aria-label="Quiz modes"><div class="wrap">
+<div class="tabs" role="group" aria-label="Mode"><button data-m="all">All questions</button><button data-m="new">Not answered<span class="ct" id="cNew"></span></button><button data-m="miss">My mistakes<span class="ct" id="cMiss"></span></button><button data-m="topic">By topic</button><button data-m="mock">Mock test</button><button data-m="hist">Mock history<span class="ct" id="cHist"></span></button><button data-m="browse">Browse</button></div>
+<select id="tsel" aria-label="Choose a topic" hidden></select>
+<span class="prog" id="prog"></span>
+</div></nav>
+<main class="wrap">
+<p id="load" style="padding:40px 0">Loading questions…</p>
+<div class="main" id="quiz" hidden>
+<section class="card" id="card" aria-live="polite"></section>
+<aside class="panel" id="panel" aria-label="Everything about this topic"></aside>
+</div>
+<section id="browse" hidden style="padding:24px 0 60px">
+<h2 style="font-size:30px">All <span id="btot">101</span> topics</h2>
+<p style="color:var(--soft);margin:6px 0 14px;max-width:70ch">Every topic shows four counts: total, answered, not answered, and mistakes (wrong the last time you answered). Select a count to practise just those questions, or search every question and answer.</p>
+<div class="ctr big" id="allc" role="group" aria-label="Practise from all questions"></div>
+<input class="search" id="find" type="search" placeholder="Search, for example Magna Carta" aria-label="Search questions and answers">
+<ul class="found" id="found"></ul>
+<div id="groups"></div>
+<p class="note">Questions are rewritten from the 90 practice papers at lifeintheuktestweb.co.uk (40 tests, 33 chapter tests and 17 exams). The real test only uses the official Guide for New Residents, so check anything that looks out of date against it. Your progress is saved in this browser. To carry it to another device, use Move your progress. This is an independent study aid. It is not made by, or connected to, the Home Office.</p>
+</section>
+<section id="hist" hidden style="padding:24px 0 60px">
+<div class="hh"><div><h2 style="font-size:30px">Mock test history</h2><p>Every mock test you finish, with your score, your time and the questions you missed. Leaving a test before the end does not save it.</p></div><button class="go" type="button" data-m="mock">Take a mock test</button></div>
+<div id="hbody"></div>
+</section>
+</main>
+</div>
+<div id="vGuide" hidden><iframe name="lituk-guide" title="Life in the UK visual guide"></iframe></div>
+<dialog class="mv" id="mv" aria-labelledby="mvT">
+<h2 id="mvT">Move your progress</h2>
+<p>Your progress is saved in this browser only. To carry it to another phone, laptop or browser, copy the code on the device that has your answers and paste it into the other one.</p>
+<h3>Copy progress from this quiz</h3>
+<p class="mvs" id="mvN"></p>
+<textarea id="mvOut" readonly aria-label="Progress code for this quiz"></textarea>
+<div class="acts"><button class="go" id="mvCopy" type="button">Copy code</button><span class="mvm" id="mvCm" role="status"></span></div>
+<h3>Paste progress into this quiz</h3>
+<textarea id="mvIn" aria-label="Paste a progress code" placeholder="Paste a progress code from another copy of the quiz"></textarea>
+<div class="acts"><button class="go" id="mvAdd" type="button">Add to my progress</button><span class="mvm" id="mvAm" role="status"></span></div>
+<p class="mvs" style="margin-top:10px">The code carries your answers only; mock test history moves between devices by sync. Adding keeps the answers already here. Where both have the same question, the one you answered more often is kept.</p>
+<div class="acts"><button class="ghost" id="mvClose" type="button">Close</button></div>
+</dialog>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='lituk-master-v1';
+let D,byId,byTopic,st;
+try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){st={}}
+st.r=st.r||{};st.m=Array.isArray(st.m)?st.m:[];
+const okM=h=>h&&Number.isFinite(h.id)&&Number.isFinite(h.s)&&Array.isArray(h.q)&&Array.isArray(h.w)&&Array.isArray(h.u);
+const mergeM=l=>{let c=0;if(!Array.isArray(l))return 0;const have=new Set(st.m.map(h=>h.id));for(const h of l)if(okM(h)&&!have.has(h.id)){st.m.push({id:h.id,s:h.s|0,d:h.d|0,q:h.q.map(Number),w:h.w.map(Number),u:h.u.map(Number)});have.add(h.id);c++}if(c){st.m.sort((a,b)=>a.id-b.id);if(st.m.length>300)st.m=st.m.slice(-300)}return c};
+const tot=r=>(r.y|0)+(r.n|0);
+const mergeIn=r=>{let c=0;for(const id in r){const o=st.r[id];if(!o||tot(r[id])>tot(o)){st.r[id]=r[id];c++}}return c};
+let push=()=>{};
+const save=()=>{try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.r)mergeIn(s.r);if(s&&s.m)mergeM(s.m);localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}push()};
+const fmt=n=>n.toLocaleString('en-GB');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const words=['','one','two','three','four','five'];
+let mode='all',filt='all',deck=[],pos=0,cur=null,order=[],picked=new Set(),done=false,mock=null,tick=null,setIds=[];
+
+const ans=q=>q.a.map(i=>q.o[i]).join(' and ');
+const STOP=new Set('the and for was were which what who when where how why did does with from that this these those their there they them his her its are has have had been into than then also only after before about which of in on at by to as is be it an or a uk british britain england english following true false statement statements choose two three answers answer called known name most many much some other not one first new old years year main part people person country countries both each'.split(' '));
+const toks=q=>new Set((q.q+' '+ans(q)).toLowerCase().replace(/[’']/g,'').match(/[a-z0-9£]+/g).filter(w=>(w.length>2||/\d/.test(w))&&!STOP.has(w)));
+let IDF={},TK={},LINK={};
+const PAIRS='prehistory:iron-age iron-age:romans romans:anglo-saxons anglo-saxons:vikings vikings:norman-conquest norman-conquest:medieval-life norman-conquest:medieval-language medieval-life:black-death medieval-life:parliament-origins magna-carta:parliament-origins magna-carta:glorious-revolution bannockburn:wales-conquest bannockburn:ireland-medieval hundred-years-war:wars-of-roses wars-of-roses:henry-viii henry-viii:reformation henry-viii:tudors tudors:elizabeth-i elizabeth-i:armada elizabeth-i:mary-queen-of-scots elizabeth-i:shakespeare mary-queen-of-scots:james-i reformation:religion james-i:civil-war civil-war:restoration restoration:glorious-revolution restoration:newton glorious-revolution:ireland glorious-revolution:georgian-britain georgian-britain:jacobites georgian-britain:american-independence georgian-britain:enlightenment georgian-britain:napoleonic-wars enlightenment:industrial-revolution industrial-revolution:victoria slavery:victoria slavery:american-independence slavery:voting-reform napoleonic-wars:union-flag victoria:crimean-war victoria:voting-reform voting-reform:suffragettes suffragettes:ww1 ww1:remembrance ww1:ireland ww1:interwar interwar:ww2 ww2:post-war ww2:remembrance ww2:science post-war:sixties post-war:migration sixties:concorde thatcher:recent-politics recent-politics:eu recent-politics:devolution recent-politics:uk-territories devolution:parliament devolution:ireland parliament:cabinet-government parliament:elections parliament:constitution monarchy:constitution monarchy:national-anthem cabinet-government:elections elections:local-government elections:media international:human-rights international:eu human-rights:equality police:courts courts:jury courts:youth-courts courts:criminal-civil family-law:equality family-law:criminal-civil age-rules:driving age-rules:criminal-civil tax-ni:money saints:union-flag saints:customs christian-festivals:customs christian-festivals:religion other-festivals:religion music:theatre theatre:film writers:poets writers:medieval-literature shakespeare:theatre art:places-heritage places-heritage:national-parks geography:uk-territories uk-territories:population population:migration values:community sport-events:sport-people leisure:sport-events food:customs science:newton languages:medieval-language ireland:ireland-medieval festivals-arts:music festivals-arts:theatre pets:community values:uk-territories';
+for(const p of PAIRS.split(' ')){const [a,b]=p.split(':');(LINK[a]=LINK[a]||[]).push(b);(LINK[b]=LINK[b]||[]).push(a)}
+const near=(a,b)=>{let s=0;for(const w of TK[a.id])if(TK[b.id].has(w))s+=IDF[w];return s};
+const grpOf=q=>D.topics[q.t].g;
+const isDone=q=>!!st.r[q.id],isNew=q=>!st.r[q.id],isMiss=q=>!!st.r[q.id]&&st.r[q.id].l===0;
+const FL={all:{n:'Total',s:'All questions',f:()=>true,tip:'Every question on this topic'},done:{n:'Answered',s:'Answered',f:isDone,tip:'Questions you have answered at least once'},new:{n:'Not answered',s:'Not answered',f:isNew,tip:'Questions you have not answered yet'},miss:{n:'Mistakes',s:'Mistakes',f:isMiss,tip:'Questions you got wrong the last time you answered them'}};
+const counts=qs=>{const c={all:qs.length,done:0,new:0,miss:0};for(const q of qs){const r=st.r[q.id];if(r){c.done++;if(r.l===0)c.miss++}else c.new++}return c};
+const ctr=(t,on)=>{const c=counts(byTopic[t]);return `<div class="ctr" role="group" aria-label="Practise a set from ${esc(D.topics[t].n)}">${Object.keys(FL).map(k=>`<button class="cn ${k}" type="button" data-topic="${t}" data-f="${k}"${on?` aria-pressed="${on===k}"`:''} title="${FL[k].tip}"${c[k]?'':' disabled'}><b>${fmt(c[k])}</b><span>${FL[k].n}</span></button>`).join('')}</div>`};
+const pool=()=>mode==='all'?D.q:mode==='new'?D.q.filter(isNew):mode==='miss'?D.q.filter(isMiss):mode==='done'?D.q.filter(isDone):mode==='topic'?byTopic[st.topic].filter(FL[filt].f):mode==='set'?setIds.map(i=>byId[i]).filter(Boolean):[];
+const toCard=()=>{const c=$('card'),y=c.getBoundingClientRect().top;if(y<70||y>innerHeight*.6)c.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+
+function setMode(m,arg,f){
+ mode=m;clearInterval(tick);mock=null;
+ for(const b of document.querySelectorAll('.tabs button'))b.setAttribute('aria-pressed',b.dataset.m===m);
+ $('tsel').hidden=m!=='topic';$('browse').hidden=m!=='browse';$('hist').hidden=m!=='hist';$('quiz').hidden=m==='browse'||m==='hist';
+ if(m==='set')setIds=arg||[];
+ if(m==='topic'){const t=byTopic[arg]?arg:byTopic[st.topic]?st.topic:$('tsel').value;st.topic=t;$('tsel').value=t;filt=FL[f]?f:'all';st.filt=filt}
+ st.mode=m;save();
+ if(m==='browse'){drawBrowse();prog();return}
+ if(m==='hist'){drawHist();prog();return}
+ if(m==='mock'){deck=shuffle(D.q).slice(0,24);mock={ok:0,list:[],start:Date.now(),end:Date.now()+45*60e3};tick=setInterval(timer,1000)}
+ else deck=shuffle(pool());
+ pos=0;show()}
+
+function timer(){if(!mock)return;const left=Math.max(0,mock.end-Date.now()),m=Math.floor(left/60e3),s=Math.floor(left/1e3)%60;
+ const t=document.querySelector('.timer');if(t)t.textContent=`${m}:${String(s).padStart(2,'0')}`;
+ if(left<=0){clearInterval(tick);finishMock()}}
+
+function show(){
+ picked=new Set();done=false;
+ if(pos>=deck.length&&deck.length){if(mode==='mock')return finishMock();deck=shuffle(pool());pos=0}
+ if(!deck.length)return empty();
+ cur=deck[pos];order=cur.o[0]==='True'&&cur.o[1]==='False'?[0,1]:shuffle(cur.o.map((_,i)=>i));
+ const g=grpOf(cur),need=cur.a.length;
+ $('card').style.setProperty('--g',mode==='mock'?'var(--pick)':`var(--${g})`);
+ $('card').innerHTML=`<div class="meta">${mode==='mock'?'':`<button class="chip" data-topic="${cur.t}" style="--g:var(--${g})"><i></i>${esc(D.topics[cur.t].n)}</button>`}<span>${mode==='mock'?`Question ${pos+1} of 24 · <span class="timer"></span> left`:`${mode==='all'?'':`Question ${fmt(pos+1)} of ${fmt(deck.length)} · `}Asked ${cur.n} time${cur.n>1?'s':''} across the practice papers`}</span></div>
+ <p class="qtext">${esc(cur.q)}</p><p class="need">${need>1?`Choose ${words[need]} answers.`:''}</p>
+ <div class="opts" role="${need>1?'group':'radiogroup'}" aria-label="Answers">${order.map((i,k)=>`<button class="opt" role="${need>1?'checkbox':'radio'}" aria-checked="false" data-i="${i}"><kbd>${k+1}</kbd><span>${esc(cur.o[i])}</span><span class="mk"></span></button>`).join('')}</div>
+ <div class="why" id="why" hidden></div>
+ <div class="acts"><button class="go" id="sub" disabled>Submit</button></div>
+ <p class="hint">Keys: 1 to ${order.length} to choose, Enter to submit and go on.</p>`;
+ timer();
+ drawPanel(false);prog()}
+
+function empty(){
+ cur=null;
+ const T={new:['Every question on this topic answered','Choose Total to go through them all again, or Mistakes to retry the ones you got wrong.'],miss:['No mistakes on this topic','Questions on this topic that you get wrong will collect here.'],done:['Nothing answered on this topic yet','Choose Not answered to start on it.'],all:['Nothing here','Choose another topic.']};
+ const M={new:['Every question answered',`You have answered all ${fmt(D.q.length)} questions at least once. Try My mistakes or a mock test next.`],miss:['No mistakes to review','Questions you get wrong will collect here, so you can try them again.'],done:['Nothing answered yet','Questions you answer will collect here.']};
+ const [h,p]=(mode==='topic'?T[filt]:M[mode])||['Nothing here yet','Choose another mode.'];
+ $('card').style.setProperty('--g',mode==='topic'?`var(--${D.topics[st.topic].g})`:'var(--pick)');
+ $('card').innerHTML=`<h2 style="font-size:26px;margin-bottom:8px">${h}</h2><p class="empty">${p}</p>`;
+ if(mode==='topic')drawPanel(false);else $('panel').innerHTML='';
+ prog()}
+
+function prog(){
+ const v=D?D.q.map(q=>st.r[q.id]).filter(Boolean):Object.values(st.r),n=v.length,ok=v.filter(r=>r.l===1).length;
+ $('sD').textContent=fmt(n);
+ if(D){$('sN').textContent=fmt(D.q.length-n);$('cNew').textContent=fmt(D.q.length-n);$('cMiss').textContent=fmt(n-ok);
+  for(const o of $('tsel').options){const c=counts(byTopic[o.value]);o.textContent=`${D.topics[o.value].n} (${c.new?`${c.new} of ${c.all} not answered`:`all ${c.all} answered`})`}}
+ $('cHist').textContent=st.m.length?fmt(st.m.length):'';
+ $('prog').textContent=mode==='hist'?`${fmt(st.m.length)} mock test${st.m.length===1?'':'s'} taken`:mode==='set'?`Retrying ${fmt(deck.length)} missed question${deck.length===1?'':'s'} · ${fmt(n)} answered in all`:mode==='mock'?'Mock test: answers shown at the end':`${fmt(n)} answered · ${n?Math.round(ok/n*100):0}% right last time${mode!=='browse'&&deck.length?` · ${fmt(deck.length)} in this set`:''}`}
+
+function pick(i){if(done)return;const need=cur.a.length;
+ if(need===1)picked=new Set([i]);else picked.has(i)?picked.delete(i):picked.size<need&&picked.add(i);
+ for(const b of document.querySelectorAll('.opt'))b.setAttribute('aria-checked',picked.has(+b.dataset.i));
+ $('sub').disabled=picked.size!==need}
+
+function submit(){
+ if(done){next();return}
+ if(picked.size!==cur.a.length)return;
+ done=true;const right=cur.a.every(i=>picked.has(i));
+ const r=st.r[cur.id]||{y:0,n:0};right?r.y++:r.n++;r.l=right?1:0;st.r[cur.id]=r;save();
+ if(mode==='mock'){mock.list.push({q:cur,right});if(right)mock.ok++;pos++;show();return}
+ for(const b of document.querySelectorAll('.opt')){const i=+b.dataset.i,isA=cur.a.includes(i);b.disabled=true;
+  if(isA){b.classList.add('ok');b.querySelector('.mk').textContent='Answer'}else if(picked.has(i)){b.classList.add('no');b.querySelector('.mk').textContent='Your pick'}}
+ const w=$('why'),x=(cur.x||'').replace(/^(True|False)\.\s*/,'');
+ w.className='why '+(right?'ok':'no');
+ w.innerHTML=`<h3>${right?'Correct':'Not quite'}</h3>${right?'':`<p class="wa">${cur.a.length>1?'Answers':'Answer'}: <b>${esc(ans(cur))}</b></p>`}${x?`<p>${esc(x)}</p>`:''}`;
+ w.hidden=false;
+ $('sub').disabled=false;$('sub').textContent='Next question';$('sub').focus({preventScroll:true});
+ drawPanel(true);prog();
+ $('sub').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'})}
+
+function next(){pos++;show();if(matchMedia('(max-width:900px)').matches)$('card').scrollIntoView({block:'start'})}
+
+function drawPanel(open){
+ if(mode==='mock'){$('panel').className='panel';$('panel').style.setProperty('--g','var(--pick)');$('panel').innerHTML=`<h2>Mock test</h2><p class="sum">Like the real test: 24 questions, 45 minutes, and you need 18 right to pass. Answers and topic lists appear at the end, and the result is saved to your mock history. Leaving before the end does not save it.</p>`;return}
+ const P=$('panel'),tid=cur?cur.t:st.topic,t=D.topics[tid],g=t.g,list=byTopic[tid],inSet=mode==='topic'&&tid===st.topic;
+ const rows=inSet?deck:[cur,...list.filter(q=>q!==cur).map(q=>[near(cur,q),q]).sort((a,b)=>b[0]-a[0]).map(x=>x[1])];
+ const far=open?(LINK[tid]||[]):[];
+ const row=(q,a)=>{const r=st.r[q.id],c=q===cur;return `<li class="r${c?' cur':''}"><button class="row" type="button" data-q="${q.id}"${c?' aria-current="true"':''}><span class="dot ${r?(r.l?'y':'n'):''}" title="${r?(r.l?'Right last time':'Wrong last time'):'Not answered yet'}"></span><span><span class="q">${esc(q.q)}</span><span class="an">${a?esc(ans(q)):''}</span></span></button></li>`};
+ const cover=inSet?(rows.length?`${FL[filt].s}: ${fmt(rows.length)} question${rows.length>1?'s':''} in this set. Select one to load it.`:''):`${list.length} question${list.length>1?'s':''} on this topic${open?', with answers':''}. Select one to load it.`;
+ P.style.setProperty('--g',`var(--${g})`);
+ P.className='panel'+(open||!cur?'':' locked');
+ P.innerHTML=`<span class="chip" style="--g:var(--${g})"><i></i>${esc(D.groups.find(x=>x.id===g).n)}</span><h2>${esc(t.n)}</h2>
+ <p class="cl">Practise a set from this topic</p>${ctr(tid,inSet?filt:'')}
+ ${open?`<p class="sum">${esc(t.s)}</p>`:cur?`<p class="sum empty">Answer the question to see the answers to everything the tests ask about this topic.</p>`:''}
+ ${cover?`<p class="cover">${cover}</p>`:''}
+ <ul class="rel">${rows.map(q=>row(q,open||q!==cur)).join('')}</ul>${far.length?`<h3 class="sub">Connected topics</h3><p class="cover">Open one to see its questions and answers.</p>${far.map(k=>{const c=counts(byTopic[k]);return `<details class="con" style="--g:var(--${D.topics[k].g})"><summary><i></i>${esc(D.topics[k].n)} <span>${c.all} questions${c.new?` · ${c.new} not answered`:''}</span></summary><p class="sum">${esc(D.topics[k].s)}</p>${ctr(k,'')}<ul class="rel">${byTopic[k].map(q=>row(q,1)).join('')}</ul></details>`}).join('')}`:''}${open?'<div class="acts"><button class="go" id="next2">Next question</button></div>':''}`;
+ P.scrollTop=0;
+ const c=P.querySelector('.cur');
+ if(c&&P.scrollHeight>P.clientHeight){const y=c.getBoundingClientRect().top-P.getBoundingClientRect().top;if(y+c.offsetHeight>P.clientHeight)P.scrollTop=y-P.clientHeight/3}}
+
+function load(id){const q=byId[id];if(!q||mode==='mock')return;
+ if(mode==='browse'||(mode==='topic'&&q.t!==st.topic))setMode('topic',q.t,'all');
+ else if(q===cur){show();toCard();return}
+ const i=deck.indexOf(q);
+ if(mode==='topic'&&i>=0)pos=i;
+ else{if(i>=0){deck.splice(i,1);if(i<pos)pos--}if(done)pos++;deck.splice(pos,0,q)}
+ show();toCard()}
+
+function finishMock(){
+ clearInterval(tick);if(!mock)return;
+ const ok=mock.ok,total=24,pass=ok>=18;
+ const prev=st.m.length?st.m[st.m.length-1]:null;
+ const rec={id:Date.now(),s:ok,d:Math.min(2700,Math.round((Date.now()-mock.start)/1000)),q:deck.slice(0,24).map(q=>q.id),w:mock.list.filter(x=>!x.right).map(x=>x.q.id),u:deck.slice(mock.list.length,24).map(q=>q.id)};
+ st.m.push(rec);save();
+ const diff=prev?ok-prev.s:0,miss=rec.w.length+rec.u.length;
+ $('card').style.setProperty('--g',pass?'var(--ok)':'var(--no)');
+ $('card').innerHTML=`<div class="res"><p>Your score</p><b>${ok} / ${total}</b><p class="verdict ${pass?'ok':'no'}">${pass?'Pass: you need 18 or more':'Not a pass yet: you need 18 or more'}</p><p class="cmp">${prev?`${diff>0?`${diff} more than`:diff<0?`${-diff} fewer than`:'The same as'} your last test (${prev.s}). `:''}Saved to your mock history as test ${st.m.length}.</p><div class="acts">${miss?`<button class="go" type="button" data-set="${rec.id}">Retry the ${miss} you missed</button>`:''}<button class="ghost" type="button" data-m="hist">See your history</button><button class="ghost" id="again" type="button">Take another mock test</button></div></div>`;
+ $('panel').className='panel';$('panel').style.setProperty('--g','var(--pick)');
+ const wrong=mock.list.filter(x=>!x.right).concat(deck.slice(mock.list.length).map(q=>({q,right:false,skip:true})));
+ $('panel').innerHTML=`<h2>${wrong.length?'Review these':'Every answer right'}</h2><p class="cover">${wrong.length?'Select a topic to practise it.':'Try another test, or practise a topic.'}</p><ul class="rel">${wrong.map(x=>`<li><span class="dot n"></span><div><span class="q">${esc(x.q.q)}</span><span class="an">${esc(ans(x.q))}</span><span class="xp">${esc(x.q.x||'')}</span><button class="chip" data-topic="${x.q.t}" style="--g:var(--${grpOf(x.q)});margin-top:6px"><i></i>${esc(D.topics[x.q.t].n)}${x.skip?' (not reached)':''}</button></div></li>`).join('')}</ul>`;
+ mock=null;prog()}
+
+/* mock test history */
+const HKEY='lituk-hist-scope';
+let hscope='all';try{hscope=localStorage.getItem(HKEY)||'all'}catch(e){}
+const when=t=>new Date(t).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+const mins=s=>s<60?`${s} sec`:`${Math.round(s/60)} min`;
+const missed=h=>h.w.concat(h.u);
+const notFixed=ids=>[...new Set(ids)].filter(id=>byId[id]&&(!st.r[id]||st.r[id].l===0));
+function drawHist(){
+ const H=st.m.slice().sort((a,b)=>a.id-b.id),n=H.length;
+ $('cHist').textContent=n?fmt(n):'';
+ if(!D)return;
+ if(!n){$('hbody').innerHTML=`<div class="hempty"><h3>No mock tests yet</h3><p>Each mock test you finish is saved here: your score, the time you took and every question you missed. After a few tests you will see which topics need more practice.</p><button class="go" type="button" data-m="mock">Take a mock test</button></div>`;return}
+ const pass=H.filter(h=>h.s>=18).length,avg=H.reduce((a,h)=>a+h.s,0)/n,best=Math.max(...H.map(h=>h.s)),last=H[n-1],r5=H.slice(-5),a5=r5.reduce((a,h)=>a+h.s,0)/r5.length;
+ const S=hscope==='last5'?r5:H;
+ const T={},G={};
+ for(const h of S){const bad=new Set(missed(h));for(const id of h.q){const q=byId[id];if(!q)continue;const t=T[q.t]=T[q.t]||{a:0,w:0},g=G[grpOf(q)]=G[grpOf(q)]||{a:0,w:0};t.a++;g.a++;if(bad.has(id)){t.w++;g.w++}}}
+ const weak=Object.entries(T).filter(([,t])=>t.w).sort((x,y)=>y[1].w-x[1].w||y[1].w/y[1].a-x[1].w/x[1].a).slice(0,20);
+ const fix=notFixed(S.flatMap(missed));
+ const C=H.slice(-20);
+ $('hbody').innerHTML=`<div class="hstats">
+ <div class="hs"><b>${fmt(n)}</b><span>tests taken</span></div>
+ <div class="hs ${pass?'ok':''}"><b>${pass} of ${n}</b><span>passed, 18 or more</span></div>
+ <div class="hs"><b>${avg.toFixed(1)}</b><span>average out of 24</span></div>
+ <div class="hs ok"><b>${best}</b><span>best score</span></div>
+ <div class="hs ${a5>=18?'ok':'no'}"><b>${a5.toFixed(1)}</b><span>average of the last ${r5.length===1?'test':r5.length+' tests'}</span></div></div>
+ <figure class="hchart"><figcaption><h3>Your scores${n>20?', last 20 tests':''}</h3><span>Green passed, red did not. The dashed line is the pass mark, 18 out of 24.</span></figcaption>
+ <div class="hcols" role="img" aria-label="Scores, oldest first: ${C.map(h=>h.s).join(', ')}"><span class="pl"><em>18 to pass</em></span>${C.map(h=>`<i class="${h.s>=18?'y':'n'}" style="height:${h.s/24*100}%" title="${when(h.id)}: ${h.s} out of 24"><b>${h.s}</b></i>`).join('')}</div>
+ <div class="hx">${C.map((h,i)=>{const k=Math.ceil(C.length/8);return `<span>${i%k===0||i===C.length-1&&C.length<=8?new Date(h.id).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):''}</span>`}).join('')}</div></figure>
+ <div class="hgrid"><section class="box2"><div class="hh2"><h3>Where you lose marks</h3><div class="seg" role="group" aria-label="Which tests to count"><button type="button" data-hs="all" aria-pressed="${hscope==='all'}">All tests</button><button type="button" data-hs="last5" aria-pressed="${hscope==='last5'}">Last 5</button></div></div>
+ <p class="cover">Questions right in each part of the test, across ${S.length===1?'this test':`these ${S.length} tests`}.</p>
+ <ul class="grpb">${D.groups.filter(g=>G[g.id]).map(g=>{const x=G[g.id],p=Math.round((x.a-x.w)/x.a*100);return `<li style="--g:var(--${g.id})"><span>${esc(g.n)}</span><span class="tr"><i style="width:${p}%"></i></span><b>${p}%</b></li>`}).join('')}</ul>
+ <h3 class="sub">Topics to practise</h3>
+ ${weak.length?`<p class="cover">Most missed first. Each count is questions missed out of questions asked in mock tests.</p><ul class="weak">${weak.map(([id,t],wi)=>{const c=counts(byTopic[id]);return `${wi===8?'</ul><details class="more"><summary>'+(weak.length-8)+' more topic'+(weak.length>9?'s':'')+'</summary><ul class="weak">':''}<li style="--g:var(--${D.topics[id].g})"><div class="wt"><span class="chip"><i></i>${esc(D.topics[id].n)}</span><span>${t.w} of ${t.a} missed</span></div><span class="wb"><i style="width:${t.w/t.a*100}%"></i></span><div class="wa"><button class="ghost" type="button" data-topic="${id}" data-f="all">Practise this topic</button>${c.miss?`<button class="ghost" type="button" data-topic="${id}" data-f="miss">Its mistakes (${c.miss})</button>`:''}</div></li>`}).join('')}</ul>${weak.length>8?'</details>':''}`:'<p class="cover">No missed questions in these tests.</p>'}
+ ${fix.length?`<div class="fix"><p><b>${fix.length} question${fix.length>1?'s':''}</b> you missed in mock tests ${fix.length>1?'are':'is'} still not right in practice.</p><button class="go" type="button" data-set="fix">Retry ${fix.length>1?'them':'it'}</button></div>`:''}
+ </section>
+ <section class="hlist"><h3>Every test, newest first</h3>${H.slice().reverse().map(h=>{const m=missed(h),ok=h.s>=18;return `<details style="--r:var(--${ok?'ok':'no'})"><summary><span><b class="sc">${h.s} / 24</b><span class="badge ${ok?'y':'n'}">${ok?'Pass':'Not a pass'}</span></span><span class="hm">${when(h.id)} · ${mins(h.d)}${h.u.length?` · ${h.u.length} not reached`:''}</span></summary>
+ ${m.length?`<ul class="rel">${m.map(id=>byId[id]).filter(Boolean).map(q=>`<li><span class="dot n"></span><div><span class="q">${esc(q.q)}</span><span class="an">${esc(ans(q))}</span><button class="chip" type="button" data-topic="${q.t}" style="--g:var(--${grpOf(q)});margin-top:6px"><i></i>${esc(D.topics[q.t].n)}${h.u.includes(q.id)?' (not reached)':''}</button></div></li>`).join('')}</ul><div class="acts"><button class="go" type="button" data-set="${h.id}">Retry these ${m.length}</button></div>`:'<p class="cover" style="padding:4px 0 10px">Every answer right.</p>'}</details>`}).join('')}</section></div>`}
+const setFrom=v=>{if(v==='fix'){const S=hscope==='last5'?st.m.slice().sort((a,b)=>a.id-b.id).slice(-5):st.m;return notFixed(S.flatMap(missed))}const h=st.m.find(x=>String(x.id)===v);return h?missed(h).filter(id=>byId[id]):[]};
+
+function drawBrowse(){
+ const a=counts(D.q),M={all:'all',done:'done',new:'new',miss:'miss'};
+ $('allc').innerHTML=Object.keys(FL).map(k=>`<button class="cn ${k}" type="button" data-m="${M[k]}" title="${FL[k].tip.replace('on this topic','in the quiz')}"${a[k]?'':' disabled'}><b>${fmt(a[k])}</b><span>${FL[k].n}</span></button>`).join('');
+ $('groups').innerHTML=D.groups.map(g=>{const ts=Object.entries(D.topics).filter(([,t])=>t.g===g.id),gc=counts(ts.flatMap(([id])=>byTopic[id]));
+  return `<section class="grp" style="--g:var(--${g.id})"><h3><i></i>${esc(g.n)}<span>${fmt(gc.all)} questions · ${fmt(gc.new)} not answered · ${fmt(gc.miss)} mistake${gc.miss===1?'':'s'}</span></h3><div class="grid">${ts.map(([id,t])=>{const c=counts(byTopic[id]),ok=c.done-c.miss;
+   return `<div class="tp"><button class="tn" type="button" data-topic="${id}" data-f="all">${esc(t.n)}</button><span class="meter" title="${ok} right and ${c.miss} wrong last time, ${c.new} not answered"><i class="y" style="width:${ok/c.all*100}%"></i><i class="n" style="width:${c.miss/c.all*100}%"></i></span>${ctr(id,'')}</div>`}).join('')}</div></section>`}).join('')}
+
+function find(s){s=s.trim().toLowerCase();if(s.length<3){$('found').innerHTML='';return}
+ const hits=D.q.filter(q=>(q.q+' '+ans(q)).toLowerCase().includes(s)).slice(0,40);
+ $('found').innerHTML=hits.length?hits.map(q=>`<li><button class="ql" type="button" data-q="${q.id}">${esc(q.q)}</button>${esc(ans(q))} · <button type="button" data-topic="${q.t}">${esc(D.topics[q.t].n)}</button><span class="xp">${esc(q.x||'')}</span></li>`).join(''):'<li class="empty">No questions match.</li>'}
+
+const code=()=>'lituk1|'+Object.entries(st.r).map(([id,r])=>`${id}:${r.y|0}:${r.n|0}:${r.l?1:0}`).join(',');
+const mvCount=()=>{const n=Object.keys(st.r).length;$('mvN').textContent=n?`This quiz has ${fmt(n)} answered question${n>1?'s':''}.`:'This quiz has no answers yet, so there is nothing to copy.';$('mvOut').value=n?code():'';$('mvCopy').disabled=!n};
+function openMv(){mvCount();$('mvCm').textContent='';$('mvAm').textContent='';$('mvIn').value='';$('mv').showModal()}
+async function copyMv(){const t=$('mvOut');let ok=false;
+ try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){t.focus();t.select();try{ok=document.execCommand('copy')}catch(e2){}}
+ if(!ok){t.focus();t.select()}
+ $('mvCm').className='mvm '+(ok?'ok':'no');
+ $('mvCm').textContent=ok?'Copied. Paste it into the other quiz.':'Select the code above and copy it.'}
+function addMv(){const s=$('mvIn').value.replace(/\s+/g,''),m=/^lituk1\|(.+)$/.exec(s),rows=[];
+ for(const p of m?m[1].split(','):[]){const x=/^(\d+):(\d+):(\d+):([01])$/.exec(p);if(!x||(byId&&!byId[+x[1]]))continue;rows.push([x[1],{y:+x[2],n:+x[3],l:+x[4]}])}
+ const msg=$('mvAm');
+ if(!rows.length){msg.className='mvm no';msg.textContent='That code did not work. Copy the whole code again from the other quiz.';return}
+ let add=0,upd=0;
+ for(const [id,r] of rows){const o=st.r[id];if(!o){st.r[id]=r;add++}else if(r.y+r.n>(o.y|0)+(o.n|0)){st.r[id]=r;upd++}}
+ save();mvCount();refresh();
+ msg.className='mvm ok';
+ msg.textContent=add+upd?`Done: ${fmt(add)} added${upd?` and ${fmt(upd)} updated`:''}. You now have ${fmt(Object.keys(st.r).length)} answered.`:'Nothing to add: this quiz already has all of those answers.'}
+
+/* views */
+const frame=document.querySelector('#vGuide iframe');
+function view(v,set){const g=v==='guide';$('vQuiz').hidden=g;$('vGuide').hidden=!g;
+ for(const b of document.querySelectorAll('.app [data-v]'))b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
+ if(g&&!frame.getAttribute('src'))frame.src='guide.html';
+ if(set&&location.hash!=='#'+v)location.hash=v;
+ scrollTo(0,0)}
+addEventListener('hashchange',()=>view(location.hash==='#guide'?'guide':'quiz'));
+addEventListener('message',e=>{if(e.source!==frame.contentWindow||typeof e.data!=='string')return;
+ if(e.data==='lituk:quiz')view('quiz',1);
+ else if(e.data.startsWith('lituk:topic:')){const t=e.data.slice(12);if(D&&byTopic[t]){view('quiz',1);setMode('topic',t,'all')}}});
+const theme=()=>{try{const r=frame.contentDocument.documentElement,t=document.documentElement.dataset.theme;t?r.dataset.theme=t:r.removeAttribute('data-theme')}catch(e){}};
+frame.addEventListener('load',theme);
+const themeObs=new MutationObserver(theme);themeObs.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+view(location.hash==='#guide'?'guide':'quiz');
+
+/* sync through the viewer's Claude account */
+const parse=s=>{const o={};for(const p of String(s).replace(/^lituk1\|/,'').split(',')){const x=/^(\d+):(\d+):(\d+):([01])$/.exec(p);if(x)o[x[1]]={y:+x[2],n:+x[3],l:+x[4]}}return o};
+const refresh=()=>{prog();if(!D)return;if(mode==='browse')drawBrowse();else if(mode==='hist')drawHist();else if(!$('sub')&&mode!=='mock')setMode(mode,st.topic,filt);else if(cur&&$('sub'))drawPanel(done)};
+const setSync=(t,c)=>{$('sync').textContent=t;$('sync').className='sync '+(c||'')};
+if(!window.claude){$('sync').textContent='Saved on this device'}
+if(window.claude&&typeof claude.use==='function'){
+ setSync('Connecting');
+ const wait=setTimeout(()=>setSync('This device','off'),10000);
+ (async()=>{try{
+  const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+  const id=db&&user?await user.id():null;
+  if(!id){clearTimeout(wait);setSync('This device','off');return}
+  const ref=db.doc('data/users/'+id+'/progress');
+  let ready=false,busy=false,again=false,last='';
+  const write=async()=>{if(!ready||!Object.keys(st.r).length)return;if(busy){again=true;return}
+   const r=code(),m=JSON.stringify(st.m),sig=r+'|'+m;if(sig===last){setSync('Synced','ok');return}
+   busy=true;setSync('Syncing');
+   try{await ref.set({r,m,t:Date.now()});last=sig;setSync('Synced','ok')}catch(e){setSync('Not synced','off')}
+   busy=false;if(again){again=false;write()}};
+  push=()=>{clearTimeout(push.t);push.t=setTimeout(write,1200)};
+  ref.onSnapshot(snap=>{clearTimeout(wait);
+   if(snap.exists){const d=snap.data();if(d){let ch=0;if(typeof d.r==='string')ch+=mergeIn(parse(d.r));if(typeof d.m==='string'){try{ch+=mergeM(JSON.parse(d.m))}catch(x){}}last=(typeof d.r==='string'?d.r:'')+'|'+(typeof d.m==='string'?d.m:'[]');if(ch){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}refresh();mvCount()}}}
+   if(!snap.metadata?.fromCache){ready=true;write()}},
+   ()=>{clearTimeout(wait);setSync('Not synced','off')});
+ }catch(e){clearTimeout(wait);setSync('This device','off')}})();
+}
+
+document.addEventListener('click',e=>{
+ const vb=e.target.closest('[data-v]');if(vb){view(vb.dataset.v,1);return}
+ if(e.target.closest('#mvOpen')){openMv();return}
+ if(e.target.closest('#mvCopy')){copyMv();return}
+ if(e.target.closest('#mvAdd')){addMv();return}
+ if(e.target.closest('#mvClose')){$('mv').close();return}
+ const o=e.target.closest('.opt');if(o){pick(+o.dataset.i);return}
+ if(e.target.closest('#sub')){submit();return}
+ if(e.target.closest('#next2')){next();return}
+ if(e.target.closest('#again')){setMode('mock');return}
+ const hs=e.target.closest('[data-hs]');if(hs){hscope=hs.dataset.hs;try{localStorage.setItem(HKEY,hscope)}catch(x){}drawHist();return}
+ const sb=e.target.closest('[data-set]');if(sb){const ids=setFrom(sb.dataset.set);if(ids.length){setMode('set',ids);scrollTo({top:0})}return}
+ const qb=e.target.closest('[data-q]');if(qb){load(+qb.dataset.q);return}
+ const tb=e.target.closest('[data-topic]');if(tb){setMode('topic',tb.dataset.topic,tb.dataset.f||'all');scrollTo({top:0});return}
+ const m=e.target.closest('[data-m]');if(m){setMode(m.dataset.m);if(!m.closest('.tabs'))scrollTo({top:0})}});
+$('tsel').addEventListener('change',e=>setMode('topic',e.target.value,filt));
+$('find').addEventListener('input',e=>find(e.target.value));
+for(const k in LINK)LINK[k]=LINK[k];
+document.addEventListener('keydown',e=>{
+ if(mode==='browse'||mode==='hist'||!cur||$('mv').open||!$('vGuide').hidden||e.target.matches('input,select,textarea')||e.metaKey||e.ctrlKey||e.altKey)return;
+ const k=+e.key;if(k>=1&&k<=order.length&&!done){pick(order[k-1]);e.preventDefault()}
+ else if(e.key==='Enter'){const o=e.target.closest('.opt');
+  if(o?(!done&&picked.size===cur.a.length&&picked.has(+o.dataset.i)):!e.target.matches('button')){submit();e.preventDefault()}}});
+
+addEventListener('storage',ev=>{if(ev.key!==KEY||!ev.newValue||!D)return;
+ try{const s=JSON.parse(ev.newValue);let c=0;if(s&&s.r)c+=mergeIn(s.r);if(s&&s.m)c+=mergeM(s.m);if(c)refresh()}catch(x){}});
+
+fetch('questions.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
+ D=d;byId=Object.fromEntries(D.q.map(q=>[q.id,q]));byTopic={};
+ for(const q of D.q)(byTopic[q.t]=byTopic[q.t]||[]).push(q);
+ const df={};for(const q of D.q){TK[q.id]=toks(q);for(const w of TK[q.id])df[w]=(df[w]||0)+1}
+ for(const w in df)IDF[w]=Math.log(D.q.length/df[w]);
+ $('sQ').textContent=fmt(D.q.length);$('btot').textContent=Object.keys(D.topics).length;
+ $('tsel').innerHTML=D.groups.map(g=>`<optgroup label="${esc(g.n)}">${Object.entries(D.topics).filter(([,t])=>t.g===g.id).map(([id,t])=>`<option value="${id}">${esc(t.n)} (${byTopic[id].length})</option>`).join('')}</optgroup>`).join('');
+ const bad=Object.keys(LINK).filter(k=>!D.topics[k]);if(bad.length)console.warn('unknown topics in links',bad);
+ $('load').hidden=true;$('quiz').hidden=false;
+ const m=['all','new','miss','done','topic','browse','hist'].includes(st.mode)?st.mode:'all';
+ if(m==='topic'&&!byTopic[st.topic])st.topic=Object.keys(D.topics)[0];
+ setMode(m,st.topic,st.filt)}).catch(()=>{$('load').textContent='The questions could not be loaded. Reload the page to try again.'});
+}
+</script>
+</body>
+</html>
