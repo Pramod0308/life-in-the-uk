@@ -299,6 +299,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .acm button{min-height:40px;padding:0 12px;border:1px solid var(--rule);border-radius:10px;background:none;color:inherit;font:inherit;font-size:14px;font-weight:600;text-align:left}
 .lgt{position:fixed;top:56px;right:max(3vw,10px);z-index:30;max-width:min(360px,calc(100vw - 20px));margin:0;padding:10px 14px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:14px;box-shadow:0 8px 28px rgb(0 0 0/.25)}
 @media(max-width:700px){.lgmsg{display:none}.lgm{display:inline}.app .acct{gap:6px;margin-left:4px}.app button.lg{padding:0 12px}.acm,.lgt{top:auto;bottom:calc(68px + env(safe-area-inset-bottom));right:10px}}
+
+.head h1{display:flex;align-items:center;gap:.4em}.head h1 .logo{flex:none;width:1.25em;height:1.25em;border-radius:22%;box-shadow:0 1px 3px rgb(0 0 0/.3)}
 </style>
 </head>
 <body>
@@ -308,7 +310,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <div class="acm thm" id="thm" role="menu" aria-label="Theme" hidden><p class="acn">Theme</p><button type="button" role="menuitemradio" data-th="light"><i class="sw" style="--s:#ffffff;--e:#14171f"></i>Light</button><button type="button" role="menuitemradio" data-th="dark"><i class="sw" style="--s:#12151c;--e:#eef0f4"></i>Dark</button><button type="button" role="menuitemradio" data-th="solar"><i class="sw" style="--s:#fdf6e3;--e:#268bd2"></i>Solar</button></div>
 <div id="vQuiz">
 <header class="head"><div class="wrap">
-<div><h1>Life in the UK master quiz</h1><p>Every question from the practice tests and exams, duplicates removed. After each answer you get a short explanation, plus everything the tests ask about that topic.</p><p class="xlink"><button class="lk" type="button" data-v="guide">Open the visual guide: timeline, route map and diagrams</button></p></div>
+<div><h1><img class="logo" src="icons/icon-192.png" alt="" width="48" height="48">Life in the UK master quiz</h1><p>Every question from the practice tests and exams, duplicates removed. After each answer you get a short explanation, plus everything the tests ask about that topic.</p><p class="xlink"><button class="lk" type="button" data-v="guide">Open the visual guide: timeline, route map and diagrams</button></p></div>
 <div class="stats"><div><b id="sQ">1,079</b><span>questions</span></div><div><b id="sD">0</b><span>answered</span></div><div><b id="sN">&ndash;</b><span>not answered</span></div></div>
 </div></header>
 <nav class="bar" aria-label="Quiz modes"><div class="wrap">
